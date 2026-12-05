@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Android Hacking | CyberFlow</title>
-<meta name="description" content="Android Hacking: 19 lessons (1h 03m), chapter by chapter. How Android works under the hood, then ADB, intercepting traffic, Frida, MobSF and reversing real apps.">
+<meta name="description" content="Android Hacking: 30 lessons (1h 34m), chapter by chapter. Built from scratch with my own practice apps. Look inside an APK, read the code with apktool and jadx, find where apps leak data, open the doors between apps and watch their traffic. Then you fix every bug you found.">
 <meta name="theme-color" content="#0e0e10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Android Hacking | CyberFlow Academy">
-<meta property="og:description" content="Android Hacking: 19 lessons (1h 03m), chapter by chapter. How Android works under the hood, then ADB, intercepting traffic, Frida, MobSF and reversing real apps.">
+<meta property="og:description" content="Android Hacking: 30 lessons (1h 34m), chapter by chapter. Built from scratch with my own practice apps. Look inside an APK, read the code with apktool and jadx, find where apps leak data, open the doors between apps and watch their traffic. Then you fix every bug you found.">
 <meta property="og:image" content="https://cyberflow-academy.github.io/assets/covers/android-hacking.webp">
 <meta property="og:url" content="https://cyberflow-academy.github.io/courses/android-hacking/">
 <link rel="canonical" href="https://cyberflow-academy.github.io/courses/android-hacking/">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
 <link rel="stylesheet" href="../../css/site.css">
-<link rel="stylesheet" href="../../css/courses.css?v=2">
+<link rel="stylesheet" href="../../css/courses.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="courses-page course-page">
@@ -62,40 +62,40 @@
       <a class="back" data-t="course_all_courses" href="../">← all courses</a>
       <div class="cp-grid">
         <div class="cp-text">
-          <p class="step-n">Step 5 · Specializations</p>
+          <p class="step-n">Step 5 · Specialization tracks</p>
           <h1 class="h1 cp-h1">Android <em>Hacking</em></h1>
-          <p class="cp-tag"></p>
-          <p class="lead cp-lead">How Android works under the hood, then ADB, intercepting traffic, Frida, MobSF and reversing real apps.</p>
-          <p class="course-meta cp-meta"><span>📚 3 chapters</span><span>🎬 19 lessons</span><span>⏱️ 1h 03m</span></p>
+          <p class="cp-tag"><span class="tag tag-new">New</span></p>
+          <p class="lead cp-lead">Built from scratch with my own practice apps. Look inside an APK, read the code with apktool and jadx, find where apps leak data, open the doors between apps and watch their traffic. Then you fix every bug you found.</p>
+          <p class="course-meta cp-meta"><span>📚 6 chapters</span><span>🎬 30 lessons</span><span>⏱️ 1h 34m</span></p>
           <div class="cp-cta">
             <a class="btn" data-t="course_get_it" href="#join">🚀 Get it with the discount</a>
             <a class="btn btn-ghost" data-t="course_see_lessons" href="#lessons">See the lessons ↓</a>
           </div>
         </div>
-        <figure class="cp-cover"><img src="../../assets/covers/android-hacking.webp" width="1280" height="720" alt="Android Hacking course cover"></figure>
+        <figure class="cp-cover cp-preview"><video class="pv" src="../../assets/previews/android-hacking.mp4" poster="../../assets/covers/android-hacking.webp" muted loop playsinline controls preload="none" aria-label="Android Hacking preview"></video><figcaption class="cp-prev-cap">▶ A peek inside: real moments from the lessons · no sound</figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="wrap cp-lessons" id="lessons" aria-labelledby="lessons-h">
     <div class="cp-lessons-head">
-      <h2 id="lessons-h">What's inside <small>3 chapters · 19 lessons</small></h2>
+      <h2 id="lessons-h">What's inside <small>6 chapters · 30 lessons</small></h2>
       <button type="button" class="chap-all">Open every chapter</button>
     </div>
-    <ol class="chapters"><li class="chap" id="ch-1"><details open><summary><span class="cn">01</span><span class="ct">Basics</span><span class="cc">9 lessons · 26m</span></summary><ol class="lessons"><li><span class="lt">Intro</span><span class="lk lk-vid">▶ 1m</span></li><li><span class="lt">Kernel</span><span class="lk lk-vid">▶ 2m</span></li><li><span class="lt">HAL</span><span class="lk lk-vid">▶ 1m</span></li><li><span class="lt">Libraries</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Java APIs</span><span class="lk lk-vid">▶ 2m</span></li><li><span class="lt">Android Security</span><span class="lk lk-vid">▶ 7m</span></li><li><span class="lt">App Structure</span><span class="lk lk-vid">▶ 7m</span></li><li><span class="lt">IPC</span><span class="lk lk-vid">▶ 1m</span></li><li><span class="lt">Publishing</span><span class="lk lk-vid">▶ 2m</span></li></ol></details></li><li class="chap" id="ch-2"><details><summary><span class="cn">02</span><span class="ct">Pentesting</span><span class="cc">6 lessons · 17m</span></summary><ol class="lessons"><li><span class="lt">Host Software Setup</span><span class="lk lk-vid">▶ 1m</span></li><li><span class="lt">ADB</span><span class="lk lk-vid">▶ 2m</span></li><li><span class="lt">Local Device Setup</span><span class="lk lk-vid">▶ 2m</span></li><li><span class="lt">Intercepting Traffic</span><span class="lk lk-vid">▶ 5m</span></li><li><span class="lt">Frida</span><span class="lk lk-vid">▶ 2m</span></li><li><span class="lt">MobSF</span><span class="lk lk-vid">▶ 5m</span></li></ol></details></li><li class="chap" id="ch-3"><details><summary><span class="cn">03</span><span class="ct">Tools</span><span class="cc">4 lessons · 10m</span></summary><ol class="lessons"><li><span class="lt">Reversing Android Apps</span><span class="lk lk-vid">▶ 2m</span></li><li><span class="lt">APKTool</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Jadx</span><span class="lk lk-vid">▶ 1m</span></li><li><span class="lt">Attack Surface</span><span class="lk lk-vid">▶ 4m</span></li></ol></details></li></ol>
-    <p class="pulled">Lesson list taken straight from the academy on Nov 17, 2026. One membership gets you this course and all 14 others.</p>
+    <ol class="chapters"><li class="chap" id="ch-1"><details open><summary><span class="cn">01</span><span class="ct">Foundations</span><span class="cc">5 lessons · 15m</span></summary><ol class="lessons"><li><span class="lt">What Android Hacking Really Is</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Inside an APK</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Building Your Lab</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">How Android Keeps Apps Apart</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Your First APK, Unpacked</span><span class="lk lk-vid">▶ 3m</span></li></ol></details></li><li class="chap" id="ch-2"><details><summary><span class="cn">02</span><span class="ct">Reading an App</span><span class="cc">5 lessons · 15m</span></summary><ol class="lessons"><li><span class="lt">Decoding an App with apktool</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">The Manifest Is a Map</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Reading the Code with jadx</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Following the Logic</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">The Hidden Support Code</span><span class="lk lk-vid">▶ 3m</span></li></ol></details></li><li class="chap" id="ch-3"><details><summary><span class="cn">03</span><span class="ct">Where Apps Keep Data</span><span class="cc">5 lessons · 15m</span></summary><ol class="lessons"><li><span class="lt">The Private Folder Up Close</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Shared Preferences</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">SQLite Databases</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Logcat Leaks</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">The Secret Note</span><span class="lk lk-vid">▶ 3m</span></li></ol></details></li><li class="chap" id="ch-4"><details><summary><span class="cn">04</span><span class="ct">Doors Between Apps</span><span class="cc">5 lessons · 15m</span></summary><ol class="lessons"><li><span class="lt">Activities and Intents</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Deep Links</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Content Providers</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Broadcast Receivers</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">FlowPay&#x27;s Hidden Door</span><span class="lk lk-vid">▶ 3m</span></li></ol></details></li><li class="chap" id="ch-5"><details><summary><span class="cn">05</span><span class="ct">Network Traffic</span><span class="cc">5 lessons · 16m</span></summary><ol class="lessons"><li><span class="lt">How Apps Talk to Servers</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Watching Traffic with mitmproxy</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">HTTPS and Trust</span><span class="lk lk-vid">▶ 4m</span></li><li><span class="lt">Debugging Your Own HTTPS</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">The Hidden Header</span><span class="lk lk-vid">▶ 3m</span></li></ol></details></li><li class="chap" id="ch-6"><details><summary><span class="cn">06</span><span class="ct">Fix It</span><span class="cc">5 lessons · 15m</span></summary><ol class="lessons"><li><span class="lt">Thinking Like a Defender</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Fixing Storage</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Locking the Doors</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">Securing Traffic</span><span class="lk lk-vid">▶ 3m</span></li><li><span class="lt">FlowVault and What&#x27;s Next</span><span class="lk lk-vid">▶ 3m</span></li></ol></details></li></ol>
+    <p class="pulled">Lesson list taken straight from the academy on Dec 4, 2026. One membership gets you this course and all 11 others.</p>
   </section>
 
   <section class="wrap cp-more" aria-labelledby="more-h">
     <h2 id="more-h">Right before and after this one in the path</h2>
-    <div class="cc-grid cc-grid-2"><a class="cc-card" href="../osint/"><span class="cc-img"><img src="../../assets/covers/osint.webp" width="1280" height="720" alt="" loading="lazy"></span><span class="cc-body"><span class="cc-title">OSINT </span><span class="cc-sum">Sock puppets, search operators, finding people, phone numbers and emails, info hidden in images, maps and social media.</span><span class="cc-meta"><span>📚 7 chapters</span><span>🎬 31 lessons</span><span>⏱️ 1h 52m</span></span><span class="cc-go">See all 31 lessons <span aria-hidden="true">→</span></span></span></a><a class="cc-card" href="../ai-for-ethical-hacking/"><span class="cc-img"><img src="../../assets/covers/ai-for-ethical-hacking.webp" width="1280" height="720" alt="" loading="lazy"></span><span class="cc-body"><span class="cc-title">AI For Ethical Hacking </span><span class="cc-sum">Prompting for security work, jailbreaks and prompt injection, AI pentest tools, and building your own AI recon agent.</span><span class="cc-meta"><span>📚 5 chapters</span><span>🎬 16 lessons</span><span>⏱️ 49m</span></span><span class="cc-go">See all 16 lessons <span aria-hidden="true">→</span></span></span></a></div>
-    <p class="cp-all"><a class="link" data-t="course_all_courses" href="../">See all 14 courses →</a></p>
+    <div class="cc-grid cc-grid-2"><a class="cc-card" href="../osint/"><span class="cc-img"><img src="../../assets/covers/osint.webp" width="1280" height="720" alt="" loading="lazy"></span><span class="cc-body"><span class="cc-title">OSINT </span><span class="cc-sum">Sock puppets, search operators, finding people, phone numbers and emails, info hidden in images, maps and social media.</span><span class="cc-meta"><span>📚 7 chapters</span><span>🎬 31 lessons</span><span>⏱️ 1h 53m</span></span><span class="cc-go">See all 31 lessons <span aria-hidden="true">→</span></span></span></a><a class="cc-card" href="../ai-for-ethical-hacking/"><span class="cc-img"><img src="../../assets/covers/ai-for-ethical-hacking.webp" width="1280" height="720" alt="" loading="lazy"></span><span class="cc-body"><span class="cc-title">AI for Ethical Hacking <span class="tag tag-kit">Interactive kit</span></span><span class="cc-sum">An interactive kit, not a course. Beat 7 levels of Prompt Heist against real AI guards, grab 38 ready-made security prompts, learn the OWASP Top 10 for AI apps, run AI on your own PC and find the right AI tools.</span><span class="cc-meta"><span>🎮 7 levels</span><span>🧰 38 prompts</span><span>🃏 Top 10 cards</span><span>📡 12 tools</span></span><span class="cc-go">See what's inside <span aria-hidden="true">→</span></span></span></a></div>
+    <p class="cp-all"><a class="link" data-t="course_all_courses" href="../">See all 12 courses →</a></p>
   </section>
 
   <section class="c-join" id="join">
     <div class="wrap">
       <h2 class="h2">This course, plus <em>everything else.</em></h2>
-      <p class="sub">One membership, all 14 courses, 484 lessons, the labs and the Discord. The discount is already on the buttons. Prices include Whop’s fee. Local tax may apply.</p>
+      <p class="sub">One membership, all 12 courses, 484 lessons, the labs and the Discord. The discount is already on the buttons. Prices include Whop’s fee. Local tax may apply.</p>
       <div class="c-plans">
         <a class="btn btn-ghost" data-t="plan_monthly" href="https://whop.com/c/cyberflow/month29?promoCode=CYBER50">Monthly · start for $15.22 <span aria-hidden="true">→</span></a>
         <a class="btn" data-t="plan_yearly" href="https://whop.com/c/cyberflow/website-year?promoCode=CYBER50">Yearly · $118.12 for the whole year <span aria-hidden="true">→</span></a>
@@ -120,6 +120,7 @@
 </footer>
 
 <script src="../../js/courses.js?v=2" defer></script>
+<script src="../../js/previews.js?v=1" defer></script>
 <script src="../../js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>
 </html>

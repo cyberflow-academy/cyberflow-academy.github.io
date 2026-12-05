@@ -33,12 +33,12 @@
 
   /* ---------- the six steps (exactly as laid out in Whop) ---------- */
   var STEPS = [
-    { t: 'Start here', why: 'Watch the welcome video, then join the Discord. Five minutes, and you know exactly where everything is.', items: [['Step 0: the welcome video', 'watch this first'], ['The Discord', 'say hi'], ['Daily Intel Drops', '5 videos · 28m']] },
-    { t: 'Ethical hacking core', why: 'The main course. Recon, scanning, exploitation and post-exploitation, all on a lab you build yourself.', items: [['Full Ethical Hacking 3.0', '61 lessons · 4h 30m', 1], ['Advanced Ethical Hacking', '53 lessons · 2h 42m']] },
-    { t: 'Core foundations', why: 'How systems actually work underneath, then writing your own tools: a port scanner in C++, automation scripts in Python.', items: [['Networking+', '93 lessons · 6h 41m'], ['Python For Hackers', '30 lessons · 2h 19m'], ['C++ For Hackers', '19 lessons · 54m']] },
-    { t: 'Security mindset and OPSEC', flag: 'Do this early', why: 'How professionals protect themselves. Most courses skip this part completely.', items: [['Staying Safe 101', '12 lessons · 1h 15m'], ['Windows 10/11 hardening scripts', 'scripts'], ['Linux hardening scripts', 'scripts'], ['Firefox privacy setup', 'guide'], ['Linux privacy setup toolkit', 'toolkit']] },
-    { t: 'Web hacking and bug bounty', why: 'Real targets and real bounty programs, plus the plan for getting your first payout.', items: [['The $1,000 Hacker Playbook', '20 lessons · 34m'], ['Website Hacking', '46 lessons · 1h 46m'], ['Bug Bounty', '45 lessons · 3h 44m'], ['Hacking Labs: Practice', '5 lessons · 30m'], ['Hacking PRACTICAL Labs', 'labs'], ['Complete Recon Automation Framework', 'download']] },
-    { t: 'Specializations', flag: 'Optional', why: 'Once the core clicks, pick a direction and go deep. From bugs to binaries.', items: [['Reverse Engineering', '32 lessons · 2h 44m'], ['OSINT', '31 lessons · 1h 52m'], ['Android Hacking', '19 lessons · 1h 03m'], ['AI For Ethical Hacking', '16 lessons · 49m'], ['IoT Security', 'in progress']] }
+    { t: 'Start here', why: 'Watch the welcome video, then join the Discord. Five minutes, and you know exactly where everything is.', items: [['Step 0: the welcome video', 'watch this first'], ['The Discord', 'say hi'], ['Daily Intel Drops', '11 videos · 38m']] },
+    { t: 'Ethical hacking core', why: 'The main course. Recon, scanning, exploitation and post-exploitation, all on a lab you build yourself.', items: [['Full Ethical Hacking 3.0', '61 lessons · 4h 30m', 1, 'full-ethical-hacking-3-0'], ['Advanced Ethical Hacking 2.0', '53 lessons · 2h 09m', 0, 'advanced-ethical-hacking']] },
+    { t: 'Core foundations', why: 'How systems actually work underneath, then writing your own tools: scanners, sniffers and keyloggers in Python and C++.', items: [['Networking+', '93 lessons · 6h 16m', 0, 'networking'], ['Python For Hackers 2.0', '35 lessons · 1h 06m', 0, 'python-for-hackers'], ['C++ For Hackers 2.0', '28 lessons · 1h 11m', 0, 'c-for-hackers']] },
+    { t: 'Security mindset and OPSEC', flag: 'Do this early', why: 'How professionals protect themselves. Most courses skip this part completely.', items: [['Staying Safe 101', '12 lessons · 40m', 0, 'staying-safe-101'], ['Windows 10/11 hardening scripts', 'scripts'], ['Linux hardening scripts', 'scripts'], ['Firefox privacy setup', 'script'], ['Linux privacy toolkit', 'toolkit']] },
+    { t: 'Web hacking and bug bounty', why: 'Real targets and real bounty programs, plus the plan for getting your first payout.', items: [['The $1,000 Hacker Playbook', '20 lessons · 22m', 0, 'the-1-000-hacker-playbook'], ['Website Hacking', '46 lessons · 1h 46m', 0, 'website-hacking'], ['Bug Bounty', '45 lessons · 3h 44m', 0, 'bug-bounty'], ['Bug Bounty Case Files', 'story game · 10 cases', 0, 'bug-bounty-case-files'], ['Recon Automation Kit', 'download']] },
+    { t: 'Specializations', flag: 'Optional', why: 'Once the core clicks, pick a direction and go deep. From bugs to binaries.', items: [['Reverse Engineering', '30 lessons · 1h 37m', 1, 'reverse-engineering'], ['OSINT', '31 lessons · 1h 53m', 0, 'osint'], ['Android Hacking', '30 lessons · 1h 34m', 1, 'android-hacking'], ['AI for Ethical Hacking', 'interactive kit · 7 levels', 0, 'ai-for-ethical-hacking'], ['IoT Security', 'interactive kit · 7 levels', 0, 'iot-security']] }
   ];
   var stops = $$('.stop'), panel = $('#step-panel'), road = $('.road');
   function showStep(i, focus) {
@@ -57,7 +57,8 @@
           var ico = /lessons|videos/.test(m) ? '📚 ' : /^\d+h|^\d+m/.test(m) ? '⏱️ ' : '';
           return '<span class="sp-chip' + (ico ? '' : ' sp-chip-plain') + '">' + ico + esc(m) + '</span>';
         }).join('');
-        return '<li><div class="sp-name">' + esc(it[0]) + (it[2] ? '<span class="new">New</span>' : '') + '</div><div class="sp-meta">' + chips + '</div></li>';
+        var nm = it[3] ? '<a class="sp-link" data-t="path_course" href="courses/' + it[3] + '/">' + esc(it[0]) + ' <span aria-hidden="true">→</span></a>' : esc(it[0]);
+        return '<li><div class="sp-name">' + nm + (it[2] ? '<span class="new">New</span>' : '') + '</div><div class="sp-meta">' + chips + '</div></li>';
       }).join('') + '</ul>' +
       '<div class="sp-nav"><button type="button" data-go="' + (i - 1) + '"' + (i === 0 ? ' disabled' : '') + '>← Step ' + i + '</button><button type="button" data-go="' + (i + 1) + '"' + (i === 5 ? ' disabled' : '') + '>Step ' + (i + 2) + ' →</button></div>';
     $$('[data-go]', panel).forEach(function (b) { b.addEventListener('click', function () { stopAuto(); showStep(+b.getAttribute('data-go'), true); }); });

@@ -498,3 +498,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .incl-more { color: var(--yellow); font-weight: 800; margin-left: 4px; }
 .incl a:hover .incl-more { text-decoration: underline; }
 .nav a.on { color: var(--text); background: var(--panel); box-shadow: 0 0 0 1px var(--line) inset; }
+
+/* path panel: course names link to their /courses page */
+.sp-link { color: inherit; text-decoration: none; border-bottom: 2px solid rgba(255,255,255,.18); transition: border-color .15s, color .15s; }
+.sp-link span { display: inline-block; transition: transform .15s; opacity: .7; }
+.sp-link:hover, .sp-link:focus-visible { color: #fff; border-bottom-color: var(--red, #e0243a); }
+.sp-link:hover span { transform: translateX(3px); opacity: 1; }
+.sp-list li .sp-link span { font-family: inherit; font-size: inherit; color: inherit; font-weight: inherit; }

@@ -65,6 +65,7 @@
 .tag { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 7px; }
 .tag-new { background: var(--red); color: #fff; }
 .tag-wip { background: var(--panel-2); color: var(--yellow); box-shadow: 0 0 0 1px #4a3d10 inset; }
+.tag-kit { background: var(--panel-2); color: #c4a8ff; box-shadow: 0 0 0 1px #3d2f63 inset; }
 .course-sum { margin: 8px 0 0; color: var(--text-2); font-size: 16.5px; line-height: 1.55; max-width: 46em; }
 .course-meta { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14.5px; font-weight: 700; color: var(--text-2); }
 .course-wip { opacity: .85; }
@@ -101,7 +102,7 @@
 .lessons li:nth-child(odd) { background: rgba(255,255,255,.018); }
 .lt { flex: 1; min-width: 0; }
 .lk { flex: none; font: 600 12px var(--mono); color: var(--muted); white-space: nowrap; }
-.lk-pdf { color: #9fb5ff; } .lk-quiz { color: var(--green); }
+.lk-pdf { color: #9fb5ff; } .lk-quiz { color: var(--green); } .lk-kit { color: #c4a8ff; }
 .lessons li.hit { background: rgba(240,185,11,.1); color: var(--text); }
 .lessons li.hit mark { background: none; color: var(--yellow); font-weight: 800; }
 .searching .lessons li:not(.hit) { display: none; }
@@ -195,3 +196,15 @@
 .cp-more { padding-top: 26px; padding-bottom: 50px; }
 .cp-more h2 { font-size: 24px; font-weight: 800; margin: 0 0 16px; }
 .cp-all { text-align: center; margin: 26px 0 0; font-size: 17px; }
+
+/* preview videos (real lesson moments / kit walkthroughs) */
+.cp-cover video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+.cp-prev-cap { display: block; padding: 10px 14px; font-size: 14px; font-weight: 700; color: var(--text-2); background: var(--panel); }
+.peek { padding-top: 6px; }
+.peek-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.peek-card { display: block; border-radius: 16px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px var(--line); color: inherit; text-decoration: none; }
+.peek-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+.peek-card span { display: block; padding: 10px 12px; font-weight: 800; font-size: 15px; }
+.peek-card small { display: block; color: var(--text-2); font-weight: 600; font-size: 13px; margin-top: 2px; }
+@media (max-width: 1000px) { .peek-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .peek-grid { grid-template-columns: minmax(0, 1fr); } }
