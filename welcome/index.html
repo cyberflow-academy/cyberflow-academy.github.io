@@ -22,11 +22,6 @@
   .w-kicker { font: 700 15px/1 var(--mono); color: var(--yellow); letter-spacing: .04em; }
   .w-video { position: relative; max-width: 860px; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.5); background: #000; aspect-ratio: 16/9; }
   .w-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .w-sound { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border: 0; border-radius: 999px; background: #e0243a; color: #fff; font: 800 19px/1 var(--f); cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.55), 0 0 0 6px rgba(224,36,58,.25); animation: wpulse 1.6s ease-in-out infinite; z-index: 2; }
-  .w-sound[hidden] { display: none; }
-  .w-sound:hover { background: #f03349; }
-  @keyframes wpulse { 50% { box-shadow: 0 12px 40px rgba(0,0,0,.55), 0 0 0 14px rgba(224,36,58,.08); } }
-  @media (prefers-reduced-motion: reduce) { .w-sound { animation: none; } }
   .w-video-cap { text-align: center; color: var(--muted); font-size: 15px; margin-top: 12px; }
   .w-sec { padding: clamp(48px, 7vw, 84px) 0 0; }
   .w-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: 28px; }
@@ -104,7 +99,6 @@
     <video id="welcomeVideo" controls playsinline preload="auto" poster="../assets/video/welcome-tour.webp?v=5" data-t="welcome_tour">
       <source src="../assets/video/welcome-tour.mp4?v=5" type="video/mp4">
     </video>
-    <button class="w-sound" id="welcomeSound" type="button" hidden>🔊 Tap for sound</button>
   </figure>
   <p class="w-video-cap">The quick tour of everything you just unlocked. Sound on.</p>
 
@@ -273,21 +267,25 @@
 </script>
 <script>
 (() => {
-  const v = document.getElementById('welcomeVideo'), btn = document.getElementById('welcomeSound');
+  const v = document.getElementById('welcomeVideo');
   if (!v) return;
   const SEEN = 'cf_welcome_tour_seen';
   let seen = false; try { seen = localStorage.getItem(SEEN) === '1'; } catch (e) {}
   const mark = () => { try { localStorage.setItem(SEEN, '1'); } catch (e) {} };
   v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime / v.duration > 0.9) mark(); });
   v.addEventListener('ended', mark);
-  const withSound = () => { btn.hidden = true; v.muted = false; v.currentTime = 0; v.play().catch(() => {}); };
-  btn.addEventListener('click', withSound);
-  v.addEventListener('volumechange', () => { if (!v.muted) btn.hidden = true; });
-  if (seen) return;                                    // watched it once already: no autoplay, it's one click away
+  v.volume = 0.5;                                     // about half volume (the player's slider still goes up)
+  if (seen) return;                                   // watched once already: no autoplay, it's one click away
   v.muted = false;
-  v.play().catch(() => {                               // the browser blocked sound (no click yet): start muted, offer sound
-    v.muted = true;
-    v.play().then(() => { btn.hidden = false; }).catch(() => { btn.hidden = false; });
+  v.play().catch(() => {
+    // the browser only allows sound after a click: start silently, and switch the sound on at the first tap or key press
+    v.muted = true; v.play().catch(() => {});
+    const on = () => {
+      ['pointerdown', 'keydown', 'touchend'].forEach(e => document.removeEventListener(e, on, true));
+      if (v.currentTime < 60) v.currentTime = 0;
+      v.muted = false; v.play().catch(() => {});
+    };
+    ['pointerdown', 'keydown', 'touchend'].forEach(e => document.addEventListener(e, on, true));
   });
 })();
 </script>
