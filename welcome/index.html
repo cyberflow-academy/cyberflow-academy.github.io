@@ -22,6 +22,11 @@
   .w-kicker { font: 700 15px/1 var(--mono); color: var(--yellow); letter-spacing: .04em; }
   .w-video { position: relative; max-width: 860px; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.5); background: #000; aspect-ratio: 16/9; }
   .w-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .w-sound { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border: 0; border-radius: 999px; background: #e0243a; color: #fff; font: 800 19px/1 var(--f); cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.55), 0 0 0 6px rgba(224,36,58,.25); animation: wpulse 1.6s ease-in-out infinite; z-index: 2; }
+  .w-sound[hidden] { display: none; }
+  .w-sound:hover { background: #f03349; }
+  @keyframes wpulse { 50% { box-shadow: 0 12px 40px rgba(0,0,0,.55), 0 0 0 14px rgba(224,36,58,.08); } }
+  @media (prefers-reduced-motion: reduce) { .w-sound { animation: none; } }
   .w-video-cap { text-align: center; color: var(--muted); font-size: 15px; margin-top: 12px; }
   .w-sec { padding: clamp(48px, 7vw, 84px) 0 0; }
   .w-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: 28px; }
@@ -96,9 +101,10 @@
   </section>
 
   <figure class="w-video" style="margin:0 auto">
-    <video controls playsinline preload="metadata" poster="../assets/video/academy-walkthrough.webp" data-t="welcome_tour">
-      <source src="../assets/video/academy-walkthrough.mp4" type="video/mp4">
+    <video id="welcomeVideo" controls playsinline preload="auto" poster="../assets/video/welcome-tour.webp?v=5" data-t="welcome_tour">
+      <source src="../assets/video/welcome-tour.mp4?v=5" type="video/mp4">
     </video>
+    <button class="w-sound" id="welcomeSound" type="button" hidden>🔊 Tap for sound</button>
   </figure>
   <p class="w-video-cap">The quick tour of everything you just unlocked. Sound on.</p>
 
@@ -160,47 +166,50 @@
 
     <div class="w-steps">
       <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i1.png" alt="" width="44" height="44"><div><b>STEP 2</b><span>Ethical hacking core</span></div></div>
+        <div class="w-step-h"><img src="../assets/steps/i1.png?v=5" alt="" width="44" height="44"><div><b>STEP 2</b><span>Ethical hacking core</span></div></div>
         <ul>
           <li><a target="_top" data-t="w_c_feh3" href="https://whop.com/cyberflow/exp_0aEbICEraMVblR/app/">Full Ethical Hacking 3.0</a></li>
-          <li><a target="_top" data-t="w_c_adv" href="https://whop.com/cyberflow/exp_vS04dLub8MM7gY/app/">Advanced Ethical Hacking</a></li>
+          <li><a target="_top" data-t="w_c_adv" href="https://whop.com/cyberflow/exp_oXPSlSIZpaWWL1/app/">Advanced Ethical Hacking 2.0</a></li>
         </ul>
         <p class="w-tip">Start here. 3.0 is the new one.</p>
       </div>
       <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i2.png" alt="" width="44" height="44"><div><b>STEP 3</b><span>Core foundations</span></div></div>
+        <div class="w-step-h"><img src="../assets/steps/i2.png?v=5" alt="" width="44" height="44"><div><b>STEP 3</b><span>Core foundations</span></div></div>
         <ul>
           <li><a target="_top" data-t="w_c_net" href="https://whop.com/cyberflow/exp_OL6N0qxrZ514m5/app/">Networking+</a></li>
-          <li><a target="_top" data-t="w_c_cpp" href="https://whop.com/cyberflow/exp_k1Ne4J0J8P74l6/app/">C++ For Hackers</a></li>
-          <li><a target="_top" data-t="w_c_py" href="https://whop.com/cyberflow/exp_ZLZbzLOnEcWaXB/app/">Python For Hackers</a></li>
+          <li><a target="_top" data-t="w_c_cpp" href="https://whop.com/cyberflow/exp_k1Ne4J0J8P74l6/app/">C++ For Hackers 2.0</a></li>
+          <li><a target="_top" data-t="w_c_py" href="https://whop.com/cyberflow/exp_nsyBt3pibOJ6u9/app/">Python For Hackers 2.0</a></li>
         </ul>
       </div>
       <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i3.png" alt="" width="44" height="44"><div><b>STEP 4</b><span>Security and OPSEC</span></div></div>
+        <div class="w-step-h"><img src="../assets/steps/i3.png?v=5" alt="" width="44" height="44"><div><b>STEP 4</b><span>Security and OPSEC</span></div></div>
         <ul>
           <li><a target="_top" data-t="w_c_safe" href="https://whop.com/cyberflow/exp_ySZnHoYKFgFI21/app/">Staying Safe 101</a></li>
           <li><a target="_top" data-t="w_c_ffx" href="https://whop.com/cyberflow/exp_PtaawD4DaK8Poy/app/">Firefox Privacy Setup</a></li>
           <li><a target="_top" data-t="w_c_win" href="https://whop.com/cyberflow/exp_xaSPeQSdIQ5rsx/app/">Windows Hardening Scripts</a></li>
+          <li><a target="_top" data-t="w_c_linpriv" href="https://whop.com/cyberflow/exp_eLW9F4zB1if0wr/app/">Linux Privacy Toolkit</a></li>
+          <li><a target="_top" data-t="w_c_linhard" href="https://whop.com/cyberflow/exp_XWE42dIr5jCkVS/app/">Linux Hardening Scripts</a></li>
         </ul>
         <p class="w-tip">Do this one early. It keeps you safe while you practice.</p>
       </div>
       <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i4.png" alt="" width="44" height="44"><div><b>STEP 5</b><span>Web and bug bounty</span></div></div>
+        <div class="w-step-h"><img src="../assets/steps/i4.png?v=5" alt="" width="44" height="44"><div><b>STEP 5</b><span>Web and bug bounty</span></div></div>
         <ul>
-          <li><a target="_top" data-t="w_c_1k" href="https://whop.com/cyberflow/exp_59W288FGbNY2QP/app/">The $1,000 Hacker Playbook</a></li>
+          <li><a target="_top" data-t="w_c_1k" href="https://whop.com/cyberflow/exp_kJQ6jGIQPa4bvT/app/">The $1,000 Hacker Playbook</a></li>
           <li><a target="_top" data-t="w_c_web" href="https://whop.com/cyberflow/exp_usfnXBFnBwvFaw/app/">Website Hacking</a></li>
           <li><a target="_top" data-t="w_c_bb" href="https://whop.com/cyberflow/exp_25nhhQ6je6IJmi/app/">Bug Bounty</a></li>
-          <li><a target="_top" data-t="w_c_labs" href="https://whop.com/cyberflow/exp_GoPGFyhqloMu51/app/">Hacking Labs: Practice</a></li>
+          <li><a target="_top" data-t="w_c_casefiles" href="https://whop.com/cyberflow/exp_LflOKMOXSv0qT0/app/">Bug Bounty Case Files</a></li>
+          <li><a target="_top" data-t="w_c_recon" href="https://whop.com/cyberflow/exp_hPLqYjX6ezM7WI/app/">Recon Automation Kit</a></li>
         </ul>
       </div>
       <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i5.png" alt="" width="44" height="44"><div><b>STEP 6</b><span>Specializations</span></div></div>
+        <div class="w-step-h"><img src="../assets/steps/i5.png?v=5" alt="" width="44" height="44"><div><b>STEP 6</b><span>Specializations</span></div></div>
         <ul>
           <li><a target="_top" data-t="w_c_osint" href="https://whop.com/cyberflow/exp_ruxJ8wkS0pxskj/app/">OSINT</a></li>
           <li><a target="_top" data-t="w_c_re" href="https://whop.com/cyberflow/exp_39474dVMijtFLw/app/">Reverse Engineering</a></li>
           <li><a target="_top" data-t="w_c_android" href="https://whop.com/cyberflow/exp_hJp1IzczxgSOll/app/">Android Hacking</a></li>
-          <li><a target="_top" data-t="w_c_iot" href="https://whop.com/cyberflow/exp_jJyfGboMlwgtwI/app/">IoT Security</a></li>
-          <li><a target="_top" data-t="w_c_ai" href="https://whop.com/cyberflow/exp_PiyM3O1lUuioOf/app/">AI For Ethical Hacking</a></li>
+          <li><a target="_top" data-t="w_c_iot" href="https://whop.com/cyberflow/exp_VY1VqJIUlFkmgk/app/">IoT Security</a></li>
+          <li><a target="_top" data-t="w_c_ai" href="https://whop.com/cyberflow/exp_EYTgSi3Z4A82gv/app/">AI For Ethical Hacking</a></li>
         </ul>
         <p class="w-tip">Optional. Pick the one that excites you most.</p>
       </div>
@@ -213,7 +222,7 @@
       <h2 class="h2">Also yours, <em>every day.</em></h2>
     </div>
     <div class="w-extras">
-      <a class="w-extra" target="_top" data-t="w_intel" href="https://whop.com/cyberflow/exp_E3piY40fWiEUOw/app/"><b>☕ Daily Intel Drops</b><span>A fresh security story every day. Two minutes with your coffee.</span></a>
+      <a class="w-extra" target="_top" data-t="w_intel" href="https://whop.com/cyberflow/exp_E3piY40fWiEUOw/app/"><b>☕ Daily Intel Drops</b><span>The latest security news, explained in a few minutes. Great with your coffee.</span></a>
       <a class="w-extra" target="_top" data-t="w_bountyflow" href="https://whop.com/cyberflow/exp_SUX6Kgq38007TT/app/"><b>🎯 BountyFlow</b><span>Bug bounty programs worth your time, sorted for you.</span></a>
       <a class="w-extra" target="_top" data-t="w_seclab" href="https://whop.com/cyberflow/exp_FgWUetE9YI1jm3/app/"><b>🧪 SecLab</b><span>Decoders and mini labs for when you just want to poke at stuff.</span></a>
       <a class="w-extra" target="_top" data-t="w_docs" href="https://whop.com/cyberflow/exp_rrdOAC77RyEuuD/app/"><b>📚 CyberDocs</b><span>PDFs and the stuff that doesn't fit in a video.</span></a>
@@ -232,7 +241,7 @@
 
   <section class="w-help">
     <h2>Stuck? Ask me.</h2>
-    <p>Hit <b>Support</b> in the menu on the left and message me, or ask in the Discord. I read everything. Nobody here was born knowing this, so ask the "dumb" questions too.</p>
+    <p>Ask me in the <b>Discord</b>. I'm in there every day and I read everything. Nobody here was born knowing this, so ask the "dumb" questions too.</p>
   </section>
 
   <footer class="w-foot">CyberFlow's Academy · learn it in the right order</footer>
@@ -260,6 +269,26 @@
     t.querySelector('a.btn').addEventListener('click', () => { done[t.dataset.task] = true; save(); render(); });
   });
   render();
+})();
+</script>
+<script>
+(() => {
+  const v = document.getElementById('welcomeVideo'), btn = document.getElementById('welcomeSound');
+  if (!v) return;
+  const SEEN = 'cf_welcome_tour_seen';
+  let seen = false; try { seen = localStorage.getItem(SEEN) === '1'; } catch (e) {}
+  const mark = () => { try { localStorage.setItem(SEEN, '1'); } catch (e) {} };
+  v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime / v.duration > 0.9) mark(); });
+  v.addEventListener('ended', mark);
+  const withSound = () => { btn.hidden = true; v.muted = false; v.currentTime = 0; v.play().catch(() => {}); };
+  btn.addEventListener('click', withSound);
+  v.addEventListener('volumechange', () => { if (!v.muted) btn.hidden = true; });
+  if (seen) return;                                    // watched it once already: no autoplay, it's one click away
+  v.muted = false;
+  v.play().catch(() => {                               // the browser blocked sound (no click yet): start muted, offer sound
+    v.muted = true;
+    v.play().then(() => { btn.hidden = false; }).catch(() => { btn.hidden = false; });
+  });
 })();
 </script>
 <script src="../js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
