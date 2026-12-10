@@ -18,15 +18,49 @@
     });
   });
 
-  /* ---------- walkthrough video (self-hosted MP4): muted autoplay, one tap for sound from the start ---------- */
-  var tv = $('#tourVideo'), sound = $('#sound');
-  if (tv && reduce) { tv.autoplay = false; tv.pause(); }
-  function withSound(scroll) {
-    if (scroll) $('#tour').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  /* ---------- walkthrough video (self-hosted MP4): starts WITH sound when the browser allows it.
+     Most browsers block sound until the visitor's first click, so then it plays muted and the sound comes on at the
+     first tap / click / key press anywhere (while the video is on screen), from 0:00 if they're still early.
+     Someone who already heard it to the end gets the quiet muted loop on later visits. ---------- */
+  var tv = $('#tourVideo'), sound = $('#sound'), HEARD = 'cf_tour_heard', VOL = 0.5;
+  var heard = false; try { heard = localStorage.getItem(HEARD) === '1'; } catch (e) {}
+  function soundOn(restart) {
     if (!tv) return;
-    tv.currentTime = 0; tv.muted = false; tv.volume = 1; tv.loop = false; tv.controls = true;
+    if (restart) tv.currentTime = 0;
+    tv.muted = false; tv.volume = VOL; tv.loop = false; tv.controls = true;
     var pl = tv.play(); if (pl && pl.catch) pl.catch(function () {});
     if (sound) sound.hidden = true;
+  }
+  function withSound(scroll) {
+    if (scroll) $('#tour').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    soundOn(true);
+  }
+  function quietLoop() {
+    tv.muted = true; tv.loop = true; tv.controls = false;
+    var pl = tv.play(); if (pl && pl.catch) pl.catch(function () {});
+  }
+  function onScreen() { var r = tv.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight - 60; }
+  if (tv) {
+    tv.addEventListener('timeupdate', function () {
+      if (!tv.muted && tv.duration && tv.currentTime / tv.duration > 0.9) { try { localStorage.setItem(HEARD, '1'); } catch (e) {} }
+    });
+    if (reduce) { tv.autoplay = false; tv.pause(); }
+    else if (!heard) {
+      tv.muted = false; tv.volume = VOL; tv.loop = false;
+      var first = tv.play();
+      if (first && first.then) first.then(function () { tv.controls = true; if (sound) sound.hidden = true; }, function () {
+        quietLoop();
+        var evs = ['pointerdown', 'keydown', 'touchend'];
+        var on = function (e) {
+          if (!tv.muted) return stop();
+          if (e.target && e.target.closest && (e.target.closest('a') || (sound && sound.contains(e.target)))) return;
+          if (!onScreen()) return;
+          stop(); soundOn(tv.currentTime < 20);
+        };
+        var stop = function () { evs.forEach(function (n) { document.removeEventListener(n, on, true); }); };
+        evs.forEach(function (n) { document.addEventListener(n, on, true); });
+      });
+    }
   }
   if (sound) sound.addEventListener('click', function () { withSound(false); });
   var playTour = $('#playTour'); if (playTour) playTour.addEventListener('click', function () { withSound(true); });
