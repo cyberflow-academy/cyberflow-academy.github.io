@@ -18,25 +18,36 @@
     });
   });
 
-  /* ---------- walkthrough video (self-hosted MP4): plays muted with captions, the player controls are always there.
-     The big button (or the player's own volume) turns my voice on, from 0:00 for the button, and the captions off. ---------- */
-  var tv = $('#tourVideo'), sound = $('#sound');
+  /* ---------- walkthrough video (self-hosted MP4): plays muted with our own captions, player controls always there.
+     The sound icon turns my voice on at half volume (from 0:00 if they're still in the first 30 s, otherwise it carries on),
+     hides the captions and stops the loop; muting again in the player brings the icon and captions back. ---------- */
+  var tv = $('#tourVideo'), sound = $('#sound'), caps = $('#tourCaps'), VOL = 0.5, RESTART_BEFORE = 30;
+  var track = tv && tv.textTracks && tv.textTracks[0];
+  function silent() { return tv.muted || tv.volume === 0; }
+  function showCap() {
+    if (!caps) return;
+    var c = track && track.activeCues && track.activeCues[0];
+    if (c && caps.textContent !== c.text) caps.textContent = c.text;
+    caps.hidden = !c || !silent();
+  }
   function sync() {
     if (!tv) return;
-    var m = tv.muted || tv.volume === 0;
-    if (tv.textTracks && tv.textTracks[0]) tv.textTracks[0].mode = m ? 'showing' : 'hidden';
+    var m = silent();
     if (sound) sound.hidden = !m;
     tv.loop = m;
+    showCap();
   }
   function withSound(scroll) {
     if (scroll) $('#tour').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     if (!tv) return;
-    tv.currentTime = 0; tv.muted = false; if (tv.volume < 0.2) tv.volume = 1;
+    if (scroll || tv.currentTime < RESTART_BEFORE) tv.currentTime = 0;
+    tv.muted = false; tv.volume = VOL;
     var pl = tv.play(); if (pl && pl.catch) pl.catch(function () {});
     sync();
   }
   if (tv) {
     tv.controls = true;
+    if (track) { track.mode = 'hidden'; track.addEventListener('cuechange', showCap); }   // we draw the captions ourselves
     tv.addEventListener('volumechange', sync);
     if (reduce) { tv.autoplay = false; tv.pause(); }
     sync();
