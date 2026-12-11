@@ -314,3 +314,51 @@
     });
   }
 })();
+
+/* logo = back to top. The header is sticky, so jumping to #top (the header itself) did nothing. */
+(function () {
+  var b = document.querySelector('.brand[href="#top"]');
+  if (!b) return;
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {} }
+  });
+})();
+
+/* hero A/B: record which first screen this visitor got (as a 'sec' event, the collector only accepts known types) */
+window.addEventListener('load', function () {
+  var v = document.documentElement.getAttribute('data-hero');
+  if (v && typeof window.pulse === 'function') window.pulse('sec', 'ab_hero_' + v);
+});
+
+/* hero C: rotating real reviews + the tour in a lightbox */
+(function () {
+  if (document.documentElement.getAttribute('data-hero') !== 'c') return;
+  var Q = [
+    ['aliuarjun', "“Having this course is like I've got a roadmap on the first day.”", 'Kabir Dubey'],
+    ['spoofers', "“Hands down the best course I've been through.”", 'J Taylor'],
+    ['shisuu', "“Coming from a half finished TryHackMe course, your course helps me connect everything together.”", 'shisu'],
+    ['pinkylee', "“Absolutely no BS, straight to the core of every course offered.”", 'Mashell Casey'],
+    ['ox80', "“The community is really something special.”", 'ox80'],
+    ['lovelygems', "“DEF WORTH IT. The way he explains allows me to grasp everything.”", 'Victoria S']
+  ];
+  var box = document.querySelector('.hc-quote'), img = document.getElementById('hcQImg'), q = document.getElementById('hcQ'), by = document.getElementById('hcQBy'), i = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (box && !reduce) setInterval(function () {
+    box.classList.add('fade');
+    setTimeout(function () { i = (i + 1) % Q.length; img.src = 'assets/avatars/' + Q[i][0] + '.webp'; q.textContent = Q[i][1]; by.textContent = Q[i][2]; box.classList.remove('fade'); }, 350);
+  }, 4200);
+  var btn = document.getElementById('hcTour'), modal = document.getElementById('hcModal'), slot = document.getElementById('hcSlot'), x = document.getElementById('hcX');
+  var tour = document.getElementById('tour'), home = tour && tour.parentNode, tv = document.getElementById('tourVideo');
+  if (tv) { try { tv.pause(); } catch (e) {} }
+  function close() { if (!modal || modal.hidden) return; modal.hidden = true; if (tv) tv.pause(); if (home && tour) home.appendChild(tour); document.body.style.overflow = ''; }
+  if (btn && modal && tour) btn.addEventListener('click', function () {
+    slot.appendChild(tour); modal.hidden = false; document.body.style.overflow = 'hidden';
+    if (tv) { tv.currentTime = 0; tv.muted = false; tv.volume = .5; var p = tv.play(); if (p && p.catch) p.catch(function () {}); }
+  });
+  if (x) x.addEventListener('click', close);
+  if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();

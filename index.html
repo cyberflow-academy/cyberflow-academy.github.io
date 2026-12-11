@@ -18,8 +18,10 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<script>/* first screen: C is the default since 2026-12-11; ?hero=a|b still previews the older versions */
+(function(){var v='c';try{var q=new URLSearchParams(location.search).get('hero');if(q==='a'||q==='b')v=q}catch(e){}document.documentElement.setAttribute('data-hero',v)})();</script>
+<link rel="stylesheet" href="css/site.css?v=12">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -70,6 +72,24 @@
 
 <!-- ============ hero ============ -->
 <section class="hero">
+  <!-- C v2 (2026-12-11): calm and premium (Brilliant-style), personal headline, one button, the courses fanned out like cards -->
+  <div class="hc" data-ab="c">
+    <div class="wrap hc-in">
+      <a class="hc-proof" href="#reviews" data-t="hero_proof">
+        <span class="hc-faces"><img src="assets/avatars/aliuarjun.webp" alt="" width="28" height="28"><img src="assets/avatars/pinkylee.webp" alt="" width="28" height="28"><img src="assets/avatars/spoofers.webp" alt="" width="28" height="28"><img src="assets/avatars/ox80.webp" alt="" width="28" height="28"><img src="assets/avatars/shisuu.webp" alt="" width="28" height="28"></span>
+        <span>Loved by <b>1,000+ members</b><span class="hc-rate"> · <span class="stars">★★★★★</span> 4.8</span></span>
+      </a>
+      <h1 class="hc-h1">You've watched me hack.<br><em>Now let me teach you.</em></h1>
+      <p class="hc-sub">My whole path, from your first command to your first paid bug. 14 courses, 480+ lessons, and me in the Discord when you get stuck.</p>
+      <div class="hc-cta">
+        <a class="btn hc-go" data-t="hero_join" href="https://whop.com/c/cyberflow/month29?promoCode=CYBER50">Join for $15.22 <span aria-hidden="true">→</span></a>
+        <button class="hc-tour" type="button" id="hcTour" data-t="watch_tour"><span class="hc-play" aria-hidden="true"></span>Watch the 60-second tour</button>
+      </div>
+      <ul class="hc-fine"><li>50% off your first month, applied</li><li>Then $30.45/mo</li><li>Cancel anytime</li></ul>
+    </div>
+    <div class="fan" aria-label="Some of the courses inside"><a class="fan-card" style="--x:-636px;--y:72px;--r:-9deg;--ry:18deg;--s:0.82;--z:7;--d:0.24s" data-t="hero_cover" href="courses/osint/"><img src="assets/covers/osint.webp" alt="" width="1280" height="720"></a><a class="fan-card" style="--x:-424px;--y:32px;--r:-6deg;--ry:12deg;--s:0.88;--z:8;--d:0.16s" data-t="hero_cover" href="courses/website-hacking/"><img src="assets/covers/website-hacking.webp" alt="" width="1280" height="720"></a><a class="fan-card" style="--x:-212px;--y:8px;--r:-3deg;--ry:6deg;--s:0.94;--z:9;--d:0.08s" data-t="hero_cover" href="courses/networking/"><img src="assets/covers/networking.webp" alt="" width="1280" height="720"></a><a class="fan-card" style="--x:0px;--y:0px;--r:0deg;--ry:0deg;--s:1.00;--z:10;--d:0.00s" data-t="hero_cover" href="courses/full-ethical-hacking-3-0/"><img src="assets/covers/full-ethical-hacking-3-0.webp" alt="" width="1280" height="720"></a><a class="fan-card" style="--x:212px;--y:8px;--r:3deg;--ry:-6deg;--s:0.94;--z:9;--d:0.08s" data-t="hero_cover" href="courses/bug-bounty/"><img src="assets/covers/bug-bounty.webp" alt="" width="1280" height="720"></a><a class="fan-card" style="--x:424px;--y:32px;--r:6deg;--ry:-12deg;--s:0.88;--z:8;--d:0.16s" data-t="hero_cover" href="courses/reverse-engineering/"><img src="assets/covers/reverse-engineering.webp" alt="" width="1280" height="720"></a><a class="fan-card" style="--x:636px;--y:72px;--r:9deg;--ry:-18deg;--s:0.82;--z:7;--d:0.24s" data-t="hero_cover" href="courses/python-for-hackers/"><img src="assets/covers/python-for-hackers.webp" alt="" width="1280" height="720"></a></div>
+  </div>
+  <div class="hc-modal" id="hcModal" hidden><button class="hc-x" type="button" id="hcX" aria-label="Close the tour">✕</button><div class="hc-slot" id="hcSlot"></div></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <a class="hi" data-t="hero_channel" href="https://www.youtube.com/@cyberflow10" rel="noopener">
@@ -77,12 +97,27 @@
         <span><b>Hey, it's CyberFlow</b> 👋<br><small>435k subscribers on YouTube</small></span>
       </a>
       <h1 class="h1"><span class="h1-a">Grab a coffee. ☕</span> <em>Let's learn hacking.</em></h1>
-      <p class="lead">I'll take you from your very first terminal command to finding real bugs and getting paid for them, one step at a time. And when you get stuck, I'm right there in the Discord.</p>
-      <div class="cta-row">
+      <p class="lead" data-ab="a">I'll take you from your very first terminal command to finding real bugs and getting paid for them, one step at a time. And when you get stuck, I'm right there in the Discord.</p>
+      <div class="cta-row" data-ab="a">
         <a class="btn" data-t="start_path" href="#pricing">🚀 Start the path</a>
         <button class="btn btn-ghost" type="button" id="playTour" data-t="watch_tour">▶️ Watch the tour</button>
       </div>
-      <p class="hero-proof"><span class="stars">★★★★★</span> <b>4.8</b> from 126 reviews · <b>1,000+</b> members</p>
+      <p class="hero-proof" data-ab="a"><span class="stars">★★★★★</span> <b>4.8</b> from 126 reviews · <b>1,000+</b> members</p>
+
+      <!-- B: the offer lives in the first screen, one button straight to checkout -->
+      <p class="lead lead-b" data-ab="b">One path from your first terminal command to getting paid for real bugs. 14 courses, 480+ lessons, 87 hands-on labs, and a Discord where I answer you.</p>
+      <div class="deal" data-ab="b">
+        <p class="deal-tag">🎟️ 50% off your first month · <b>already applied</b></p>
+        <div class="deal-row">
+          <a class="btn btn-deal" data-t="hero_join" href="https://whop.com/c/cyberflow/month29?promoCode=CYBER50">Join for $15.22 <span aria-hidden="true">→</span></a>
+          <p class="deal-price"><s>$30.45</s> first month<br><small>then $30.45/mo · cancel anytime</small></p>
+        </div>
+        <p class="deal-fine"><span>⚡ Instant access</span><span>🔒 Secure checkout on Whop</span><a data-t="hero_see_lessons" href="courses/">See every lesson first →</a></p>
+      </div>
+      <div class="proof-b" data-ab="b">
+        <p class="hero-proof"><span class="stars">★★★★★</span> <b>4.8</b> from 126 reviews · <b>1,000+</b> members</p>
+        <p class="quote-b">“Better than any school I've attended.” <span>Tom, on Whop</span></p>
+      </div>
     </div>
 
     <figure class="tour" id="tour">
@@ -364,7 +399,7 @@ access granted. welcome in.</pre></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/site.js?v=9" defer></script>
+<script src="js/site.js?v=11" defer></script>
 <script src="js/eggs.js" defer></script>
 <script src="js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>
