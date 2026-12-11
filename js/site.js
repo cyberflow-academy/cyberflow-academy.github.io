@@ -362,3 +362,10 @@ window.addEventListener('load', function () {
   if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
+
+/* hero reel: course name follows the clip; click opens the tour */
+(function(){var v=document.getElementById('hcReelVid'),n=document.getElementById('hcReelName'),b=document.getElementById('hcReel');if(!v||!n)return;
+var names=['Website Hacking','Reverse Engineering','OSINT','Full Ethical Hacking 3.0'],last=0;
+v.addEventListener('timeupdate',function(){var i=Math.min(3,Math.floor((v.currentTime+0.3)/3.6));if(i!==last){last=i;n.textContent=names[i]}});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+b.addEventListener('click',function(){var t=document.getElementById('hcTour');if(t)t.click()});})();

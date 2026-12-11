@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&display=swap">
 <script>/* first screen: C is the default since 2026-12-11; ?hero=a|b still previews the older versions */
 (function(){var v='c';try{var q=new URLSearchParams(location.search).get('hero');if(q==='a'||q==='b')v=q}catch(e){}document.documentElement.setAttribute('data-hero',v)})();</script>
-<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=17">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -86,9 +86,17 @@
         <button class="hc-tour" type="button" id="hcTour" data-t="watch_tour"><span class="hc-play" aria-hidden="true"></span>Watch the 60-second tour</button>
       </div>
       <p class="hc-terms">50% off your first month, already applied. Then $30.45/mo, cancel anytime.</p>
-      <ul class="hc-fine"><li>Hacking from lesson one</li><li>87 hands-on labs</li><li>I answer you in the Discord</li><li>Every new course included</li></ul>
+      <div class="hc-promise">
+        <div><b>Start from zero</b><span>No experience needed</span></div>
+        <div><b>Hack from day one</b><span>On real, legal labs</span></div>
+        <div><b>Never stuck alone</b><span>I answer in the Discord</span></div>
+      </div>
     </div>
-    <div class="fan" aria-label="Some of the courses inside"><div class="fan-row"><a class="fan-card" data-t="hero_cover" href="courses/osint/"><img src="assets/covers/osint.webp" alt="" width="1280" height="720"></a><a class="fan-card" data-t="hero_cover" href="courses/website-hacking/"><img src="assets/covers/website-hacking.webp" alt="" width="1280" height="720"></a><a class="fan-card" data-t="hero_cover" href="courses/networking/"><img src="assets/covers/networking.webp" alt="" width="1280" height="720"></a><a class="fan-card" data-t="hero_cover" href="courses/full-ethical-hacking-3-0/"><img src="assets/covers/full-ethical-hacking-3-0.webp" alt="" width="1280" height="720"></a><a class="fan-card" data-t="hero_cover" href="courses/bug-bounty/"><img src="assets/covers/bug-bounty.webp" alt="" width="1280" height="720"></a><a class="fan-card" data-t="hero_cover" href="courses/reverse-engineering/"><img src="assets/covers/reverse-engineering.webp" alt="" width="1280" height="720"></a><a class="fan-card" data-t="hero_cover" href="courses/python-for-hackers/"><img src="assets/covers/python-for-hackers.webp" alt="" width="1280" height="720"></a></div></div>
+    <div class="reel" aria-label="Real lessons from inside the academy">
+      <button class="reel-frame" type="button" id="hcReel" data-t="hero_reel" aria-label="Watch the 60-second tour">
+        <video id="hcReelVid" src="assets/video/hero-reel.mp4" poster="assets/video/hero-reel.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      </button>
+    </div>
   </div>
   <div class="hc-modal" id="hcModal" hidden><button class="hc-x" type="button" id="hcX" aria-label="Close the tour">✕</button><div class="hc-slot" id="hcSlot"></div></div>
   <div class="wrap hero-grid">
@@ -400,7 +408,7 @@ access granted. welcome in.</pre></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/site.js?v=11" defer></script>
+<script src="js/site.js?v=12" defer></script>
 <script src="js/eggs.js" defer></script>
 <script src="js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>
