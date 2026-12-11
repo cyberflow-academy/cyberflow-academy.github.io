@@ -522,9 +522,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @keyframes nudge { 0%, 78%, 100% { transform: rotate(0) scale(1); } 82% { transform: rotate(-14deg) scale(1.12); } 86% { transform: rotate(12deg) scale(1.12); } 90% { transform: rotate(-8deg) scale(1.06); } 94% { transform: rotate(4deg) scale(1); } }
 @keyframes wave { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 .tour-frame { container-type: inline-size; }
-.tour-caps { position: absolute; left: 50%; bottom: max(15%, 52px); transform: translateX(-50%); z-index: 2; margin: 0; max-width: 88%; width: max-content;
+.tour-caps { position: absolute; left: 50%; bottom: 16px; transition: bottom .22s ease; transform: translateX(-50%); z-index: 2; margin: 0; max-width: 88%; width: max-content;
   padding: .3em .75em .34em; border-radius: .5em; background: rgba(8, 8, 12, .84); box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
   color: #fff; font: 700 clamp(13px, 1.3vw, 21px)/1.25 var(--f); font-size: clamp(13px, 3.1cqi, 23px); letter-spacing: .005em; text-align: center; pointer-events: none; }
 .tour-caps[hidden] { display: none; }
+.tour-frame.ctl .tour-caps { bottom: 72px; }
+.tour-frame video::-webkit-media-controls-toggle-closed-captions-button { display: none; }
 @media (prefers-reduced-motion: reduce) { .tour-frame .sound, .tour-frame .sound svg { animation: none; } }
-@media (max-width: 560px) { .tour-frame .sound { width: 40px; height: 40px; right: 10px; top: 10px; } .tour-frame .sound svg { width: 21px; height: 21px; } .tour-caps { bottom: 46px; max-width: 92%; } }
+@media (max-width: 560px) { .tour-frame .sound { width: 40px; height: 40px; right: 10px; top: 10px; } .tour-frame .sound svg { width: 21px; height: 21px; } .tour-caps { max-width: 92%; bottom: 12px; } .tour-frame.ctl .tour-caps { bottom: 70px; } }

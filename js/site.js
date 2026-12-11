@@ -48,7 +48,19 @@
   if (tv) {
     tv.controls = true;
     if (track) { track.mode = 'hidden'; track.addEventListener('cuechange', showCap); }   // we draw the captions ourselves
+    if (tv.textTracks && tv.textTracks.addEventListener) tv.textTracks.addEventListener('change', function () {
+      if (track && track.mode === 'showing') track.mode = 'hidden';                       // never the browser's own copy on top
+    });
     tv.addEventListener('volumechange', sync);
+    // the player bar shows on hover / tap / pause and hides ~3 s later: the captions move up just above it, then back down
+    var frame = tv.closest('.tour-frame'), ctlT = 0;
+    var ctl = function (ms) { clearTimeout(ctlT); frame.classList.add('ctl'); if (ms) ctlT = setTimeout(function () { if (!tv.paused) frame.classList.remove('ctl'); }, ms); };
+    if (frame) {
+      frame.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') ctl(2800); });
+      frame.addEventListener('pointerdown', function () { ctl(3400); });
+      frame.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !tv.paused) { clearTimeout(ctlT); frame.classList.remove('ctl'); } });
+      tv.addEventListener('pause', function () { ctl(0); });
+    }
     if (reduce) { tv.autoplay = false; tv.pause(); }
     sync();
   }
