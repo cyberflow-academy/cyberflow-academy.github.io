@@ -690,3 +690,42 @@ html[data-hero="c"] .fan { display: none; }
   .hc-promise > div span::before { content: "· "; }
   .hc-promise b { font-size: 13.5px; }
 }
+
+/* hero v6 (2026-12-11): still product shot of a real lesson + floating glass chips (nothing moves) */
+.shot { margin-top: 52px; padding: 0 24px; display: flex; justify-content: center; }
+.shot-stage { position: relative; width: min(880px, 100%); }
+.shot-stage::before { content: ""; position: absolute; inset: -10% -8% 10%; background: radial-gradient(60% 55% at 50% 35%, rgba(255,190,80,.16), transparent 70%); filter: blur(30px); pointer-events: none; }
+.shot-win { position: relative; display: block; border-radius: 16px; overflow: hidden; background: #0b0b0d;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 1px 0 rgba(255,255,255,.08) inset, 0 50px 100px -40px rgba(0,0,0,.95);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); }
+.shot-win img { display: block; width: 100%; height: auto; }
+.chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; text-align: left;
+  background: rgba(22,22,26,.78); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 1px 0 rgba(255,255,255,.1) inset, 0 18px 40px -16px rgba(0,0,0,.9); color: var(--text); }
+.chip b { font-weight: 700; font-size: 14px; letter-spacing: -.01em; }
+.chip small { display: block; font-size: 11.5px; color: var(--muted); }
+.chip-now { left: -56px; top: 34px; }
+.chip-play { width: 30px; height: 30px; border-radius: 50%; background: #ffd36a; position: relative; flex: none; }
+.chip-play::after { content: ""; position: absolute; left: 12px; top: 9px; border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent #16161a; }
+.chip-ok { right: -44px; top: 118px; }
+.chip-check { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(61,220,132,.16); color: #3ddc84; font-weight: 800; font-size: 13px; }
+.chip-rev { right: 40px; top: 228px; max-width: 290px; align-items: flex-start; padding: 12px 14px; }
+.chip-rev img { width: 34px; height: 34px; border-radius: 50%; flex: none; }
+.chip-rev .stars { font-size: 11px; color: #ffd36a; letter-spacing: 1px; }
+.chip-rev p { margin: 2px 0 3px; font-size: 13.5px; line-height: 1.35; font-weight: 600; color: var(--text); }
+@media (max-width: 1060px) { .chip-now { left: -16px; } .chip-ok { right: -12px; } }
+@media (max-width: 760px) {
+  .shot { margin-top: 34px; padding: 0 16px; }
+  .shot-win { border-radius: 12px; }
+  .chip { padding: 7px 10px; border-radius: 11px; gap: 7px; }
+  .chip b { font-size: 12px; } .chip small { font-size: 10px; }
+  .chip-now { left: -6px; top: -18px; } .chip-play { width: 22px; height: 22px; } .chip-play::after { left: 9px; top: 6px; border-width: 5px 0 5px 7px; }
+  .chip-ok { right: -6px; top: 46%; } .chip-check { width: 19px; height: 19px; font-size: 11px; }
+  .chip-rev { display: none; }
+}
+.shot-win { -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent 99%); mask-image: linear-gradient(to bottom, #000 64%, transparent 99%); }
+.chip-now { left: -58px; top: 172px; }
+.chip-ok { right: -46px; top: 96px; }
+.chip-rev { right: -30px; left: auto; top: 292px; }
+@media (max-width: 1060px) { .chip-now { left: -14px; } .chip-ok, .chip-rev { right: -12px; } }
+@media (max-width: 760px) { .chip-now { left: -6px; top: 38%; } .chip-ok { right: -6px; top: 14%; } }

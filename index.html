@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&display=swap">
 <script>/* first screen: C is the default since 2026-12-11; ?hero=a|b still previews the older versions */
 (function(){var v='c';try{var q=new URLSearchParams(location.search).get('hero');if(q==='a'||q==='b')v=q}catch(e){}document.documentElement.setAttribute('data-hero',v)})();</script>
-<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="css/site.css?v=24">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -92,10 +92,15 @@
         <div><b>Never stuck alone</b><span>I answer in the Discord</span></div>
       </div>
     </div>
-    <div class="reel" aria-label="Real lessons from inside the academy">
-      <button class="reel-frame" type="button" id="hcReel" data-t="hero_reel" aria-label="Watch the 60-second tour">
-        <video id="hcReelVid" src="assets/video/hero-reel.mp4" poster="assets/video/hero-reel.jpg" muted loop playsinline autoplay preload="metadata"></video>
-      </button>
+    <div class="shot" aria-label="Inside a real lesson">
+      <div class="shot-stage">
+        <a class="shot-win" href="courses/reverse-engineering/" data-t="hero_shot" aria-label="See the Reverse Engineering course">
+          <img src="assets/hero-still.jpg?v=2" alt="A real lesson: Loops and Function Calls, C next to the assembly it becomes" width="1280" height="720" decoding="async">
+        </a>
+        <div class="chip chip-now"><span class="chip-play"></span><div><small>Now watching</small><b>Reverse Engineering</b></div></div>
+        <div class="chip chip-ok"><span class="chip-check">✓</span><b>Lesson complete</b></div>
+        <div class="chip chip-rev"><img src="assets/avatars/spoofers.webp" alt="" width="34" height="34"><div><span class="stars">★★★★★</span><p>“Hands down the best course I've been through.”</p><small>J Taylor, on Whop</small></div></div>
+      </div>
     </div>
   </div>
   <div class="hc-modal" id="hcModal" hidden><button class="hc-x" type="button" id="hcX" aria-label="Close the tour">✕</button><div class="hc-slot" id="hcSlot"></div></div>
