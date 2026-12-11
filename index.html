@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -89,9 +89,11 @@
       <p class="note note-tour"><span>me showing you literally everything inside</span><svg class="arr"><use href="#arrow"/></svg></p>
       <div class="tour-frame">
         <video id="tourVideo" src="assets/video/academy-walkthrough.mp4" poster="assets/video/academy-walkthrough.webp"
-          autoplay muted loop playsinline preload="auto" width="1920" height="1080"
-          aria-label="CyberFlow walks you through everything inside the Academy"></video>
-        <button class="sound" id="sound" type="button" data-t="sound_on">🔊 Tap for sound</button>
+          autoplay muted loop playsinline controls preload="auto" width="1920" height="1080"
+          aria-label="CyberFlow walks you through everything inside the Academy">
+          <track kind="captions" src="assets/video/academy-walkthrough.vtt" srclang="en" label="English" default>
+        </video>
+        <button class="sound" id="sound" type="button" data-t="sound_on" aria-label="Turn on the sound" title="Tap for sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><g class="x"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g><g class="waves"><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.4 6.6a7.6 7.6 0 0 1 0 10.8"/></g></svg></button>
       </div>
     </figure>
   </div>
@@ -361,7 +363,7 @@ access granted. welcome in.</pre></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/site.js?v=6" defer></script>
+<script src="js/site.js?v=7" defer></script>
 <script src="js/eggs.js" defer></script>
 <script src="js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>

@@ -505,3 +505,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sp-link:hover, .sp-link:focus-visible { color: #fff; border-bottom-color: var(--red, #e0243a); }
 .sp-link:hover span { transform: translateX(3px); opacity: 1; }
 .sp-list li .sp-link span { font-family: inherit; font-size: inherit; color: inherit; font-weight: inherit; }
+
+
+/* ---------- hero walkthrough: small playful mute icon + captions while muted (v7) ---------- */
+.tour-frame .sound { z-index: 3; width: 46px; height: 46px; padding: 0; border-radius: 50%; display: grid; place-items: center; font-size: 0; cursor: pointer; animation: pulse 2.2s ease-in-out infinite; transition: transform .18s ease, background .15s; }
+.tour-frame .sound[hidden] { display: none !important; }
+.tour-frame .sound svg { width: 24px; height: 24px; overflow: visible; animation: nudge 3.4s ease-in-out infinite; transform-origin: 40% 50%; }
+.tour-frame .sound .spk { fill: #fff; }
+.tour-frame .sound .x path, .tour-frame .sound .waves path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+.tour-frame .sound .waves { opacity: 0; transition: opacity .2s; }
+.tour-frame .sound .x { transition: opacity .2s; }
+.tour-frame .sound:hover, .tour-frame .sound:focus-visible { transform: scale(1.12); background: var(--red-hi); }
+.tour-frame .sound:hover .x, .tour-frame .sound:focus-visible .x { opacity: 0; }
+.tour-frame .sound:hover .waves, .tour-frame .sound:focus-visible .waves { opacity: 1; }
+.tour-frame .sound:hover .waves path:nth-child(2), .tour-frame .sound:focus-visible .waves path:nth-child(2) { animation: wave .9s ease-in-out infinite; }
+@keyframes nudge { 0%, 78%, 100% { transform: rotate(0) scale(1); } 82% { transform: rotate(-14deg) scale(1.12); } 86% { transform: rotate(12deg) scale(1.12); } 90% { transform: rotate(-8deg) scale(1.06); } 94% { transform: rotate(4deg) scale(1); } }
+@keyframes wave { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.tour-frame video::cue { font-family: var(--f); font-weight: 700; color: #fff; background: rgba(10, 10, 14, .78); }
+@media (prefers-reduced-motion: reduce) { .tour-frame .sound, .tour-frame .sound svg { animation: none; } }
+@media (max-width: 560px) { .tour-frame .sound { width: 40px; height: 40px; right: 10px; top: 10px; } .tour-frame .sound svg { width: 21px; height: 21px; } }
