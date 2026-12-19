@@ -390,3 +390,41 @@ b.addEventListener('click',function(){var t=document.getElementById('hcTour');if
     });
   }, { passive: true });
 })();
+
+/* hero line 1 types itself (2026-12-19): only when the head set html.tw (hero C, motion OK, highlight API).
+   The text node is never touched: untyped letters are painted transparent and a caret follows the typed ones. */
+(function () {
+  var root = document.documentElement, l1 = document.querySelector('.hc-h1 .hc-l1');
+  if (!l1 || !root.classList.contains('tw') || root.getAttribute('data-hero') !== 'c') return;
+  var h1 = l1.parentNode, tn = l1.firstChild, stat = h1.querySelector('.hc-caret');
+  if (!tn || tn.nodeType !== 3 || !stat || !(window.CSS && CSS.highlights && window.Highlight)) { root.classList.remove('tw'); return; }
+  var n = tn.data.length, hidden = document.createRange(), r = document.createRange(), cur = document.createElement('span'), lx = 0, ly = 0;
+  hidden.setStart(tn, 0); hidden.setEnd(tn, n);
+  CSS.highlights.set('hc-tw', new Highlight(hidden));
+  cur.className = 'hc-twc'; cur.setAttribute('aria-hidden', 'true'); h1.appendChild(cur);
+  h1.classList.add('tw-on');
+  function rect(a) { r.setStart(tn, a); r.setEnd(tn, a + 1); return r.getBoundingClientRect(); }
+  function place(i) {                                         // caret just after the i typed letters
+    var H = h1.getBoundingClientRect(), S = stat.getBoundingClientRect(), P = rect(n - 1);
+    var gap = S.left - P.right, drop = S.bottom - P.bottom, C, x, b;
+    if (i === 0) { C = rect(0); x = C.left - gap - S.width; } else { C = rect(i - 1); x = C.right + gap; }
+    if (!C.width && !C.height) { x = lx; b = ly; } else { b = C.bottom + drop; }  // a collapsed space: stay put
+    lx = x; ly = b;
+    cur.style.transform = 'translate(' + (x - H.left).toFixed(1) + 'px,' + (b - S.height - H.top).toFixed(1) + 'px)';
+  }
+  var i = 0, t0 = Date.now(); place(0);
+  function next() {
+    i++; hidden.setStart(tn, i); place(i);
+    if (i >= n) {
+      setTimeout(function () { CSS.highlights.delete('hc-tw'); if (cur.parentNode) cur.parentNode.removeChild(cur); h1.classList.add('tw-done'); }, 60);
+      return;
+    }
+    var d = 28 + Math.random() * 22;                          // ~38 ms a letter, a little uneven like real typing
+    if (tn.data.charAt(i - 1) === ' ') d += 35;
+    setTimeout(next, d);
+  }
+  var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();   // type on the final font, never through a font swap
+  Promise.race([fonts, new Promise(function (ok) { setTimeout(ok, 1000); })]).then(function () {
+    place(0); setTimeout(next, Math.max(80, 300 - (Date.now() - t0)));
+  });
+})();
