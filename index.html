@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&display=swap">
 <script>/* first screen: C is the default since 2026-12-11; ?hero=a|b still previews the older versions */
 (function(){var v='c';try{var q=new URLSearchParams(location.search).get('hero');if(q==='a'||q==='b')v=q}catch(e){}document.documentElement.setAttribute('data-hero',v)})();</script>
-<link rel="stylesheet" href="css/site.css?v=24">
+<link rel="stylesheet" href="css/site.css?v=25">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -79,10 +79,10 @@
         <span class="hc-faces"><img src="assets/avatars/aliuarjun.webp" alt="" width="28" height="28"><img src="assets/avatars/pinkylee.webp" alt="" width="28" height="28"><img src="assets/avatars/spoofers.webp" alt="" width="28" height="28"><img src="assets/avatars/ox80.webp" alt="" width="28" height="28"><img src="assets/avatars/shisuu.webp" alt="" width="28" height="28"></span>
         <span>Loved by <b>1,000+ members</b><span class="hc-rate"> · <span class="stars">★★★★★</span> 4.8</span></span>
       </a>
-      <h1 class="hc-h1">You've watched me hack.<br><em>Now let me teach you.</em></h1>
+      <h1 class="hc-h1">You've watched me hack.<span class="hc-caret" aria-hidden="true"></span><br><em>Now let me teach you.</em></h1>
       <p class="hc-sub">My whole path, from your first command to your first paid bug. 14 courses, 480+ lessons, and me in the Discord when you get stuck.</p>
       <div class="hc-cta">
-        <a class="btn hc-go" data-t="hero_join" href="https://whop.com/c/cyberflow/month29?promoCode=CYBER50">Join for $15.22 <span aria-hidden="true">→</span><i class="hc-off">50% OFF</i></a>
+        <a class="btn hc-go" data-t="hero_join" href="https://whop.com/c/cyberflow/month29?promoCode=CYBER50" aria-label="Join for $15.22 instead of $30.45, 50% off your first month"><span class="hc-label">Join for<s class="hc-was" aria-hidden="true"><span class="hc-was-c"><span class="hc-was-t">$30.45</span></span></s> $15.22</span> <span aria-hidden="true">→</span><i class="hc-off" aria-hidden="true">50% OFF</i></a>
         <button class="hc-tour" type="button" id="hcTour" data-t="watch_tour"><span class="hc-play" aria-hidden="true"></span>Watch the 60-second tour</button>
       </div>
       <p class="hc-terms">50% off your first month, already applied. Then $30.45/mo, cancel anytime.</p>
@@ -413,7 +413,7 @@ access granted. welcome in.</pre></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/site.js?v=12" defer></script>
+<script src="js/site.js?v=13" defer></script>
 <script src="js/eggs.js" defer></script>
 <script src="js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>

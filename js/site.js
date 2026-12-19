@@ -369,3 +369,24 @@ var names=['Website Hacking','Reverse Engineering','OSINT','Full Ethical Hacking
 v.addEventListener('timeupdate',function(){var i=Math.min(3,Math.floor((v.currentTime+0.3)/3.6));if(i!==last){last=i;n.textContent=names[i]}});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 b.addEventListener('click',function(){var t=document.getElementById('hcTour');if(t)t.click()});})();
+
+/* hero Join (2026-12-19): leans a few px toward a nearby cursor and glows a touch brighter. Desktop only, not with reduced motion. */
+(function () {
+  var go = document.querySelector('.hc-go');
+  if (!go || !window.matchMedia || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf = 0, R = 110, MAX = 6, lx = 0, ly = 0;
+  function set(x, y, near) { go.style.setProperty('--mx', x.toFixed(2) + 'px'); go.style.setProperty('--my', y.toFixed(2) + 'px'); go.classList.toggle('near', near); }
+  document.addEventListener('mousemove', function (e) {
+    lx = e.clientX; ly = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      var r = go.getBoundingClientRect(), dx = lx - (r.left + r.width / 2), dy = ly - (r.top + r.height / 2);
+      var d = Math.hypot(Math.max(0, Math.abs(dx) - r.width / 2), Math.max(0, Math.abs(dy) - r.height / 2));
+      if (d < R) {
+        var k = 1 - d / R, c = function (v) { return Math.max(-1, Math.min(1, v)); };
+        set(c(dx / (r.width / 2 + R)) * MAX * k, c(dy / (r.height / 2 + R)) * MAX * k, true);
+      } else if (go.classList.contains('near')) set(0, 0, false);
+    });
+  }, { passive: true });
+})();

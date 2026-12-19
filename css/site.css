@@ -729,3 +729,77 @@ html[data-hero="c"] .fan { display: none; }
 .chip-rev { right: -30px; left: auto; top: 292px; }
 @media (max-width: 1060px) { .chip-now { left: -14px; } .chip-ok, .chip-rev { right: -12px; } }
 @media (max-width: 760px) { .chip-now { left: -6px; top: 38%; } .chip-ok { right: -6px; top: 14%; } }
+
+
+/* ---------- hero C: subtle life (2026-12-19). One calm entrance on load, then only slow ambient touches.
+   The Join button stays the brightest, most alive thing. Nothing moves for reduced-motion visitors. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-hero="c"] .hc-proof { animation: hc-up .7s cubic-bezier(.2,.8,.2,1) .05s both; }
+  html[data-hero="c"] .hc-h1 { animation: hc-up .8s cubic-bezier(.2,.8,.2,1) .15s both; }
+  html[data-hero="c"] .hc-h1 em { display: inline-block; padding: 0 .1em .06em; margin: 0 -.1em -.06em;
+    background: linear-gradient(100deg, #ffd36a 0%, #ffd36a 34%, #ffe7a3 44%, #fff1c9 50%, #ffe7a3 56%, #ffd36a 66%, #ffd36a 100%) 0 0 / 200% 100% repeat-x;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: hc-wipe 1s cubic-bezier(.65,0,.25,1) .5s both, hc-gold 9s linear 1.5s infinite; }
+  html[data-hero="c"] .hc-sub { animation: hc-up .8s cubic-bezier(.2,.8,.2,1) .7s both; }
+  html[data-hero="c"] .hc-cta { animation: hc-up .8s cubic-bezier(.2,.8,.2,1) .85s both; }
+  html[data-hero="c"] .hc-terms { animation: hc-fade .8s ease 1.05s both; }
+  html[data-hero="c"] .hc-promise > div { animation: hc-up .7s cubic-bezier(.2,.8,.2,1) 1.1s both; }
+  html[data-hero="c"] .hc-promise > div:nth-child(2) { animation-delay: 1.2s; }
+  html[data-hero="c"] .hc-promise > div:nth-child(3) { animation-delay: 1.3s; }
+  html[data-hero="c"] .shot-stage { animation: hc-rise 1.1s cubic-bezier(.2,.8,.2,1) .95s both; }
+  html[data-hero="c"] .shot-stage::before { animation: hc-breathe 7s ease-in-out 2.2s infinite; }
+  html[data-hero="c"] .chip { animation: hc-pop .6s cubic-bezier(.2,1.35,.4,1) 1.55s both, hc-float 7s ease-in-out 2.2s infinite; }
+  html[data-hero="c"] .chip-ok { animation-delay: 1.72s, -2.4s; animation-duration: .6s, 7.6s; }
+  html[data-hero="c"] .chip-rev { animation-delay: 1.89s, -4.6s; animation-duration: .6s, 8.2s; }
+  html[data-hero="c"] .chip-play { animation: hc-live 2.6s ease-out 2.6s infinite; }
+  html[data-hero="c"] .hc-go::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(110deg, transparent 32%, rgba(255,255,255,.55) 47%, transparent 62%) 160% 0 / 230% 100% no-repeat;
+    animation: hc-shine 7s ease-in-out 2.4s infinite; }
+}
+@keyframes hc-up { from { opacity: 0; translate: 0 14px; filter: blur(4px); } }
+@keyframes hc-fade { from { opacity: 0; } }
+@keyframes hc-wipe { from { clip-path: inset(-25% 100% -30% -8%); translate: 0 6px; } to { clip-path: inset(-25% -8% -30% -8%); translate: 0 0; } }
+@keyframes hc-gold { from { background-position: 0 0; } to { background-position: -200% 0; } } /* one 2x-wide tile per loop: seamless */
+@keyframes hc-rise { from { opacity: 0; translate: 0 36px; scale: .985; } }
+@keyframes hc-pop { from { opacity: 0; scale: .88; } }
+@keyframes hc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes hc-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes hc-live { 0% { box-shadow: 0 0 0 0 rgba(255,211,106,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(255,211,106,0); } }
+@keyframes hc-shine { 0%, 74% { background-position: 160% 0; } 94%, 100% { background-position: -70% 0; } }
+
+/* ---------- hero Join button (2026-12-19): honest price anchor, a pressable edge, a gentle pull toward a nearby cursor,
+   and the 50% OFF sticker slaps on once as the hero lands. ---------- */
+.hc-go .hc-label { transition: none; }
+.hc-go:hover .hc-label { transform: none; }
+/* the old price stays hidden at rest. On hover the button widens smoothly (exact width: grid 0fr -> 1fr),
+   the price glides up into the gap, then a line draws through it. Leaving reverses it gently. */
+.hc-was { display: inline-grid; grid-template-columns: 0fr; text-decoration: none; font-weight: 700; font-size: .74em;
+  transition: grid-template-columns .45s cubic-bezier(.4,0,.2,1) .1s; }
+.hc-go .hc-was-c { display: block; min-width: 0; overflow: hidden; transform: none; transition: none; }
+.hc-go:hover .hc-was-c { transform: none; } /* the arrow's hover nudge (.hc-go:hover span) must not move the old price */
+.hc-go .hc-was-t { display: inline-block; position: relative; padding-left: .32em; white-space: nowrap; opacity: 0; transform: translateY(.55em); filter: blur(2px);
+  transition: opacity .18s, transform .22s, filter .18s; }
+.hc-go .hc-was-t::after { content: ""; position: absolute; left: .32em; right: 0; top: 54%; height: 2px; border-radius: 2px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform .14s; }
+.hc-go:hover .hc-was, .hc-go:focus-visible .hc-was { grid-template-columns: 1fr; transition: grid-template-columns .55s cubic-bezier(.4,0,.2,1) .05s; }
+.hc-go:hover .hc-was-t, .hc-go:focus-visible .hc-was-t { opacity: .55; transform: none; filter: none;
+  transition: opacity .4s ease .22s, transform .5s cubic-bezier(.2,.8,.2,1) .22s, filter .4s ease .22s; }
+.hc-go:hover .hc-was-t::after, .hc-go:focus-visible .hc-was-t::after { transform: scaleX(1); transition: transform .32s cubic-bezier(.4,0,.2,1) .62s; }
+html[data-hero="c"] .hc-go { --edge: #b98d00; translate: var(--mx, 0px) var(--my, 0px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.55) inset, 0 4px 0 var(--edge), 0 18px 40px -14px rgba(245,194,15,.65);
+  transition: translate .35s cubic-bezier(.2,.8,.2,1), transform .15s, background .15s, box-shadow .2s; }
+html[data-hero="c"] .hc-go:hover, html[data-hero="c"] .hc-go.near { box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 5px 0 var(--edge), 0 24px 52px -12px rgba(245,194,15,.9); }
+html[data-hero="c"] .hc-go:hover { transform: translateY(-2px); }
+html[data-hero="c"] .hc-go:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 1px 0 var(--edge), 0 10px 24px -12px rgba(245,194,15,.6); }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-hero="c"] .hc-off { animation: hc-stamp .55s cubic-bezier(.2,1.6,.4,1) 1.5s both; }
+}
+@keyframes hc-stamp { from { opacity: 0; scale: 1.9; rotate: -22deg; } 60% { opacity: 1; } }
+
+/* ---------- hero titles alive (2026-12-19): a gold terminal caret blinks after "hack." (motion-OK visitors only) ---------- */
+.hc-caret { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-hero="c"] .hc-caret { display: inline-block; width: .07em; height: .72em; margin-left: .08em; border-radius: 2px; vertical-align: -.01em;
+    background: #ffd36a; box-shadow: 0 0 14px rgba(255,211,106,.5); animation: hc-caret 1.1s ease-in-out 1.2s infinite; }
+}
+@keyframes hc-caret { 0%, 46% { opacity: 1; } 54%, 92% { opacity: 0; } 100% { opacity: 1; } }
