@@ -818,19 +818,19 @@ html.tw[data-hero="c"] .hc-h1.tw-on .hc-l1 { visibility: visible; }
   html.tw[data-hero="c"] .hc-h1.tw-on:not(.tw-done) .hc-caret { opacity: 0; animation: none; }
   html.tw[data-hero="c"] .hc-h1.tw-done .hc-caret { animation-delay: .35s; }
   html.tw[data-hero="c"] .hc-h1 { animation: none; }
-  html.tw[data-hero="c"] .hc-h1 em { animation-delay: 0s, 1s; animation-duration: .9s, 9s; }
-  html.tw[data-hero="c"] .hc-h1:not(.tw-done) em { animation-play-state: paused; }
-  html.tw[data-hero="c"] .hc-sub { animation-delay: 1.15s; }
-  html.tw[data-hero="c"] .hc-cta { animation-delay: 1.3s; }
-  html.tw[data-hero="c"] .hc-terms { animation-delay: 1.5s; }
-  html.tw[data-hero="c"] .hc-promise > div { animation-delay: 1.55s; }
-  html.tw[data-hero="c"] .hc-promise > div:nth-child(2) { animation-delay: 1.65s; }
-  html.tw[data-hero="c"] .hc-promise > div:nth-child(3) { animation-delay: 1.75s; }
-  html.tw[data-hero="c"] .shot-stage { animation-delay: 1.35s; }
-  html.tw[data-hero="c"] .shot-stage::before { animation-delay: 2.6s; }
-  html.tw[data-hero="c"] .chip { animation-delay: 2s, 2.65s; }
-  html.tw[data-hero="c"] .chip-ok { animation-delay: 2.17s, -2.4s; }
-  html.tw[data-hero="c"] .chip-rev { animation-delay: 2.34s, -4.6s; }
-  html.tw[data-hero="c"] .chip-play { animation-delay: 3s; }
-  html.tw[data-hero="c"] .hc-off { animation-delay: 1.95s; }
+  /* everything else rises in WHILE the line types, not after it (user, 2026-12-21);
+     the gold line starts .35 s after the first letter, so it writes in just behind the cursor */
+  html.tw[data-hero="c"] .hc-h1 em { animation-delay: .35s, 1.35s; animation-duration: .9s, 9s; }
+  html.tw[data-hero="c"] .hc-h1:not(.tw-go) em { animation-play-state: paused; }
+  html.tw[data-hero="c"] .hc-sub { animation-delay: .3s; }
+  html.tw[data-hero="c"] .hc-cta { animation-delay: .42s; }
+  html.tw[data-hero="c"] .hc-terms { animation-delay: .6s; }
+  html.tw[data-hero="c"] .hc-promise > div { animation-delay: .62s; }
+  html.tw[data-hero="c"] .hc-promise > div:nth-child(2) { animation-delay: .7s; }
+  html.tw[data-hero="c"] .hc-promise > div:nth-child(3) { animation-delay: .78s; }
+  html.tw[data-hero="c"] .shot-stage { animation-delay: .5s; }
+  html.tw[data-hero="c"] .chip { animation-delay: 1.1s, 1.8s; }
+  html.tw[data-hero="c"] .chip-ok { animation-delay: 1.27s, -2.4s; }
+  html.tw[data-hero="c"] .chip-rev { animation-delay: 1.44s, -4.6s; }
+  html.tw[data-hero="c"] .hc-off { animation-delay: 1.05s; }
 }

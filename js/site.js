@@ -425,6 +425,6 @@ b.addEventListener('click',function(){var t=document.getElementById('hcTour');if
   }
   var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();   // type on the final font, never through a font swap
   Promise.race([fonts, new Promise(function (ok) { setTimeout(ok, 1000); })]).then(function () {
-    place(0); setTimeout(next, Math.max(80, 300 - (Date.now() - t0)));
+    place(0); h1.classList.add('tw-go'); setTimeout(next, Math.max(60, 150 - (Date.now() - t0)));
   });
 })();
