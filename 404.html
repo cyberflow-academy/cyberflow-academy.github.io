@@ -9,20 +9,28 @@
 <link rel="icon" href="/assets/tab-icon-32.png" sizes="32x32" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;800;900&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="/css/fonts.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Caveat:wght@700&display=swap">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0e0e10; color: #fff; font: 600 18px/1.6 'Urbanist', system-ui, sans-serif; padding: 24px 16px; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0e0e10; color: #fff; font: 600 18px/1.6 'Gilroy', system-ui, sans-serif; padding: 24px 16px; }
   main { width: min(620px, 100%); display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center; }
   h1 { margin: 0; font-size: clamp(40px, 9vw, 72px); font-weight: 900; letter-spacing: -.03em; line-height: 1; }
   h1 em { font-style: normal; color: #ff3a50; }
-  .term { width: 100%; text-align: left; background: #1f222b; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #2c303b, 0 30px 60px -30px rgba(0,0,0,.9); }
-  .bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #1b1e27; }
-  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; }
-  pre { margin: 0; padding: 16px 18px; font: 400 15px/1.7 'JetBrains Mono', monospace; white-space: pre-wrap; color: #e8e8e8; }
-  .p { color: #3ddc84; } .e { color: #ff6b6b; } .d { color: #7f8696; }
-  a.btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 14px; background: #f5c20f; color: #141005; font: 800 18px/1 'Urbanist', sans-serif; text-decoration: none; }
+  @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .term { position: relative; isolation: isolate; width: 100%; text-align: left; border-radius: 14px; overflow: hidden; background: linear-gradient(rgba(14,17,25,.64), rgba(14,17,25,.64)), #121620 url(/assets/desk/glass.webp) center / cover; box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+  .term::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; background: conic-gradient(from var(--ang), #e2323a, #ff6b72 50deg, #e6eaf0 120deg, #6b778c 200deg, #9fb3d1 280deg, #e2323a);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  @media (prefers-reduced-motion: no-preference) { .term::after { animation: spin 7s linear infinite; } }
+  @keyframes spin { to { --ang: 360deg; } }
+  .bar { display: flex; justify-content: center; padding: 12px 14px 2px; }
+  .bar span { display: inline-flex; align-items: center; gap: 9px; height: 32px; padding: 0 13px; border-radius: 10px; background: rgba(15,18,27,.66); border: 1px solid rgba(174,184,200,.14); font: 700 13px/1 'JetBrains Mono', monospace; color: #e6eaf0; }
+  .bar span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e2323a; box-shadow: 0 0 9px #e2323a; }
+  pre { margin: 0; padding: 10px 20px 18px; font: 500 15px/1.5 'JetBrains Mono', monospace; white-space: pre-wrap; color: #dfe4ec; font-variant-ligatures: none; }
+  .pm { color: #6b778c; } .pu { color: #f4f6fa; font-weight: 700; } .pa { color: #e2323a; } .pp { color: #a3bbdc; font-weight: 700; } .pd { color: #e2323a; font-weight: 800; }
+  .e { color: #ff6b72; } .d { color: #8792a6; }
+  a.btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 14px; background: #f5c20f; color: #141005; font: 800 18px/1 'Gilroy', sans-serif; text-decoration: none; }
   a.btn:hover { background: #ffd84a; }
   .note { font-family: 'Caveat', cursive; font-size: 24px; color: #f0b90b; margin: 0; }
 </style>
@@ -31,10 +39,13 @@
 <main>
   <h1>404. This page <em>got pwned.</em></h1>
   <div class="term" aria-label="Terminal">
-    <div class="bar"><i></i><i></i><i></i></div>
-<pre><span class="p">you@cyberflow:~$</span> cd /this-page
+    <div class="bar"><span>cyberflow@kali: ~</span></div>
+<pre><span class="pm">┌──(</span><span class="pu">cyberflow</span><span class="pa">㉿</span><span class="pu">kali</span><span class="pm">)-[</span><span class="pp">~</span><span class="pm">]</span>
+<span class="pm">└─</span><span class="pd">$</span> cd /this-page
 <span class="e">bash: cd: /this-page: No such file or directory</span>
-<span class="p">you@cyberflow:~$</span> sudo find / -name "this-page"
+
+<span class="pm">┌──(</span><span class="pu">cyberflow</span><span class="pa">㉿</span><span class="pu">kali</span><span class="pm">)-[</span><span class="pp">~</span><span class="pm">]</span>
+<span class="pm">└─</span><span class="pd">$</span> sudo find / -name "this-page"
 <span class="d">[sudo] password for you: ********
 find: nothing. it's gone. like your free time once you start the labs.</span></pre>
   </div>

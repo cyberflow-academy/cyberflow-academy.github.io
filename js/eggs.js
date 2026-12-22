@@ -28,7 +28,7 @@
       '| |___  | | | |_) | |___|  _ <|  _| | |__| |_| |\\ V  V /  ',
       ' \\____| |_| |____/|_____|_| \\_\\_|   |_____\\___/  \\_/\\_/   '
     ].join('\n'), 'color:#e0243a;font-weight:700;font-family:monospace');
-    console.log('%cOh, you opened DevTools. You\'re already one of us. 🫡\n%cegg found: the console. Now go type "help" in the lab terminal, or try the old cheat code (↑↑↓↓←→←→BA).\nCode CYBER50 still gets you 50% off, by the way.',
+    console.log('%cOh, you opened DevTools. You\'re already one of us. 🫡\n%cegg found: the console. Now go type "help" in the lab terminal, or try the old cheat code (↑↑↓↓←→←→BA).\nAnd if you ever find a terminal on this site, try typing join.',
       'color:#fff;font-size:15px;font-weight:700', 'color:#f0b90b;font-size:13px');
   } catch (e) {}
 
@@ -38,7 +38,7 @@
     if (raining) return;
     raining = true;
     var msg = document.createElement('div'); msg.className = 'matrix-msg';
-    msg.innerHTML = (label || 'cheat code accepted 😎') + '<br><span style="color:#f0b90b;font-size:.7em">CYBER50 still works though</span>';
+    msg.innerHTML = (label || 'cheat code accepted 😎') + '<br><span style="color:#f0b90b;font-size:.7em">psst… try typing join in the 2-minute hack</span>';
     if (reduce) { document.body.appendChild(msg); setTimeout(function () { msg.remove(); raining = false; }, 2600); return; }
     var c = document.createElement('canvas'); c.className = 'matrix';
     document.body.appendChild(c); document.body.appendChild(msg);

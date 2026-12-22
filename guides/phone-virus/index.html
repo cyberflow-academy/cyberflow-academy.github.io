@@ -12,12 +12,13 @@
 <link rel="icon" href="../../assets/tab-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="../../css/fonts.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
 <style>
   :root { --bg:#0e0e10; --panel:#17171c; --line:#2a2a31; --text:#fff; --muted:#a3a3ad; --red:#ff3a50; --yellow:#f5c20f; --green:#3ddc84; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin:0; background:var(--bg); color:var(--text); font:500 16px/1.55 Urbanist, "Segoe UI", system-ui, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); font:500 16px/1.55 'Gilroy', "Segoe UI", system-ui, sans-serif; }
   a { color: inherit; }
   img { max-width:100%; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 110px; }
@@ -114,7 +115,7 @@
   .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; margin:18px 0 0; }
   .row .join { flex:1 1 300px; width:auto; }
   .share { flex:0 1 auto; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:14px; border:1.5px solid #4a4a55;
-           background:none; color:#fff; font:800 16px Urbanist, sans-serif; cursor:pointer; }
+           background:none; color:#fff; font:800 16px 'Gilroy', sans-serif; cursor:pointer; }
   .share:hover { border-color:#8a8a96; background:#1f1f26; }
   .covers { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:26px 0 0; }
   .covers img { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line); }
@@ -138,6 +139,7 @@
   @media (max-width: 420px) { .covers { grid-template-columns:repeat(2,1fr); } .covers img:nth-child(3) { display:none; } .dochead span.v { display:none; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .join, .join .ar { transition:none; } }
 </style>
+<link rel="stylesheet" href="../../css/join.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -287,7 +289,7 @@
         <p class="fine">Code <b>PHONE50</b> is applied for you · cancel anytime</p>
         <div class="proof">
           <div class="faces"><img src="../../assets/avatars/ox80.webp" alt=""><img src="../../assets/avatars/pinkylee.webp" alt=""><img src="../../assets/avatars/aliuarjun.webp" alt=""><img src="../../assets/avatars/spoofers.webp" alt=""></div>
-          <p><span class="stars">★★★★★</span> <b>4.8</b> from 120+ reviews<br><b>1,000+</b> members</p>
+          <p><span class="stars">★★★★★</span> <b>4.8</b> from 120+ reviews<br><b>1,000+</b> people have joined</p>
         </div>
       </div>
     </aside>
@@ -335,6 +337,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('#guide section[id], #note').forEach((el) => io.observe(el));
 });
 </script>
+<script src="../../js/free.js?v=3" defer></script>
+<script src="../../js/join.js?v=8" defer></script>
 <script src="../../js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>
 </html>

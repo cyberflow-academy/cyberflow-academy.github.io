@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hack something in 2 minutes | CyberFlow</title>
+<meta name="description" content="Two quick questions, then a real 2-minute hack on a practice target, right in your browser. No sign-up.">
+<meta name="theme-color" content="#0e0e10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hack something in 2 minutes | CyberFlow">
+<meta property="og:description" content="Two quick questions, then a real 2-minute hack on a practice target, right in your browser. No sign-up.">
+<meta property="og:image" content="https://cyberflow-academy.github.io/assets/og.jpg">
+<meta property="og:url" content="https://cyberflow-academy.github.io/hack/">
+<link rel="canonical" href="https://cyberflow-academy.github.io/hack/">
+<link rel="icon" href="../assets/tab-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/tab-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="image" href="../assets/desk/wallpaper.webp" media="(min-width: 901px)">
+<link rel="stylesheet" href="../css/join.css?v=4">
+<link rel="stylesheet" href="../css/hack.css?v=7">
+</head>
+<body>
+<div class="hk" id="hk">
+  <header class="hk-bar">
+    <button type="button" class="hk-skip" id="hkSkip" data-t="hack_skip">Skip</button>
+    <ol class="hk-dots" id="hkDots" aria-label="Progress">
+      <li aria-label="The question"></li><li aria-label="The 2-minute hack"></li><li aria-label="Done"></li>
+    </ol>
+    <div class="hk-arr">
+      <button type="button" id="hkPrev" aria-label="Back">←</button>
+      <button type="button" id="hkNext" aria-label="Next">→</button>
+    </div>
+  </header>
+
+  <main class="hk-stage" id="hkStage">
+    <noscript><p class="hk-nojs">This 2-minute hack runs in your browser and needs JavaScript. <a href="../courses/">See the courses instead →</a></p></noscript>
+  </main>
+</div>
+<div class="hk-live sr" id="hkLive" aria-live="polite"></div>
+
+<script src="../js/hack.js?v=8" defer></script>
+<script src="../js/join.js?v=8" defer></script>
+<script src="../js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* Gilroy, the site's typeface since 2026-12-22 (replaces Urbanist). Latin subsets made from the creator's Gilroy family.
+   Live use needs a Gilroy webfont licence. */
+@font-face { font-family: 'Gilroy'; src: url(../assets/fonts/gilroy-400.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gilroy'; src: url(../assets/fonts/gilroy-500.woff2) format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gilroy'; src: url(../assets/fonts/gilroy-600.woff2) format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gilroy'; src: url(../assets/fonts/gilroy-700.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gilroy'; src: url(../assets/fonts/gilroy-800.woff2) format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gilroy'; src: url(../assets/fonts/gilroy-900.woff2) format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gilroy'; src: url(../assets/fonts/gilroy-500i.woff2) format('woff2'); font-weight: 400 600; font-style: italic; font-display: swap; }

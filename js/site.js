@@ -70,7 +70,7 @@
   /* ---------- the six steps (exactly as laid out in Whop) ---------- */
   var STEPS = [
     { t: 'Start here', why: 'Watch the welcome video, then join the Discord. Five minutes, and you know exactly where everything is.', items: [['Step 0: the welcome video', 'watch this first'], ['The Discord', 'say hi'], ['Daily Intel Drops', '11 videos · 38m']] },
-    { t: 'Ethical hacking core', why: 'The main course. Recon, scanning, exploitation and post-exploitation, all on a lab you build yourself.', items: [['Full Ethical Hacking 3.0', '61 lessons · 4h 30m', 1, 'full-ethical-hacking-3-0'], ['Advanced Ethical Hacking 2.0', '53 lessons · 2h 09m', 0, 'advanced-ethical-hacking']] },
+    { t: 'Ethical hacking core', why: 'The main course. Recon, scanning, exploitation and post-exploitation, all on a lab you build yourself.', items: [['Full Ethical Hacking 3.0', '61 lessons · 4h 31m', 1, 'full-ethical-hacking-3-0'], ['Advanced Ethical Hacking 2.0', '33 lessons · 2h 09m', 0, 'advanced-ethical-hacking']] },
     { t: 'Core foundations', why: 'How systems actually work underneath, then writing your own tools: scanners, sniffers and keyloggers in Python and C++.', items: [['Networking+', '93 lessons · 6h 16m', 0, 'networking'], ['Python For Hackers 2.0', '35 lessons · 1h 06m', 0, 'python-for-hackers'], ['C++ For Hackers 2.0', '28 lessons · 1h 11m', 0, 'c-for-hackers']] },
     { t: 'Security mindset and OPSEC', flag: 'Do this early', why: 'How professionals protect themselves. Most courses skip this part completely.', items: [['Staying Safe 101', '12 lessons · 40m', 0, 'staying-safe-101'], ['Windows 10/11 hardening scripts', 'scripts'], ['Linux hardening scripts', 'scripts'], ['Firefox privacy setup', 'script'], ['Linux privacy toolkit', 'toolkit']] },
     { t: 'Web hacking and bug bounty', why: 'Real targets and real bounty programs, plus the plan for getting your first payout.', items: [['The $1,000 Hacker Playbook', '20 lessons · 22m', 0, 'the-1-000-hacker-playbook'], ['Website Hacking', '46 lessons · 1h 46m', 0, 'website-hacking'], ['Bug Bounty', '45 lessons · 3h 44m', 0, 'bug-bounty'], ['Bug Bounty Case Files', 'story game · 10 cases', 0, 'bug-bounty-case-files'], ['Recon Automation Kit', 'download']] },
@@ -140,7 +140,8 @@
       if (!solved) { solved = true; $('#won').hidden = false; say('🎉 Lab solved. 86 to go.'); }
     }
     function run(cmd) {
-      var c = cmd.trim(); line('student@deploy-01:~$ ' + c, 'p');
+      var c = cmd.trim(), ps = document.createElement('div'); ps.className = 'ps';
+      ps.innerHTML = '<span class="pm">┌──(</span><span class="pu">student</span><span class="pa">㉿</span><span class="pu">deploy-01</span><span class="pm">)-[</span><span class="pp">~</span><span class="pm">]</span>\n<span class="pm">└─</span><span class="pd">$</span> '; ps.appendChild(document.createTextNode(c)); out.appendChild(ps); body.scrollTop = body.scrollHeight;
       if (!c) return;
       var a = c.split(/\s+/), w = a[0];
       if (c === 'clear') { out.innerHTML = ''; return; }
