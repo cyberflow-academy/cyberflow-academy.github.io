@@ -59,4 +59,50 @@
       after.focus({ preventScroll: true });
     }
   });
+
+  /* ---------- a link straight to a part of the page (#cafe) ----------
+     The fonts arrive after the browser has jumped there and push the part down, so its title can end up behind the header.
+     Land on it again once they're in, unless the visitor has already moved or came back to where they were. */
+  (function () {
+    var t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), nav, moved = false;
+    if (!t || !document.fonts || !document.fonts.ready) return;
+    try { nav = performance.getEntriesByType('navigation')[0]; } catch (e) {}
+    if (nav && nav.type !== 'navigate') return;
+    ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(function (n) { window.addEventListener(n, function () { moved = true; }, { passive: true, once: true }); });
+    window.addEventListener('load', function () {
+      document.fonts.ready.then(function () { requestAnimationFrame(function () { if (!moved) t.scrollIntoView({ block: 'start' }); }); });
+    });
+  })();
+
+  /* ---------- the Windows desktop (2026-12-23): taskbar clock, the open app, and the junk that leaves when its box is ticked ---------- */
+  var clock = document.querySelector('[data-clock]');
+  function tick() {
+    var d = new Date(); clock.textContent = '';
+    [d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), d.toLocaleDateString()].forEach(function (t) { var s = document.createElement('span'); s.textContent = t; clock.appendChild(s); });
+  }
+  if (clock) { tick(); setInterval(tick, 15000); }
+
+  function junk() { $$('[data-junk]').forEach(function (b) { var i = document.querySelector('[data-ck="' + b.getAttribute('data-junk') + '"]'), gone = !!(i && i.checked); b.classList.toggle('gone', gone); b.tabIndex = gone ? -1 : 0; b.setAttribute('aria-hidden', gone ? 'true' : 'false'); }); }
+  junk();
+  document.addEventListener('change', junk);
+  $$('[data-clear]').forEach(function (b) { b.addEventListener('click', junk); });
+  $$('[data-junk]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = document.querySelector('[data-ck="' + b.getAttribute('data-junk') + '"]'), row = i && i.closest('.wn-ck'); if (!row) return;
+      row.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); i.focus({ preventScroll: true });
+      row.classList.remove('look'); void row.offsetWidth; row.classList.add('look');
+    });
+  });
+
+  var links = $$('.wn-jump a'), parts = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }), wall = document.querySelector('.wn-wall'), wait = 0;
+  function where() {
+    wait = 0;
+    var line = innerHeight * .55, now = -1;
+    parts.forEach(function (p, i) { if (p && p.getBoundingClientRect().top < line) now = i; });
+    if (scrollY < 40) now = -1;
+    links.forEach(function (a, i) { a.classList.toggle('on', i === now); if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (wall) wall.classList.toggle('dim', scrollY > 140);
+  }
+  window.addEventListener('scroll', function () { if (!wait) wait = requestAnimationFrame(where); }, { passive: true });
+  window.addEventListener('resize', where); where();
 })();
