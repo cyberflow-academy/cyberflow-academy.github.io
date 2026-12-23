@@ -1,6 +1,23 @@
 /* /windows/ (video V92, 2026-12-23). Site tokens from site.css; the café is hack.css in embed mode. */
 .wn-page { background: radial-gradient(900px 520px at 50% -120px, rgba(245,194,15,.07), transparent 70%), var(--bg); }
-.wn-top .top-in { justify-content: flex-start; }
+.wn-top .top-in { justify-content: space-between; }
+/* the join button up here: a thin gold edge at rest. Now and then one light runs round it and ends in the logo (js/windows.js
+   decides when), and the edge lights up on the side the cursor comes from, like buttons in Windows do. */
+.wn-top .btn-squad { position: relative; box-shadow: 0 0 0 1px rgba(245,194,15,.32) inset; transition: transform .15s, background .15s, box-shadow .3s; }
+.wn-top .btn-squad:hover, .wn-top .btn-squad:focus-visible { box-shadow: 0 0 0 1px rgba(245,194,15,.8) inset; }
+.wn-top .btn-squad::before, .wn-top .btn-squad::after { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; opacity: 0; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.wn-top .btn-squad::before { background: conic-gradient(from var(--ang), #0000 0 58%, rgba(245,194,15,.5) 80%, #ffe9a6 97%, #0000); }
+.wn-top .btn-squad::after { background: radial-gradient(80px circle at var(--rx, 50%) var(--ry, 50%), #ffd84a, #0000); opacity: var(--near, 0); }
+.wn-top .btn-squad.glint { animation: wn-warm 3s ease-in-out; }
+.wn-top .btn-squad.glint::before { animation: wn-run 2.4s cubic-bezier(.5,.1,.4,.95) both; }
+.wn-top .btn-squad.glint .fp path { animation: wn-lit .7s ease-in-out 2.05s; }
+.wn-top .btn-squad.glint .fp path:nth-child(2) { animation-delay: 2.17s; }
+.wn-top .btn-squad.glint .fp path:nth-child(3) { animation-delay: 2.29s; }
+@keyframes wn-run { 0% { --ang: -79deg; opacity: 0; } 14%, 84% { opacity: 1; } 100% { --ang: 281deg; opacity: 0; } }
+@keyframes wn-lit { 40% { stroke: #fff6d6; } }
+@keyframes wn-warm { 50%, 75% { box-shadow: 0 0 0 1px rgba(245,194,15,.32) inset, 0 0 26px -6px rgba(245,194,15,.45); } }
+@media (prefers-reduced-motion: reduce) { .wn-top .btn-squad.glint, .wn-top .btn-squad.glint::before, .wn-top .btn-squad.glint .fp path { animation: none; } }
 .wn { padding-top: 40px; padding-bottom: 72px; }
 .wn em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold, #ffd36a); letter-spacing: -.01em; font-size: 1.08em; }
 .wn h2 { font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }

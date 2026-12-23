@@ -105,4 +105,27 @@
   }
   window.addEventListener('scroll', function () { if (!wait) wait = requestAnimationFrame(where); }, { passive: true });
   window.addEventListener('resize', where); where();
+
+  /* ---------- the join button in the top bar ----------
+     One light round its edge shortly after arriving, then every 14 seconds. Never while they're at the lab (or past it, where
+     the page has its own join button), and not while they're already on it. */
+  var join = document.querySelector('.wn-top .btn-squad'), lab = document.getElementById('cafe');
+  function glint() {
+    if (document.hidden || join.matches(':hover, :focus-visible') || lab.getBoundingClientRect().top < innerHeight * .7) return;
+    join.classList.remove('glint'); void join.offsetWidth; join.classList.add('glint');
+  }
+  if (join && !reduce) setTimeout(function () { glint(); setInterval(glint, 14000); }, 2200);
+  /* with a mouse: the closer the cursor, the brighter the edge on that side */
+  if (join && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var pt = null;
+    window.addEventListener('pointermove', function (e) {
+      if (!pt) requestAnimationFrame(function () {
+        var r = join.getBoundingClientRect(), x = pt.clientX - r.left, y = pt.clientY - r.top; pt = null;
+        var far = Math.hypot(Math.max(-x, 0, x - r.width), Math.max(-y, 0, y - r.height));
+        join.style.setProperty('--near', Math.max(0, 1 - far / 240).toFixed(2));
+        join.style.setProperty('--rx', Math.round(Math.min(Math.max(x, 0), r.width)) + 'px'); join.style.setProperty('--ry', Math.round(Math.min(Math.max(y, 0), r.height)) + 'px');
+      });
+      pt = e;
+    }, { passive: true });
+  }
 })();
