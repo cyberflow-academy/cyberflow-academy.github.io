@@ -1,0 +1,164 @@
+/* /windows/ (video V92, 2026-12-23). Site tokens from site.css; the café is hack.css in embed mode. */
+.wn-page { background: radial-gradient(900px 520px at 50% -120px, rgba(245,194,15,.07), transparent 70%), var(--bg); }
+.wn-top .top-in { justify-content: flex-start; }
+.wn { padding-top: 40px; padding-bottom: 72px; }
+.wn em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold, #ffd36a); letter-spacing: -.01em; font-size: 1.08em; }
+.wn h2 { font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+.wn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wn svg [fill="currentColor"] { stroke: none; }
+
+.wn-hero { text-align: center; padding: 14px 0 56px; }
+.wn-hero h1 { font-size: clamp(38px, 5.4vw, 66px); line-height: 1.02; font-weight: 900; letter-spacing: -.035em; text-wrap: balance; }
+.wn-hero p { margin-top: 16px; font-size: clamp(17px, 1.6vw, 20px); color: var(--text-2); }
+.wn-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
+.wn-jump a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 17px; border-radius: 999px; font-size: 15px; font-weight: 700; color: var(--text-2); box-shadow: 0 0 0 1px var(--line) inset; transition: color .15s, box-shadow .15s; }
+.wn-jump a:hover { color: var(--text); box-shadow: 0 0 0 1px #4a4a55 inset; }
+
+/* ---------- a tool: what it is on the left, what to do on the right ---------- */
+.wn-tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 64px; align-items: start; padding: 56px 0; border-top: 1px solid var(--line); }
+.wn-side { position: sticky; top: calc(var(--head-h) + 28px); }
+.wn-kick { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.wn-side h2 { font-size: 36px; }
+.wn-what { text-wrap: pretty; margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--text-2); }
+.wn-gh { margin-top: 22px; height: 54px; padding: 0 22px; font-size: 17px; gap: 10px; }
+.wn-gh svg { width: 22px; height: 22px; flex: none; }
+.wn-prog { display: flex; align-items: center; gap: 14px; margin-top: 18px; font-size: 15px; color: var(--text-2); }
+.wn-prog b { font-weight: 800; color: var(--text); }
+.wn-prog.ok b { color: var(--green, #3ddc84); }
+.wn-prog button { min-height: 32px; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-decoration-color: #3a3a42; text-underline-offset: 3px; }
+.wn-prog button:hover { color: var(--text); }
+.wn-foot { text-wrap: pretty; margin-top: 18px; font-size: 14.5px; line-height: 1.5; color: var(--text-2); }
+.wn-foot span { color: var(--muted); font-size: 13.5px; }
+
+.wn-groups { list-style: none; padding: 0; }
+.wn-g { position: relative; display: flex; gap: 20px; padding-bottom: 38px; }
+.wn-g:last-child { padding-bottom: 0; }
+.wn-g::before { content: ""; position: absolute; left: 15px; top: 40px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--line); }
+.wn-g:last-child::before { display: none; }
+.wn-num { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 800; color: var(--text); background: var(--panel-2); box-shadow: 0 0 0 1px #3a3a42 inset; transition: background .2s, color .2s; }
+.wn-g.ok .wn-num { background: var(--green, #3ddc84); color: #0b1a11; box-shadow: none; }
+.wn-gb { flex: 1; min-width: 0; }
+.wn-gb h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 21px; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; padding-top: 2px; margin-bottom: 8px; }
+.wn-pg { font-size: 14.5px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.wn-pg::before { content: "on the page "; } .wn-pg { text-wrap: nowrap; }
+.wn-cat { margin: 18px 0 2px; font-size: 14.5px; font-weight: 700; color: var(--gold, #ffd36a); }
+h3 + .wn-cat { margin-top: 10px; }
+
+.wn-items { list-style: none; padding: 0; margin: 0 0 0 -12px; }
+.wn-ck { display: flex; gap: 14px; align-items: flex-start; min-height: 48px; padding: 10px 12px; border-radius: 12px; cursor: pointer; transition: background .15s; }
+@media (hover: hover) { .wn-ck:hover { background: rgba(255,255,255,.035); } }
+.wn-ck input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wn-box { flex: none; width: 24px; height: 24px; margin-top: 2px; border-radius: 7px; border: 2px solid #55555f; display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.wn-box::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid #111; border-width: 0 2.5px 2.5px 0; rotate: 45deg; scale: 0; transition: scale .18s cubic-bezier(.3,1.6,.5,1); }
+.wn-ck:hover .wn-box { border-color: #8a8a96; }
+.wn-ck input:checked + .wn-box { background: var(--go); border-color: var(--go); }
+.wn-ck input:checked + .wn-box::after { scale: 1; }
+.wn-ck input:focus-visible + .wn-box { outline: 2px solid var(--go); outline-offset: 3px; }
+.wn-tx { min-width: 0; }
+.wn-t { display: block; font-size: 17.5px; line-height: 1.5; color: #e2e2e8; transition: color .15s; }
+.wn-t b { font-weight: 800; color: var(--text); }
+.wn-t a { color: var(--gold, #ffd36a); text-decoration: underline; text-decoration-color: rgba(255,211,106,.4); text-underline-offset: 3px; }
+.wn-s { display: block; margin-top: 1px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.wn-ck input:checked ~ .wn-tx .wn-t, .wn-ck input:checked ~ .wn-tx .wn-t b { color: var(--muted); }
+
+.wn-note { display: flex; gap: 13px; align-items: flex-start; margin-top: 10px; padding: 14px 16px; border-radius: 12px; font-size: 16px; line-height: 1.5; color: var(--text-2); background: var(--panel); }
+.wn-note svg { width: 24px; height: 24px; flex: none; }
+.wn-note b { color: var(--text); font-weight: 800; }
+.wn-note.keep svg { color: var(--green, #3ddc84); }
+.wn-note.warn svg { color: #ffb400; }
+.wn-leave { margin-top: 22px; padding: 16px 18px 18px; border-radius: 14px; background: var(--panel); }
+.wn-lh { font-size: 16.5px; font-weight: 800; color: #ff8a96; margin-bottom: 10px; }
+.wn-leave ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+.wn-leave li { display: flex; gap: 14px; }
+.wn-leave svg { width: 26px; height: 26px; flex: none; margin: -1px 0 0 -1px; color: #ff8a96; }
+.wn-leave b { display: block; font-size: 16.5px; font-weight: 700; line-height: 1.4; }
+.wn-leave span { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+
+.wn-honest { padding: 26px 0; border-block: 1px solid var(--line); text-align: center; font-size: 16px; color: var(--text-2); text-wrap: balance; }
+
+/* ---------- the café ---------- */
+.wn-cafe { padding-top: 72px; scroll-margin-top: -34px; }
+.wn-ch { text-align: center; margin-bottom: 26px; }
+.wn-ch h2, .wn-after h2 { font-size: clamp(34px, 4.4vw, 54px); }
+.wn-ci { margin: 16px auto 0; max-width: 38em; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; color: #e6e6ec; text-wrap: balance; }
+.wn-cs { margin-top: 8px; font-size: 15.5px; color: var(--muted); }
+.hk-embed { min-height: 0; position: relative; border-radius: 20px; overflow: hidden; background: var(--bg-2, #131316); box-shadow: 0 0 0 1px var(--line), 0 40px 90px -50px #000; }
+.hk-embed .hk-screen { flex: none; }
+.hk-embed .hk-intro { margin-bottom: 14px; }
+.hk-embed .hk-meta { margin-bottom: 20px; }
+.hk-embed .hk-tg svg { width: 16px; height: 16px; color: var(--gold, #ffd36a); }
+.hk-embed .dk-ip, .hk-embed .dk-sys { display: none; }
+/* the win message sits under the terminal instead of floating over the page */
+.hk-embed .hk-win { position: static; width: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 20px 26px; border: 0; border-top: 1px solid rgba(61,220,132,.35); border-radius: 0; background: rgba(61,220,132,.07); box-shadow: none; }
+.hk-embed .hk-win b { font-size: 19px; margin: 0; }
+.hk-embed .hk-win p { grid-column: 1; font-size: 16px; color: #d2d2da; }
+.hk-embed .hk-win-go { grid-column: 2; grid-row: 1 / span 2; margin: 0; height: 50px; padding: 0 24px; font-size: 16.5px; border-radius: 13px; }
+@media (min-width: 901px) {
+  .hk-embed .hk-s1 { height: auto; }
+  /* the lab is as tall as its steps (nothing cut off, also with a hint open); the terminal fills that height and scrolls */
+  .hk-embed .hk-split { flex: none; min-height: 650px; grid-template-columns: minmax(0, 410px) minmax(0, 1fr); }
+  .hk-embed .hk-stage { min-height: 650px; }
+  .hk-embed .hk-right { contain: size; }
+  .hk-embed .hk-head { padding: 24px 26px 0; }
+  .hk-embed .hk-meta { margin-bottom: 18px; }
+  .hk-embed .hk-task { padding: 0 26px 22px; overflow: visible; }
+}
+
+/* ---------- only after the hack ---------- */
+.wn-after { padding-top: 84px; text-align: center; outline: 0; scroll-margin-top: 0; }
+.wn-took { margin-top: 12px; font-size: 17px; font-weight: 700; color: var(--green, #3ddc84); }
+.wn-say { display: flex; gap: 22px; align-items: flex-start; margin: 28px auto 0; max-width: 700px; text-align: left; }
+.wn-say img { flex: none; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,211,106,.4); }
+.wn-say p { font-size: 18.5px; line-height: 1.55; color: #d6d6dd; text-wrap: pretty; }
+.wn-say p + p { margin-top: 12px; color: var(--text-2); }
+.wn-revs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 40px auto 0; max-width: 940px; text-align: left; }
+.wn-rev { display: flex; flex-direction: column; padding: 24px; border-radius: 18px; background: var(--panel); }
+.wn-rev blockquote { margin: 0; font-size: 18px; line-height: 1.5; color: #ececf1; }
+.wn-rev blockquote::before { content: "\201C"; } .wn-rev blockquote::after { content: "\201D"; }
+.wn-vdp { margin-top: 10px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.wn-rev figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; line-height: 1.35; }
+.wn-rev figcaption b { display: block; font-size: 16px; font-weight: 800; }
+.wn-rev small { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 14px; color: var(--text-2); }
+.wn-av { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 14.5px; font-weight: 800; color: var(--gold, #ffd36a); background: rgba(255,211,106,.12); }
+.wn-av.ds { color: #fff; background: #5865f2; } .wn-av.ds svg { width: 24px; height: 24px; }
+.wn-stars { display: inline-flex; gap: 1px; color: var(--go); } .wn-stars svg { width: 15px; height: 15px; }
+.wn-join { margin-top: 40px; }
+.wn-join p { margin-top: 16px; font-size: 16px; color: var(--text-2); }
+
+.wn-ft .foot-in { justify-content: space-between; }
+.wn-quiet { font-size: 14px; color: var(--muted); padding: 8px 0; }
+.wn-quiet:hover { color: var(--text); }
+
+@media (max-width: 960px) {
+  .wn-tool { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 44px 0; }
+  .wn-side { position: static; }
+  .wn-foot { max-width: 36em; }
+}
+@media (max-width: 900px) {
+  /* the café uses the full width of the phone */
+  .hk-embed { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); border-radius: 0; box-shadow: 0 1px 0 var(--line), 0 -1px 0 var(--line); }
+  .hk-embed .hk-stage { min-height: 760px; }
+  .hk-embed .hk-win { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .hk-embed .hk-win-go { grid-column: 1; grid-row: auto; margin-top: 12px; width: 100%; }
+}
+@media (min-width: 701px) and (max-width: 900px) { .hk-embed { margin-inline: 0; border-radius: 18px; } }
+@media (max-width: 700px) {
+  .wn { padding-top: 22px; padding-bottom: 48px; }
+  .wn-hero { padding: 10px 0 40px; }
+  .wn-gh { width: 100%; }
+  .wn-side h2 { font-size: 32px; }
+  .wn-g { gap: 14px; padding-bottom: 32px; }
+  .wn-g::before { left: 13px; top: 36px; }
+  .wn-num { width: 28px; height: 28px; font-size: 14px; }
+  .wn-gb h3 { font-size: 20px; padding-top: 0; }
+  .wn-t { font-size: 17px; }
+  .wn-cafe { padding-top: 52px; }
+  .wn-ch { margin-bottom: 24px; }
+  .wn-after { padding-top: 56px; }
+  .wn-say { gap: 14px; margin-top: 22px; }
+  .wn-say img { width: 60px; height: 60px; }
+  .wn-say p { font-size: 17px; }
+  .wn-revs { grid-template-columns: minmax(0, 1fr); margin-top: 30px; }
+  .wn-join .btn { width: 100%; }
+  .wn-ft { padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
+}

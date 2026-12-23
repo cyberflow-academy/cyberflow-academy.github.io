@@ -5,6 +5,9 @@
    Every target is clearly a practice one and nothing here works on real systems.
    v4 (creator's notes, 2026-12-22): the second question is gone, the options got flat icons, and the first
    command that isn't found opens the join pop-up once.
+   v9 (2026-12-23): embed mode. A page with <div class="hk hk-embed" id="hk" data-embed="wifi"> gets that one hack inside
+   the page: no question, no top bar, no join pop-up, no reward and no "next" screen. The page around it listens for the
+   window event "cf:hack" (detail.what = start | done | continue) and decides what comes after. /hack/ is unchanged.
    ============================================================ */
 (function () {
   'use strict';
@@ -126,6 +129,8 @@
     wifi: {
       course: 'adv', tag: 'Your first target · practice capture',   /* Advanced: its free lessons are the Wi-Fi ones */
       title: 'Catch a password flying across café Wi-Fi',
+      winShown: 'That\'s the flag.',
+      embed: 'The recording is a file called cafe.pcap. Press Run on each step, or type it yourself.',
       intro: 'cafe.pcap is a recording of traffic on a practice café network. Someone logged in to a site that doesn\'t use HTTPS.',
       steps: [
         { t: 'Open the capture and show the web traffic:', cmd: 'tshark -r cafe.pcap -Y http', hint: 'tshark is Wireshark for the terminal. -r reads the file, -Y http keeps only web traffic: tshark -r cafe.pcap -Y http' },
@@ -227,6 +232,11 @@
     }
   };
 
+  var EMBED = (function () { var r = $('#hk'), k = r && r.getAttribute('data-embed'); return k && HACKS[k] ? k : ''; })();
+  function hook(what) { if (!EMBED) return; try { window.dispatchEvent(new CustomEvent('cf:hack', { detail: { what: what, k: S.q1, secs: S.secs, took: S.secs ? took(S.secs) : '', answer: S.usedAnswer } })); } catch (e) {} }
+  /* embedded, "started" means the first thing they do in it, not that the page loaded */
+  function begin() { if (!EMBED || HS.begun) return; HS.begun = 1; S.t0 = Date.now(); ev('start_' + S.q1); hook('start'); armNudge(); }
+
   /* ---------- state ---------- */
   var stage = $('#hkStage'), dots = [].slice.call(document.querySelectorAll('#hkDots li')), prevB = $('#hkPrev'), nextB = $('#hkNext'), skipB = $('#hkSkip'), live = $('#hkLive');
   var S = { screen: 0, reached: 0, q1: null, t0: 0, secs: 0, won: false, usedAnswer: false };
@@ -236,6 +246,7 @@
   function pathCourse() { var h = S.q1 && HACKS[S.q1]; return h ? COURSE[h.course] : null; }
 
   function setBar() {
+    if (EMBED) return;
     dots.forEach(function (d, i) { d.className = i < S.screen ? 'ok' : i === S.screen ? 'cur' : ''; });
     prevB.disabled = S.screen === 0;
     nextB.disabled = S.screen >= S.reached || S.screen === 2;
@@ -249,7 +260,7 @@
     var html = n === 0 ? q1() : n === 1 ? hackHtml() : doneHtml();
     stage.innerHTML = '<div class="hk-screen hk-s' + n + (dir ? ' hk-' + dir : '') + '">' + html + '</div>';
     setBar();
-    window.scrollTo(0, 0);
+    if (!EMBED) window.scrollTo(0, 0);
     if (n === 0) wireQ();
     if (n === 1) wireHack();
     if (n === 2) wireDone();
@@ -299,6 +310,7 @@
     if (window.cfJoin && cfJoin.prices) cfJoin.prices();
   }
   var IC = {
+    file: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>',
     net: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><rect x="9" y="3" width="6" height="6" rx="1"/><path d="M6 15v-3h12v3M12 9v3"/></svg>',
     cpu: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
     ram: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
@@ -325,7 +337,7 @@
     });
   }
   function showHint(fromTerm) {
-    stopNudge();
+    begin(); stopNudge();
     var i = 0; while (i < H.steps.length - 1 && HS.done[i]) i++;
     if (HS.done[H.steps.length - 2] && !H.check) i = H.steps.length - 1;
     [].forEach.call(stage.querySelectorAll('.hk-hintp'), function (p) { p.hidden = true; });
@@ -354,11 +366,11 @@
     }).join('');
     return '<div class="hk-split">' +
       '<section class="hk-head" aria-label="Your task">' +
-        (rep ? '<div class="hk-me"><span class="hk-av sm" aria-hidden="true">&gt;_</span><p>' + esc(rep.reply) + '</p></div>' : '') +
-        '<p class="hk-tag">' + esc(H.tag) + '</p>' +
-        '<h1 class="hk-h">' + esc(H.title) + '</h1>' +
-        '<p class="hk-intro">' + esc(H.intro) + '</p>' +
-        '<ul class="hk-meta" aria-label="About this target"><li class="hk-tg"><span class="hk-emo" aria-hidden="true">' + tg[0] + '</span>' + esc(tg[1]) + '</li><li>about 2 minutes</li></ul>' +
+        (rep && !EMBED ? '<div class="hk-me"><span class="hk-av sm" aria-hidden="true">&gt;_</span><p>' + esc(rep.reply) + '</p></div>' : '') +
+        (EMBED ? '' : '<p class="hk-tag">' + esc(H.tag) + '</p>' +
+        '<h1 class="hk-h">' + esc(H.title) + '</h1>') +
+        '<p class="hk-intro">' + esc(EMBED && H.embed ? H.embed : H.intro) + '</p>' +
+        '<ul class="hk-meta" aria-label="About this target"><li class="hk-tg">' + (EMBED ? IC.file : '<span class="hk-emo" aria-hidden="true">' + tg[0] + '</span>') + '' + esc(tg[1]) + '</li><li>about 2 minutes</li></ul>' +
       '</section>' +
       '<section class="hk-right hk-desk" id="hkDesk" aria-label="Practice terminal">' +
         '<div class="dk-bar" aria-hidden="true">' +
@@ -375,7 +387,7 @@
               '<div class="hk-ps2"><label for="hkIn">' + PS2 + '<span class="sr">Type a command</span></label>' +
               '<input id="hkIn" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="go"></div></form></div>' +
             '<div class="hk-tools"><button type="button" class="hk-t-y" id="hkSubmit">Submit flag</button><button type="button" id="hkHint">Hint</button><button type="button" id="hkAns">Show answer</button><span class="hk-nudge" id="hkNudge" hidden>Stuck? Tap Hint</span></div>' +
-            '<div class="hk-jp" id="hkJp" role="dialog" aria-labelledby="hkJpT" hidden>' +
+            (EMBED ? '' : '<div class="hk-jp" id="hkJp" role="dialog" aria-labelledby="hkJpT" hidden>' +
               '<div class="hk-jp-tb"><span class="dk-dot"></span><span id="hkJpT">join · cyberflow academy</span><button type="button" class="hk-jp-x" aria-label="Close">×</button></div>' +
               '<div class="hk-jp-b">' +
                 '<p><span class="g">[+]</span> found: <b>CyberFlow Academy</b></p>' +
@@ -384,7 +396,7 @@
                 '<p class="d">$15.22 today, then $30.45 a month · cancel anytime</p>' +
                 '<div class="hk-jp-go"><a class="hk-jp-claim" href="' + RCODE_HREF + '" data-cfj-reward data-t="reward_claim_term">&gt; claim it</a><button type="button" class="hk-jp-no">not now</button></div>' +
               '</div>' +
-            '</div>' +
+            '</div>') +
           '</div>' +
           '<div class="dk-ring" aria-hidden="true"></div>' +
         '</div>' +
@@ -393,7 +405,7 @@
         '<ol class="hk-steps" id="hkSteps">' + steps + '</ol>' +
       '</section>' +
     '</div>' +
-    '<div class="hk-win" id="hkWin" hidden role="status"><b>' + esc(H.win[0]) + '</b><p>' + esc(H.win[1]) + '</p><p class="hk-win-rw">And you earned something. It\'s on the next screen.</p><button type="button" class="hk-win-go" id="hkWinGo">Continue <span aria-hidden="true">→</span></button></div>';
+    '<div class="hk-win" id="hkWin" hidden role="status"><b>' + esc(H.win[0]) + '</b><p>' + esc(H.win[1]) + '</p>' + (EMBED ? '' : '<p class="hk-win-rw">And you earned something. It\'s on the next screen.</p>') + '<button type="button" class="hk-win-go" id="hkWinGo">Continue <span aria-hidden="true">→</span></button></div>';
   }
 
   var outEl, inEl, termEl, busy = false, nudgeT = 0, clockT = 0;
@@ -401,7 +413,7 @@
   function armNudge() {
     stopNudge();
     var lvl = LVL;
-    if (!lvl.nudge || S.won) return;
+    if (!lvl.nudge || S.won || (EMBED && !HS.begun)) return;
     nudgeT = setTimeout(function () { var n = $('#hkNudge'), h = $('#hkHint'); if (n && !S.won) { n.hidden = false; h.classList.add('nudge'); } }, lvl.nudge);
   }
 
@@ -449,6 +461,7 @@
   function run(raw) {
     var c = String(raw || '').trim().replace(/\s+/g, ' ');
     echo(c);
+    begin();
     if (!S.t0) S.t0 = Date.now();
     if (c) { HS.hist.push(c); HS.hi = HS.hist.length; if (HS.hist.length === 1) ev('cmd_' + S.q1); }
     api.st = HS.st;
@@ -486,6 +499,7 @@
     'motd': { f: ['welcome to the practice box. nothing here is real, so poke at anything.'] }
   };
   var CMDS = ['ls', 'cd', 'cat', 'pwd', 'whoami', 'echo', 'clear', 'history', 'help', 'man', 'exit', 'sudo', 'neofetch', 'hack', 'join', 'grep', 'file', 'id', 'uname', 'hostname', 'date'];
+  if (EMBED) CMDS = CMDS.filter(function (c) { return c !== 'join'; });
   var EXTRA = {
     'notes.apk': function () { return { bin: 'notes.apk is an app package, so it prints as gibberish. Unpack it instead: apktool d notes.apk', size: 2318412 }; },
     'cafe.pcap': function () { return { bin: 'cafe.pcap is a packet capture, so it prints as gibberish. Read it with: tshark -r cafe.pcap', size: 48213 }; },
@@ -658,6 +672,7 @@
     help: ['list the commands on this box', 'help']
   };
   function man(n) {
+    if (EMBED && n === 'join') return ['No manual entry for join'];
     if (!n) return ['What manual page do you want?', [['For example: man ls', 'd']]];
     var m = MAN[n]; if (!m) return ['No manual entry for ' + n];
     return [[[n.toUpperCase() + '(1)', 'b']], [['NAME', 'd']], '    ' + n + ' - ' + m[0], [['EXAMPLE', 'd']], [['    ' + m[1], 'y']]];
@@ -669,7 +684,7 @@
       'Commands on this box:',
       [['  the hack     ', 'd'], [mine.join('  '), 'y']],
       [['  look around  ', 'd'], 'ls  cd  cat  pwd  whoami  history  echo  clear  man'],
-      [['  just for fun ', 'd'], 'neofetch  hack  sudo  exit  ', ['join', 'j']],
+      [['  just for fun ', 'd'], 'neofetch  hack  sudo  exit  '].concat(EMBED ? [] : [['join', 'j']]),
       [['Tab finishes names, ↑ brings back old commands, man <command> explains one.', 'd']]
     ];
   }
@@ -678,6 +693,7 @@
   function popSeen() { try { return sessionStorage.getItem('cf-hk-jp') === '1'; } catch (e) { return !!S.jp; } }
   function markPop() { S.jp = 1; try { sessionStorage.setItem('cf-hk-jp', '1'); } catch (e) {} }
   function unknown(w) {
+    if (EMBED) return [[[w + ': command not found', 'r'], ['   (help lists the commands)', 'd']]];
     var line = [[w + ': command not found. ', 'r'], 'But you know what is found? → ', ['join', 'j']];
     if (!popSeen()) {
       markPop(); ev('segue_pop_' + S.q1);
@@ -689,7 +705,7 @@
   function sudo(args) {
     var rest = args.join(' ');
     if (/^rm\b/.test(rest)) return rm(args.slice(1));
-    if (/^(join\b|let me in\b)/i.test(rest)) return joinCmd();
+    if (!EMBED && /^(join\b|let me in\b)/i.test(rest)) return joinCmd();
     egg('sudo');
     return [[['[sudo] password for ' + USER + ': ', ''], ['********', 'd']], [['nice try.', 'r'], [' This incident will be reported.', 'd']]];
   }
@@ -727,7 +743,7 @@
       case 'rm': return rm(args);
       case 'hack': case 'hollywood': return hollywood(args.join(' '));
       case 'neofetch': case 'fastfetch': case 'screenfetch': return neofetch();
-      case 'join': return joinCmd();
+      case 'join': return EMBED ? unknown(cmd) : joinCmd();
       case 'vim': case 'vi': case 'nano': case 'emacs': egg('vim'); return [['No editors on this box.', ''], [['(and if this were vim, you\'d still be trying to get out.)', 'd']]];
       case 'grep': return grep(args);
       case 'file': return fileCmd(args);
@@ -949,12 +965,15 @@
     S.won = true; stopNudge();
     S.secs = Math.max(1, Math.round((Date.now() - (S.t0 || Date.now())) / 1000));
     H.steps.forEach(function (s, i) { api.done(i); });
-    var msg = $('#hkMsg'); msg.textContent = ''; msg.className = 'hk-msg';
+    var msg = $('#hkMsg'); msg.textContent = ''; msg.className = 'hk-msg'; $('#hkFlagIn').classList.remove('shake');
     var w = $('#hkWin'); w.hidden = false; requestAnimationFrame(function () { w.classList.add('in'); });
     $('#hkWinGo').focus({ preventScroll: true });
     S.reached = 2; setBar();
-    say(H.win[0]);
+    var wt = EMBED && S.usedAnswer && H.winShown ? H.winShown : H.win[0];
+    if (wt !== H.win[0]) w.querySelector('b').textContent = wt;
+    say(wt);
     ev('done_' + S.q1 + (S.usedAnswer ? '_answer' : ''), S.secs);
+    hook('done');
   }
 
   function wireHack() {
@@ -963,8 +982,7 @@
     else {
       line([['Practice box. Everything here is fake and safe, so poke at anything.', 'd']]);
       line([['Hit Run on a step, or type a command here and press Enter. Type help for the rest.', 'd']]);
-      S.t0 = Date.now();
-      ev('start_' + S.q1);
+      if (!EMBED) { S.t0 = Date.now(); ev('start_' + S.q1); }
     }
     clearInterval(clockT); clockT = setInterval(function () { var k = $('#dkClock'); if (k) k.textContent = hhmm(); else clearInterval(clockT); }, 15000);
     var obs = new MutationObserver(function () { HS.out = outEl.innerHTML; }); obs.observe(outEl, { childList: true, subtree: true });
@@ -986,11 +1004,11 @@
       if (!window.getSelection().toString()) inEl.focus({ preventScroll: true });
     });
     var jp = $('#hkJp');
-    jp.addEventListener('click', function (e) {
+    if (jp) jp.addEventListener('click', function (e) {
       if (e.target.closest('.hk-jp-x, .hk-jp-no')) { closeJoinPop(); return; }
       if (e.target.closest('.hk-jp-claim')) { ev('reward_click_term'); setTimeout(closeJoinPop, 60); }
     });
-    jp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeJoinPop(); } });
+    if (jp) jp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeJoinPop(); } });
     stage.querySelector('#hkSteps').addEventListener('click', function (e) {
       if (e.target.closest('.hk-ask')) { showHint(false); return; }
       var b = e.target.closest('.hk-cmd'); if (!b) return;
@@ -1004,7 +1022,7 @@
     $('#hkHint').addEventListener('click', function () { showHint(true); });
     $('#hkAns').addEventListener('click', function () {
       if (busy || S.won) return;
-      S.usedAnswer = true; ev('answer_' + S.q1);
+      begin(); S.usedAnswer = true; ev('answer_' + S.q1);
       if (HS.cwd !== HOME) { HS.cwd = HOME; setPrompt(); }
       var todo = H.steps.map(function (s, i) { return i; }).filter(function (i) { return H.steps[i].cmd && !HS.done[i]; });
       (function next() {
@@ -1014,9 +1032,9 @@
         $('#hkFlag .hk-sub').focus({ preventScroll: true });
       })();
     });
-    $('#hkWinGo').addEventListener('click', function () { show(2, 'fwd'); });
+    $('#hkWinGo').addEventListener('click', function () { if (EMBED) hook('continue'); else show(2, 'fwd'); });
     armNudge();
-    if (matchMedia('(pointer: fine)').matches && !S.won) inEl.focus({ preventScroll: true });
+    if (!EMBED && matchMedia('(pointer: fine)').matches && !S.won) inEl.focus({ preventScroll: true });
   }
 
   /* ---------- after the win: the time, the reward, the free course ---------- */
@@ -1048,6 +1066,8 @@
     var r = stage.querySelector('.hk-rw-go'); if (r) r.addEventListener('click', function () { ev('reward_click_done'); });
     var g = stage.querySelector('.hk-go'); if (g && matchMedia('(pointer: fine)').matches) g.focus({ preventScroll: true });
   }
+
+  if (EMBED) { S.q1 = EMBED; show(1); return; }
 
   /* ---------- bar ---------- */
   prevB.addEventListener('click', function () { if (S.screen > 0) show(S.screen - 1, 'back'); });
