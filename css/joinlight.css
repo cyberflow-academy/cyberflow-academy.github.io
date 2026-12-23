@@ -1,0 +1,19 @@
+/* The "Join the family" button in the top bar, on every page that has one (approved on /windows/, 2026-12-23).
+   A thin gold edge at rest. Now and then one light runs round it and ends in the logo (js/joinlight.js decides when),
+   and on a computer the edge lights up on the side the cursor comes from. */
+@property --jl { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.top .btn-squad, .ap-top-join { position: relative; box-shadow: 0 0 0 1px rgba(245,194,15,.32) inset; transition: transform .15s, background .15s, box-shadow .3s; }
+.top .btn-squad:hover, .top .btn-squad:focus-visible, .ap-top-join:hover, .ap-top-join:focus-visible { box-shadow: 0 0 0 1px rgba(245,194,15,.8) inset; }
+.top .btn-squad::before, .top .btn-squad::after, .ap-top-join::before, .ap-top-join::after { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; opacity: 0; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.top .btn-squad::before, .ap-top-join::before { background: conic-gradient(from var(--jl), #0000 0 58%, rgba(245,194,15,.5) 80%, #ffe9a6 97%, #0000); }
+.top .btn-squad::after, .ap-top-join::after { background: radial-gradient(80px circle at var(--rx, 50%) var(--ry, 50%), #ffd84a, #0000); opacity: var(--near, 0); }
+.top .btn-squad.glint, .ap-top-join.glint { animation: jl-warm 3s ease-in-out; }
+.glint::before { animation: jl-run 2.4s cubic-bezier(.5,.1,.4,.95) both; }
+.glint svg path { animation: jl-lit .7s ease-in-out 2.05s; }
+.glint svg path:nth-child(2) { animation-delay: 2.17s; }
+.glint svg path:nth-child(3) { animation-delay: 2.29s; }
+@keyframes jl-run { 0% { --jl: -79deg; opacity: 0; } 14%, 84% { opacity: 1; } 100% { --jl: 281deg; opacity: 0; } }
+@keyframes jl-lit { 40% { stroke: #fff6d6; } }
+@keyframes jl-warm { 50%, 75% { box-shadow: 0 0 0 1px rgba(245,194,15,.32) inset, 0 0 26px -6px rgba(245,194,15,.45); } }
+@media (prefers-reduced-motion: reduce) { .top .btn-squad.glint, .ap-top-join.glint, .glint::before, .glint svg path { animation: none; } }
