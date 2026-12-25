@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var b = document.querySelector('.hd2-go'), h1 = document.querySelector('.hc-h1'); if (!b || !h1) return;
-  var ROOT = document.currentScript.src.replace(/js\/hackme-home\.js.*$/, ''), V = '?v=4', p = null, busy = false, REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ROOT = document.currentScript.src.replace(/js\/hackme-home\.js.*$/, ''), V = '?v=5', p = null, busy = false, REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function get() {
     return p || (p = new Promise(function (ok, no) {
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROOT + 'css/hackme.css' + V; var s = document.createElement('script'); s.src = ROOT + 'js/hackme.js' + V; var n = 0, d = function () { if (++n === 2) { window.HackMe.preload(); ok(); } };

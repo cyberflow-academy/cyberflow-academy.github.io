@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (window.HackMe) return;
-  var ME = document.currentScript.src, ROOT = ME.replace(/js\/hackme\.js.*$/, ''), A = ROOT + 'assets/hackme/', VER = '?v=4';
+  var ME = document.currentScript.src, ROOT = ME.replace(/js\/hackme\.js.*$/, ''), A = ROOT + 'assets/hackme/', VER = '?v=5';
   var DEV = /^(localhost|127\.0\.0\.1|192\.168\.)/.test(location.hostname), Q = new URLSearchParams(location.search);
   var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, TOUCH = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   var LOCKPW = 'nmap2019', HASH = '039ffccb0f2820c1776676a7708728bd', PID = '1337';
@@ -283,7 +283,7 @@
   function openTerm() {
     var w = $('.hm-w[data-w="term"]:not(.shut)'); if (w) { top(w); focus($('input', w)); return w; }
     w = win('term', { title: 'Terminal', w: 680, h: 410, x: .62, y: .62, cls: 'hm-wterm', html: '<div class="hm-te"><div class="o"></div><form class="hm-in" autocomplete="off"><span class="p">$</span><input aria-label="Type a command" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" maxlength="60"></form></div><div class="hm-chips"></div>' });
-    $('[data-dk="term"]').classList.add('run'); hit('term'); var i = $('input', w), te = $('.hm-te', w); S.hist = S.hist || []; var hp = S.hist.length;
+    $('[data-dk="term"]').classList.add('run'); hit('term'); ev('term'); var i = $('input', w), te = $('.hm-te', w); S.hist = S.hist || []; var hp = S.hist.length;
     print('<span class="d">Type a command and press Enter. Type help if you\'re lost.</span>');
     $('form', w).addEventListener('submit', function (e) { e.preventDefault(); if (S.stolen || S.cracking) return; var c = i.value; i.value = ''; print('<span class="p">$</span> ' + esc(c)); if (c.trim()) { S.hist.push(c); hp = S.hist.length; run(c); } });
     i.addEventListener('keydown', function (e) { if (e.key === 'ArrowUp' && hp > 0) { i.value = S.hist[--hp]; e.preventDefault(); } if (e.key === 'ArrowDown') { i.value = S.hist[++hp] || ''; hp = Math.min(hp, S.hist.length); } });
@@ -350,7 +350,7 @@
     var play = function () { hush(); if (v.ended || v.currentTime > 19) v.currentTime = 0; v.muted = S.mute; v.volume = 1; box.classList.add('play'); duck(true); ev('clip'); log({ clip: v.currentTime }); var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.play(); }); };
     $('.pl', w).addEventListener('click', play); v.addEventListener('click', function () { if (v.paused) play(); else { v.pause(); box.classList.remove('play'); duck(false); } });
     v.addEventListener('timeupdate', function () { $('.ln', w).style.width = v.currentTime / (v.duration || 20) * 100 + '%'; v.muted = S ? S.mute : true; }); v.addEventListener('pause', clipStop); v.addEventListener('ended', function () { box.classList.remove('play'); done(); });
-    sk.addEventListener('click', function (e) { if (sk.classList.contains('now')) { e.stopPropagation(); fx('click', .5); if (!wide()) shut('web'); openTerm(); } else { v.pause(); box.classList.remove('play'); done(); } }); return w;
+    sk.addEventListener('click', function (e) { if (sk.classList.contains('now')) { e.stopPropagation(); fx('click', .5); if (!wide()) shut('web'); openTerm(); } else { ev('clip_skip', Math.round(v.currentTime)); v.pause(); box.classList.remove('play'); done(); } }); return w;
   }
 
   /* ---------- his pointer ---------- */
