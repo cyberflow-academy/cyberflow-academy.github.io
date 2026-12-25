@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Hack me | CyberFlow</title>
+<meta name="description" content="My laptop is open and I'm out for a coffee. See if you can get in. About five minutes, right in your browser, no sign-up.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hack me | CyberFlow">
+<meta property="og:description" content="My laptop is open and I'm out for a coffee. See if you can get in.">
+<meta property="og:image" content="https://cyberflow-academy.github.io/assets/og.jpg">
+<link rel="icon" href="../assets/tab-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/tab-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="../css/join.css?v=4">
+<link rel="stylesheet" href="../css/hackme.css?v=4">
+<style>html,body{margin:0;background:#000}</style>
+</head>
+<body>
+<main class="hm hm-title" id="hmDoor">
+  <h1>You've watched me hack. <em>Now hack me.</em></h1>
+  <button type="button" class="hm-go" id="hmGo">Open the laptop</button>
+  <p>About five minutes. Better with sound.</p>
+  <noscript><p>This one needs JavaScript. <a href="../courses/">See the courses instead</a></p></noscript>
+</main>
+<script src="../js/hackme.js?v=4"></script>
+<script>
+document.getElementById('hmGo').addEventListener('click', function () { HackMe.start({ onLeave: function () { location.href = '../'; } }); });
+HackMe.preload();
+</script>
+<script src="../js/join.js?v=8" defer></script>
+<script src="../js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
+</body>
+</html>
