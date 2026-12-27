@@ -148,7 +148,9 @@
         '<div class="cfj-done" hidden>' +
           '<p class="cfj-done-ico" aria-hidden="true">🎉</p>' +
           '<h2 class="cfj-h">You\'re in. Welcome to the family.</h2>' +
-          '<p class="cfj-sub">Your access is on your Whop account, under the email you just used. Whop sends the receipt there too.</p>' +
+          '<div class="cfj-step"><span class="cfj-step-ico" aria-hidden="true">📧</span><div><p class="cfj-step-k">One last step</p>' +
+            '<p class="cfj-step-t">Sign in to Whop with <b>the same email you just paid with</b>.</p>' +
+            '<p class="cfj-step-s">It\'s the one your receipt was sent to. Already signed in with a different email? Log out first, or your courses won\'t show.</p></div></div>' +
           '<div class="cfj-done-go"><a class="cfj-btn" href="https://whop.com/cyberflow/" rel="noopener">Open the academy <span aria-hidden="true">→</span></a>' +
           '<a class="cfj-link" href="' + ROOT + 'welcome/">Where do I start? Your first steps</a></div>' +
         '</div>' +
@@ -182,7 +184,7 @@
       var k = cur === 'month' ? 'year' : 'month'; show(k); root.querySelector('[data-cfj-plan="' + k + '"]').focus();
     });
     document.addEventListener('keydown', function (e) {
-      if (root.hidden || INLINE) return;
+      if (root.hidden || INLINE || bankOpen()) return;   /* Escape during the bank's check must not close the form: it cancels the payment */
       if (e.key === 'Escape') { close(); return; }
       if (e.key === 'Tab') {
         var f = [].slice.call(panel.querySelectorAll('button, a[href], iframe')).filter(function (x) { return x.offsetParent !== null; });
@@ -191,6 +193,11 @@
         else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
       }
     });
+  }
+
+  /* Whop keeps its bank check (3-D Secure) dialog in body all the time, inert until the bank needs it */
+  function bankOpen() {
+    return [].some.call(document.querySelectorAll('dialog[data-element-challenge]'), function (d) { return d.open && getComputedStyle(d).pointerEvents !== 'none'; });
   }
 
   function skeleton() {
@@ -268,6 +275,7 @@
   function paid(k, id) {
     var key = 'cfj-paid-' + (id || k);
     if (!ss(key)) { ss(key, '1'); ev('paid_' + k); try { if (window.cfFree) window.cfFree.joined(); } catch (e) {} }
+    clearTimeout(slowT);
     gridBox.hidden = true;
     doneBox.hidden = false;
     root.classList.add('cfj-is-done');
