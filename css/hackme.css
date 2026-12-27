@@ -13,7 +13,8 @@
 .hm-l { position: absolute; inset: 0; overflow: hidden; overflow: clip; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
 .hm-l.on { opacity: 1; visibility: visible; transition: opacity .5s; }
 html.hm-open, html.hm-open body { overflow: hidden !important; }
-html.hm-open body > *:not(.hm):not(.hm-say):not([class*="cfj"]) { visibility: hidden; }
+/* Hide only OUR page parts. Never "everything else": Whop puts its bank check (3-D Secure) and Apple Pay windows straight in body, and hiding them makes payments time out. */
+html.hm-open body > :is(header, footer, canvas, svg, main:not(.hm), .dock, .toast, .cf-back, .matrix-msg, .ap-cg) { visibility: hidden; }
 
 /* ---------- film ---------- */
 .hm-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; background: #000 center / cover no-repeat; }

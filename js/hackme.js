@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (window.HackMe) return;
-  var ME = document.currentScript.src, ROOT = ME.replace(/js\/hackme\.js.*$/, ''), A = ROOT + 'assets/hackme/', VER = '?v=5';
+  var ME = document.currentScript.src, ROOT = ME.replace(/js\/hackme\.js.*$/, ''), A = ROOT + 'assets/hackme/', VER = '?v=6';
   var DEV = /^(localhost|127\.0\.0\.1|192\.168\.)/.test(location.hostname), Q = new URLSearchParams(location.search);
   var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, TOUCH = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   var LOCKPW = 'nmap2019', HASH = '039ffccb0f2820c1776676a7708728bd', PID = '1337';
