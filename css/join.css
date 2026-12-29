@@ -70,7 +70,7 @@ html.cfj-lock, html.cfj-lock body { overflow: hidden; }
 .cfj-step .cfj-step-k { color: var(--cj-gold); font-size: 14px; font-weight: 700; }
 .cfj-step .cfj-step-t { margin: 3px 0 8px; font-size: 20px; line-height: 1.3; font-weight: 600; text-wrap: balance; } .cfj-step-t b { font-weight: 800; color: var(--cj-gold); }
 .cfj-step .cfj-step-s { color: var(--cj-text-2); font-size: 15px; line-height: 1.5; }
-.cfj-done-go { display: grid; justify-items: center; gap: 16px; }
+.cfj-done-go { display: grid; justify-items: center; gap: 16px; } button.cfj-link { background: none; border: 0; padding: 8px; font: inherit; cursor: pointer; } .cfj-wait .cfj-try { display: none !important; }
 .cfj-done .cfj-btn { white-space: nowrap; } @media (max-width: 374px) { .cfj-done .cfj-btn { padding: 0 16px; gap: 6px; font-size: 15px; } }
 
 @media (max-width: 899px) {

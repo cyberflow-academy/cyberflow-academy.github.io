@@ -32,7 +32,7 @@
   };
   /* Creator's refund rule (2026-12-22): anyone who asks gets their LATEST month back; requests are checked daily.
      Never say "automatic", "lifetime" or a number of days. The words are in side(). */
-  var host = null, INLINE = false, api = { enter: null, bank: function () { return bankOpen(); }, dancing: function () { return !!box; }, paying: function () { return !!(PAY && PAY.done); }, dance: function () { if (!root || root.hidden || danced || box) return; FREE = true; dance(); }, gag: function (k) { if (root && !root.hidden && GAG[k]) GAG[k](); }, rest: function () { tidy(); REST = true; FREE = false; clearTimeout(joke.t); clearTimeout(dance.t); undance(true); if (root) root.querySelector('.cfj-joke').classList.remove('on'); } };
+  var host = null, INLINE = false, api = { enter: null, bank: function () { return bankOpen(); }, dancing: function () { return !!box; }, paying: function () { return !!(PAY && PAY.done) || !!root && root.classList.contains('cfj-wait'); }, dance: function () { if (!root || root.hidden || danced || box) return; FREE = true; dance(); }, gag: function (k) { if (root && !root.hidden && GAG[k]) GAG[k](); }, rest: function () { tidy(); REST = true; FREE = false; clearTimeout(joke.t); clearTimeout(dance.t); undance(true); if (root) root.querySelector('.cfj-joke').classList.remove('on'); } };
   var me = document.currentScript && document.currentScript.src;
   var ROOT = me ? me.replace(/js\/join\.js.*$/, '') : '/';
 
@@ -171,6 +171,7 @@
             '<p class="cfj-step-s">It\'s the one your receipt was sent to. Already signed in with a different email? Log out first, or your courses won\'t show.</p></div></div>' +
           '<div class="cfj-done-go">' + wayIn() + '</div>' +
         '</div>' +
+        '<div class="cfj-done cfj-calm" hidden></div>' +
       '</div>';
     (INLINE ? host : document.body).appendChild(root);
     panel = root.querySelector('.cfj-panel');
@@ -180,7 +181,7 @@
     document.addEventListener('mousemove', function (e) { if (!FR || FR.lock || root.hidden) return; var r = sp.getBoundingClientRect(), x = e.clientX, y = e.clientY, q = FR.at || [x, y], at = function (x, y, m) { return x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m; }, on = at(x, y, 26) || at(x + 2 * (x - q[0]), y + 2 * (y - q[1]), 0); FR.at = [x, y]; if (on !== FR.near) { FR.near = on; if (on) shut(e); else unshut(); } }, { passive: true });
     tabs = root.querySelectorAll('.cfj-tab');
     failBox = root.querySelector('.cfj-fail');
-    doneBox = root.querySelector('.cfj-done');
+    doneBox = root.querySelector('.cfj-done'); calmBox = root.querySelector('.cfj-calm');
     gridBox = root.querySelector('.cfj-grid');
     plansBox = root.querySelector('.cfj-plans');
     closeBtn = panel;   // no X (2026-12-27, creator): a full page, so the logo, Escape and the browser's back button lead back
@@ -491,7 +492,37 @@
     });
   }
 
+  /* ---------- nobody pays twice (2026-12-29) ----------
+     A finished payment is remembered on this device for a day, so a refresh or a second click shows the way in, not the card form again.
+     Whop can also send a buyer back while the bank is still checking (status=processing): that gets its own calm screen, never an empty form.
+     cf-bank: the bank's check was open in this tab in the last 15 minutes, so a refresh in the middle of it says "check your email first". */
+  var calmBox, bankT = 0;
+  function joined() { var t = +ls('cf-joined') || 0; return t > 0 && Date.now() - t < 864e5; }
+  function bankSeen() { return Date.now() - (+ss('cf-bank') || 0) < 9e5; }
+  function watchBank() { clearInterval(bankT); bankT = setInterval(function () { if (!root || root.hidden) { clearInterval(bankT); return; } if (bankOpen()) ss('cf-bank', String(Date.now())); }, 700); }
+  function calm(kind, k) {
+    var wait = kind === 'wait';
+    clearTimeout(slowT); drop();
+    calmBox.innerHTML = '<p class="cfj-done-ico" aria-hidden="true">' + (wait ? '⏳' : '👋') + '</p>' +
+      '<h2 class="cfj-h">' + (wait ? 'Your bank is still checking.' : 'You already joined.') + '</h2>' +
+      '<p class="cfj-ty">' + (wait ? 'Please don\'t pay again. Whop emails you a receipt as soon as it goes through.' : 'Your payment went through, so there\'s nothing left to pay.') + '</p>' +
+      '<div class="cfj-step"><span class="cfj-step-ico" aria-hidden="true">📧</span><div><p class="cfj-step-k">' + (wait ? 'When the receipt arrives' : 'To get in') + '</p>' +
+        '<p class="cfj-step-t">Sign in to Whop with <b>the same email you just paid with</b>.</p>' +
+        '<p class="cfj-step-s">It\'s the one your receipt was sent to. Already signed in with a different email? Log out first, or your courses won\'t show.</p></div></div>' +
+      '<div class="cfj-done-go">' + wayIn() + '<button type="button" class="cfj-link cfj-again">' + (wait ? 'No receipt after 15 minutes? Try again' : 'Paying for someone else? Open the form') + '</button></div>';
+    calmBox.querySelector('.cfj-again').addEventListener('click', function () {
+      try { localStorage.removeItem('cf-joined'); sessionStorage.removeItem('cf-bank'); } catch (e) {}
+      ev('pay_again'); uncalm(); watchBank(); show(k); panel.scrollTop = 0;
+    });
+    gridBox.hidden = true; doneBox.hidden = true; calmBox.hidden = false;
+    root.classList.remove('cfj-is-done'); root.classList.add('cfj-wait'); panel.scrollTop = 0; cur = k;
+    if (INLINE) { var go = function () { var t = calmBox.getBoundingClientRect().top; if (!calmBox.hidden && (t < 60 || t > innerHeight * .4)) window.scrollTo(0, Math.max(0, scrollY + t - 80)); }; go(); if (document.readyState !== 'complete') window.addEventListener('load', go); }   // on a phone the panel is further down the page
+    ev(wait ? 'return_processing' : 'already_in');
+  }
+  function uncalm() { if (calmBox) calmBox.hidden = true; if (root) root.classList.remove('cfj-wait'); gridBox.hidden = false; }
+
   function paid(k, id) {
+    ls('cf-joined', String(Date.now())); if (root.classList.contains('cfj-wait')) uncalm();
     var key = 'cfj-paid-' + (id || k);
     if (!ss(key)) { ss(key, '1'); ev('paid_' + k); try { if (window.cfFree) window.cfFree.joined(); } catch (e) {} }
     clearTimeout(slowT);
@@ -506,7 +537,7 @@
   /* The form is ready before the click (2026-12-27: it took 3.6 s after it). prepare() loads it into the hidden page, open() only shows it, and closing keeps it for the next time. */
   function terms(o) { code = o.code || PROMO; reward = !!o.reward || (!o.code && earned()); }
   function prepare(k, o) {
-    if (INLINE || document.querySelector('[data-cfj-inline]') || !PLANS[k]) return;
+    if (INLINE || document.querySelector('[data-cfj-inline]') || !PLANS[k] || joined()) return;
     build(); if (!root.hidden || coKey) return;
     terms(o || {}); mount(k); root.classList.add('cfj-pre');
   }
@@ -517,7 +548,10 @@
     opts = opts || {};
     terms(opts);
     if (opts.reward && !earned()) ls('cf-reward', String(Date.now()));
+    var has = !opts.back && joined(), only = opts.wait ? 'wait' : has ? 'in' : '';   // no card form for somebody who has just paid
+    if (!only && !opts.back && !opts.note && bankSeen()) opts.note = 'Did your bank just approve it? Check your email for a receipt from Whop before you pay again.';
     if (reward && !opts.note) opts.note = rnote();
+    if (!only) watchBank();
     if (INLINE) {
       var first = root.hidden;
       root.hidden = false;
@@ -526,12 +560,12 @@
       priceLine();
       ev((first ? 'open_' : 'pick_') + k + '_page' + (reward ? '_reward' : ''));
       if (opts.note && !root.querySelector('.cfj-note')) { var nn = h('p', 'cfj-note' + (reward ? ' cfj-rw' : ''), opts.note); plansBox.parentNode.insertBefore(nn, coBox.parentNode); }
-      if (k !== cur || first || !co) show(k);
+      if (only) calm(only, k); else if (k !== cur || first || !co) show(k);
       if (!first && opts.scroll !== false) { try { root.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) {} }
       return;
     }
     lastFocus = document.activeElement; priceLine();
-    gridBox.hidden = false; doneBox.hidden = true; root.classList.remove('cfj-is-done');
+    gridBox.hidden = false; doneBox.hidden = true; root.classList.remove('cfj-is-done'); uncalm();
     root.hidden = false; root.classList.remove('cfj-pre');
     document.documentElement.classList.add('cfj-lock'); if (api.enter && !reduce) { try { api.enter(root, panel); } catch (e) {} }
     requestAnimationFrame(function () { root.classList.add('cfj-in'); });
@@ -539,7 +573,7 @@
     ev('open_' + k + (reward ? '_reward' : ''));
     if (!opts.noHistory && !pushed) { try { history.pushState({ cfj: 1 }, '', '#join' + (k === 'year' ? '-year' : '')); pushed = true; } catch (e) {} }
     if (opts.note) { var n = h('p', 'cfj-note' + (reward ? ' cfj-rw' : ''), opts.note); plansBox.parentNode.insertBefore(n, coBox.parentNode); }
-    show(k);
+    if (only) calm(only, k); else show(k);
     panel.scrollTop = 0;
     setTimeout(function () { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }, 30);
   }
@@ -572,6 +606,7 @@
     e.preventDefault();
     var rw = a.hasAttribute('data-cfj-reward');
     open(k, { code: rw ? '' : codeOf(a), reward: rw });
+    if (root.classList.contains('cfj-wait')) return;
     if (!rw && !earned() && window.cfDirect && !INLINE && !document.querySelector('.hm')) window.cfDirect.open(root);   // straight to Join, no game: his other scenario
   });
   var warm = function (e) { var a = e.target.closest && e.target.closest('a[href]'); var k = planOf(a); clearTimeout(warm.t); if (!k || root && root.contains(a)) return; loadSdk().catch(function () {}); if (window.cfDirect && !a.hasAttribute('data-cfj-reward')) window.cfDirect.warm(); if (e.pointerType === 'mouse') warm.t = setTimeout(function () { var rw = a.hasAttribute('data-cfj-reward'); api.prepare(k, { code: rw ? '' : codeOf(a), reward: rw }); }, 90); };
@@ -588,12 +623,14 @@
     if (k && PLANS[k]) {
       q.delete('cfj'); q.delete('cfjc'); q.delete('cfjr'); q.delete('status'); q.delete('payment');
       try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) {}
-      if (status === 'succeeded') { open(k, { noHistory: true, reward: rr }); paid(k, pay); return; }
+      if (status === 'succeeded' || status === 'success') { open(k, { noHistory: true, reward: rr, back: true }); paid(k, pay); return; }
+      if (joined() && (status || pay)) { open(k, { noHistory: true, reward: rr }); return; }   // an old "failed" link after a payment that worked
       if (status === 'failed' || status === 'canceled') {
         ev('return_' + status);
         open(k, { noHistory: true, reward: rr, code: rc && /^[A-Za-z0-9_-]{2,40}$/.test(rc) ? rc : PROMO, note: status === 'failed' ? 'That payment didn\'t go through, so nothing was charged. Try again, or use another card.' : 'No worries, nothing was charged. It\'s still here when you want it.' });
         return;
       }
+      if (status || pay) { open(k, { noHistory: true, reward: rr, wait: true }); return; }   // processing, or a word Whop adds later
     }
     if (inl) { open(/^#(join-)?year$/.test(location.hash) ? 'year' : 'month', { noHistory: true, scroll: false }); return; }
     var m = /^#join(-year)?$/.exec(location.hash);
