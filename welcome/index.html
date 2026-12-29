@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Welcome in | CyberFlow's Academy</title>
+<title>Start here | CyberFlow's Academy</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e0e10">
 <link rel="icon" href="../assets/tab-icon.svg" type="image/svg+xml">
@@ -13,73 +13,67 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
 <link rel="stylesheet" href="../css/site.css?v=g1">
 <style>
-  /* welcome page only: lives inside the Whop "Step 0" app, so it is narrow-first */
+  /* Start Here: the first page a new member sees inside Whop. narrow-first */
   .w-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 0; }
   .w-top img { height: 26px; width: auto; }
   .w-pill { font: 600 13px/1 var(--mono); color: var(--green); border: 1px solid #23452f; background: #10251a; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
-  .w-hero { padding: clamp(36px, 6vw, 64px) 0 clamp(28px, 4vw, 40px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  .w-hero .h1 { font-size: clamp(42px, 7vw, 76px); }
-  .w-hero > * { order: 0 !important; }  /* site.css reorders .h1 on mobile for the home hero */
-  .w-kicker { font: 700 15px/1 var(--mono); color: var(--yellow); letter-spacing: .04em; }
-  .w-video { position: relative; max-width: 860px; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.5); background: #000; aspect-ratio: 16/9; }
-  .w-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .w-video-cap { text-align: center; color: var(--muted); font-size: 15px; margin-top: 12px; }
-  .w-app { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin: 22px auto 0; max-width: 860px; padding: 18px; border-radius: 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--line) inset; }
+  .w-hero { padding: clamp(26px, 3.4vw, 40px) 0 clamp(22px, 2.6vw, 30px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .w-hero .h1 { font-size: clamp(40px, 6vw, 68px); max-width: none; }
+  .w-hero > * { order: 0 !important; }
+  .w-kicker { font: 700 15px/1 var(--mono); color: var(--yellow); letter-spacing: .04em; margin: 0; }
+  .w-app { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin: 14px 0 0; padding: 18px; border-radius: 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--line) inset; }
   .w-app[hidden] { display: none; }
   .w-app-i { font-size: 30px; line-height: 1; }
   .w-app b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
   .w-app p { grid-column: 1 / -1; margin: 4px 0 10px; color: var(--text-2); font-size: 16px; }
   .w-app .btn { grid-column: 1 / -1; justify-content: center; }
-  .w-sec { padding: clamp(48px, 7vw, 84px) 0 0; }
-  .w-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: 28px; }
-  .w-progress { width: min(420px, 100%); height: 10px; border-radius: 99px; background: var(--panel); box-shadow: 0 0 0 1px var(--line) inset; overflow: hidden; }
-  .w-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--red), var(--yellow)); transition: width .4s ease; }
-  .w-progress-l { font: 600 14px/1 var(--mono); color: var(--muted); }
-  .w-tasks { display: grid; gap: 14px; max-width: 860px; margin: 0 auto; }
-  .w-task { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; background: var(--panel); border-radius: 18px; padding: 22px; box-shadow: 0 0 0 1px var(--line) inset; transition: box-shadow .2s, opacity .2s; }
-  .w-task.done { box-shadow: 0 0 0 1px #2f7a4f inset; }
-  .w-num { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font: 800 20px/1 var(--f); background: #22222a; color: var(--yellow); }
-  .w-task.done .w-num { background: #163a26; color: var(--green); }
-  .w-task h3 { margin: 2px 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
-  .w-task h3 small { font: 600 13px/1 var(--mono); color: var(--muted); margin-left: 8px; letter-spacing: 0; }
-  .w-task p { margin: 0 0 14px; color: var(--text-2); font-size: 17px; }
-  .w-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .w-check { display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 var(--f); color: var(--muted); cursor: pointer; padding: 10px 12px; border-radius: 11px; }
-  .w-check:hover { color: var(--text); background: #202027; }
-  .w-check input { width: 18px; height: 18px; accent-color: var(--green); }
-  .w-win { max-width: 860px; margin: 16px auto 0; text-align: center; padding: 18px; border-radius: 16px; background: #10251a; color: #c9f5da; box-shadow: 0 0 0 1px #23452f inset; font-weight: 600; }
-  .w-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-  .w-step { background: var(--panel); border-radius: 18px; padding: 20px; box-shadow: 0 0 0 1px var(--line) inset; display: flex; flex-direction: column; gap: 10px; }
-  .w-step-h { display: flex; align-items: center; gap: 12px; }
-  .w-step-h img { width: 44px; height: 44px; }
-  .w-step-h b { display: block; font: 700 13px/1.2 var(--mono); color: var(--yellow); }
-  .w-step-h span { display: block; font-weight: 800; font-size: 19px; line-height: 1.15; }
-  .w-step ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .w-step a { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: #1f1f25; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 600; }
-  .w-step a:hover { background: #2a2a33; }
-  .w-step a::after { content: "→"; color: var(--muted); }
-  .w-step .w-tip { font-size: 14px; color: var(--muted); margin: 0; }
-  .w-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .w-extra { display: block; text-decoration: none; color: var(--text); background: var(--panel); border-radius: 18px; padding: 20px; box-shadow: 0 0 0 1px var(--line) inset; transition: transform .15s; }
-  .w-extra:hover { transform: translateY(-2px); }
-  .w-extra b { display: block; font-size: 19px; font-weight: 800; margin-bottom: 4px; }
-  .w-extra span { color: var(--text-2); font-size: 15px; }
-  .w-help { max-width: 860px; margin: clamp(48px, 7vw, 84px) auto 0; text-align: center; padding: 28px; border-radius: 20px; background: linear-gradient(180deg, #1b1b21, #141418); box-shadow: 0 0 0 1px var(--line) inset; }
-  .w-help h2 { margin: 0 0 8px; font-size: 28px; font-weight: 800; }
-  .w-help p { margin: 0 auto; color: var(--text-2); max-width: 34em; }
-  .w-refer { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 20px 28px; align-items: center; padding: 28px; border-radius: 20px; background: linear-gradient(135deg, #2a1d05, #17130a 60%, #141418); box-shadow: 0 0 0 1px #4a3a12 inset; }
+  .w-sec { padding: clamp(52px, 7vw, 88px) 0 0; }
+  .w-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 26px; }
+
+  /* the first three things */
+  .f { display: grid; gap: 14px; }
+  .f-m { position: relative; display: grid; border-radius: 22px; overflow: hidden; background: #04060f; box-shadow: 0 0 0 1px #1d2740 inset; color: var(--text); text-decoration: none; }
+  .ow { position: relative; height: 330px; overflow: hidden; }
+  .ow canvas { position: absolute; left: 14%; top: 4%; width: 72%; height: 82%; }
+  .ow p { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0; text-align: center; font: 700 18px/1.2 var(--mono); color: #a9ddff; }
+  .ow p b { animation: owB 1s steps(2) infinite; }
+  @keyframes owB { 50% { opacity: 0; } }
+  .ow.mad p { color: #ff6b7d; }
+  .ow-f, .ow-g { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 6px; font: 600 12.5px/1 var(--mono); color: #c3d3ec; white-space: nowrap; }
+  .ow-f i, .ow-g i { width: 30px; height: 38px; border-radius: 4px; background: #dfe8f7; clip-path: polygon(0 0, 68% 0, 100% 26%, 100% 100%, 0 100%); }
+  .ow-f i { background: linear-gradient(#7f93b3, #7f93b3) 7px 16px/16px 2px no-repeat, linear-gradient(#7f93b3, #7f93b3) 7px 22px/16px 2px no-repeat, linear-gradient(#7f93b3, #7f93b3) 7px 28px/11px 2px no-repeat, #dfe8f7; }
+  .ow-f.hop { animation: owHop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+  @keyframes owHop { from { transform: translate(-50%, -50%) scale(1.35) rotate(-9deg); color: #ffc24b; } to { transform: translate(-50%, -50%); } }
+  .ow-g { color: transparent; animation: owGone 1.4s ease both; }
+  .ow-g i { background: none; clip-path: none; border: 1.5px dashed #5b769f; }
+  @keyframes owGone { to { opacity: 0; } }
+  .w-kicker button { all: unset; cursor: pointer; font-size: 22px; line-height: 1; vertical-align: -3px; padding: 6px; margin: -6px; display: inline-block; transition: transform .2s; }
+  .w-kicker button:hover { transform: rotate(-14deg) scale(1.2); } .w-kicker button:focus-visible { outline: 2px solid var(--yellow); border-radius: 8px; }
+  .hi-conf { position: fixed; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 39; }
+  .f-mt { padding: 4px 22px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .f-k { font: 700 13px/1 var(--mono); color: #8fb8ff; margin: 0; }
+  .f-mt h2 { margin: 0; font-size: clamp(27px, 3.6vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+  .f-mt p { margin: 0; color: #b9c3d8; font-size: 17px; }
+  .f-mt .btn { margin-top: 8px; }
+  .f-m.done .f-k { color: var(--green); }
+  @media (min-width: 820px) {
+    .f-m { grid-template-columns: 1.08fr 1fr; align-items: center; }
+    .ow { height: 400px; }
+    .f-mt { padding: 34px 38px 34px 14px; }
+  }
+
+  .w-refer { display: grid; grid-template-columns: 1fr auto; gap: 20px 28px; align-items: center; padding: 28px; border-radius: 20px; background: #1d1608; box-shadow: 0 0 0 1px #4a3a12 inset; }
   .w-refer h2 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; letter-spacing: -.02em; }
   .w-refer h2 em { font-style: normal; color: var(--yellow); }
   .w-refer p { margin: 0; color: var(--text-2); font-size: 17px; }
   @media (max-width: 640px) { .w-refer { grid-template-columns: 1fr; } }
+  .w-help { margin: clamp(48px, 7vw, 84px) auto 0; text-align: center; }
+  .w-help h2 { margin: 0 0 8px; font-size: 28px; font-weight: 800; }
+  .w-help p { margin: 0 auto; color: var(--text-2); max-width: 34em; }
   .w-foot { padding: 40px 0 48px; text-align: center; color: var(--muted); font-size: 14px; }
-  .w-note { justify-content: center; margin: 4px 0 -6px; transform: rotate(-2deg); font-size: 26px; }
-  @media (max-width: 560px) {
-    .w-task { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
-    .w-num { width: 40px; height: 40px; }
-    .w-top img { height: 22px; }
-  }
+  @media (max-width: 560px) { .w-top img { height: 22px; } }
 </style>
+<link rel="stylesheet" href="../css/guide.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -97,144 +91,66 @@
   </header>
 
   <section class="w-hero">
-    <p class="w-kicker">YOU'RE IN 🎉</p>
+    <p class="w-kicker">YOU'RE IN <button type="button" id="party" aria-label="More confetti">🎉</button></p>
     <h1 class="h1">Welcome to the <em>family.</em></h1>
-    <p class="sub">Grab a coffee. Here's exactly what to do in your first 30 minutes, so you walk away today with your first real win. No guessing what's next, ever.</p>
+    <p class="sub">Let me show you around. It takes about a minute and a half.</p>
+    <button class="btn btn-ghost t-go" type="button" id="tourGo" data-t="w_tour"><i aria-hidden="true"></i><span>Show me around</span></button>
   </section>
 
-  <figure class="w-video" style="margin:0 auto">
-    <video id="welcomeVideo" controls playsinline preload="auto" poster="../assets/video/welcome-tour.webp?v=5" data-t="welcome_tour">
-      <source src="../assets/video/welcome-tour.mp4?v=5" type="video/mp4">
-    </video>
-  </figure>
-  <p class="w-video-cap">The quick tour of everything you just unlocked. Sound on.</p>
 
-  <!-- phones only, and never inside the Whop app itself: the script at the bottom shows it -->
-  <aside class="w-app" id="app" hidden>
-    <span class="w-app-i" aria-hidden="true">📱</span><b>Put the Academy on your phone</b>
-    <p>Get the Whop app and sign in with <b style="font-size:inherit;letter-spacing:0">the same email you paid with</b>. Your courses are waiting in there.</p>
-    <a class="btn btn-sm" data-t="w_app" target="_blank" rel="noopener" href="https://apps.apple.com/app/id1600181492">Get the Whop app</a>
-  </aside>
-
-  <!-- ============ first 30 minutes ============ -->
-  <section class="w-sec" id="first">
-    <div class="w-head">
-      <h2 class="h2">Your first <em>30 minutes.</em></h2>
-      <p class="sub">Three things. Tick them off as you go, this page remembers.</p>
-      <div class="w-progress" aria-hidden="true"><i id="bar"></i></div>
-      <p class="w-progress-l" id="barLabel">0 of 3 done</p>
-    </div>
-
-    <div class="w-tasks">
-      <article class="w-task" data-task="discord">
-        <div class="w-num">1</div>
-        <div>
-          <h3>Join the Discord <small>5 min</small></h3>
-          <p>Hook it up and say hi. That's where people answer when you're stuck at 2am, and where I hang out too.</p>
-          <div class="w-row">
-            <a class="btn btn-sm" target="_top" data-t="w_discord" href="https://whop.com/cyberflow/exp_7eYW8u7oDIcS1s/app/">Open the Discord <span aria-hidden="true">→</span></a>
-            <label class="w-check"><input type="checkbox"> done</label>
-          </div>
-        </div>
-      </article>
-
-      <article class="w-task" data-task="feh">
-        <div class="w-num">2</div>
-        <div>
-          <h3>Do your first lesson <small>20 min</small></h3>
-          <p>Open Step 2, Full Ethical Hacking 3.0, and do lesson one with your hands on the keyboard. Watching isn't learning, typing is.</p>
-          <div class="w-row">
-            <a class="btn btn-sm" target="_top" data-t="w_feh3" href="https://whop.com/cyberflow/exp_0aEbICEraMVblR/app/">Start Full Ethical Hacking 3.0 <span aria-hidden="true">→</span></a>
-            <label class="w-check"><input type="checkbox"> done</label>
-          </div>
-        </div>
-      </article>
-
-      <article class="w-task" data-task="lab">
-        <div class="w-num">3</div>
-        <div>
-          <h3>Beat your first lab <small>5 min</small></h3>
-          <p>HackGrid lab 1 is called "Permission Denied". A real terminal, a real problem, and it feels great when it clicks.</p>
-          <div class="w-row">
-            <a class="btn btn-sm btn-ghost" target="_top" data-t="w_lab" href="https://whop.com/cyberflow/exp_HBRu9Am7Bos9Zg/app/">Open HackGrid <span aria-hidden="true">→</span></a>
-            <label class="w-check"><input type="checkbox"> done</label>
-          </div>
-        </div>
-      </article>
-    </div>
-    <p class="w-win" id="win" hidden>🎉 First win, done. That's further than most people ever get. Come back tomorrow for lesson two, small and often beats one big binge.</p>
+  <!-- ============ the first three things ============ -->
+  <section class="f" id="first" aria-label="Your first steps">
+    <a class="f-m" data-task="mission" data-t="w_mission" target="_top" href="https://whop.com/cyberflow/exp_1mxixeIsiWqik1/app/">
+      <div class="ow" id="owlbox" aria-hidden="true">
+        <canvas></canvas>
+        <span class="ow-f"><i></i>passwords.txt</span><span class="ow-f"><i></i>taxes.pdf</span><span class="ow-f"><i></i>cat.jpg</span>
+        <p><span></span><b>_</b></p>
+      </div>
+      <div class="f-mt">
+        <p class="f-k">Do this first · 5 min</p>
+        <h2>Something keeps moving my files at night.</h2>
+        <p>It's a weird one, and I could use your help. Turn your sound on.</p>
+        <span class="btn">Start mission 1 <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
   </section>
 
-  <!-- ============ the path ============ -->
-  <section class="w-sec" id="path">
-    <div class="w-head">
-      <h2 class="h2">Then just follow <em>the path.</em></h2>
-      <p class="sub">Six steps, in order. Each one builds on the last, so you never get lost. It's the same order as the menu on the left.</p>
-    </div>
 
-    <div class="w-steps">
-      <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i1.png?v=5" alt="" width="44" height="44"><div><b>STEP 2</b><span>Ethical hacking core</span></div></div>
-        <ul>
-          <li><a target="_top" data-t="w_c_feh3" href="https://whop.com/cyberflow/exp_0aEbICEraMVblR/app/">Full Ethical Hacking 3.0</a></li>
-          <li><a target="_top" data-t="w_c_adv" href="https://whop.com/cyberflow/exp_oXPSlSIZpaWWL1/app/">Advanced Ethical Hacking 2.0</a></li>
-        </ul>
-        <p class="w-tip">Start here. 3.0 is the new one.</p>
+  <!-- ============ the steps: js/steps.js fills in what is in each one, live from Whop. js/guide.js talks them through it ============ -->
+  <section class="steps" id="steps" aria-label="The steps">
+    <article class="s" id="s1" data-n="4">
+      <div class="s-scr s-chat" aria-hidden="true">
+        <div class="c c1"><i class="cu">🙂</i><p><b>you</b>hi</p></div>
+        <div class="c c2"><i class="cu">🙂</i><p><b>you</b>it doesn't work<span class="c-ph"><u>$ python3 scan.py<br>&nbsp; File "scan.py", line 4<br>&nbsp; &nbsp; print("hello)<br>SyntaxError</u></span></p></div>
+        <div class="c c4"><img src="../assets/apple-touch-icon.png" alt=""><p><b>CyberFlow</b>line 4, you forgot a quote. Nice photo.</p></div>
       </div>
-      <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i2.png?v=5" alt="" width="44" height="44"><div><b>STEP 3</b><span>Core foundations</span></div></div>
-        <ul>
-          <li><a target="_top" data-t="w_c_net" href="https://whop.com/cyberflow/exp_OL6N0qxrZ514m5/app/">Networking+</a></li>
-          <li><a target="_top" data-t="w_c_cpp" href="https://whop.com/cyberflow/exp_k1Ne4J0J8P74l6/app/">C++ For Hackers 2.0</a></li>
-          <li><a target="_top" data-t="w_c_py" href="https://whop.com/cyberflow/exp_nsyBt3pibOJ6u9/app/">Python For Hackers 2.0</a></li>
-        </ul>
-      </div>
-      <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i3.png?v=5" alt="" width="44" height="44"><div><b>STEP 4</b><span>Security and OPSEC</span></div></div>
-        <ul>
-          <li><a target="_top" data-t="w_c_safe" href="https://whop.com/cyberflow/exp_ySZnHoYKFgFI21/app/">Staying Safe 101</a></li>
-          <li><a target="_top" data-t="w_c_ffx" href="https://whop.com/cyberflow/exp_PtaawD4DaK8Poy/app/">Firefox Privacy Setup</a></li>
-          <li><a target="_top" data-t="w_c_win" href="https://whop.com/cyberflow/exp_xaSPeQSdIQ5rsx/app/">Windows Hardening Scripts</a></li>
-          <li><a target="_top" data-t="w_c_linpriv" href="https://whop.com/cyberflow/exp_eLW9F4zB1if0wr/app/">Linux Privacy Toolkit</a></li>
-          <li><a target="_top" data-t="w_c_linhard" href="https://whop.com/cyberflow/exp_XWE42dIr5jCkVS/app/">Linux Hardening Scripts</a></li>
-        </ul>
-        <p class="w-tip">Do this one early. It keeps you safe while you practice.</p>
-      </div>
-      <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i4.png?v=5" alt="" width="44" height="44"><div><b>STEP 5</b><span>Web and bug bounty</span></div></div>
-        <ul>
-          <li><a target="_top" data-t="w_c_1k" href="https://whop.com/cyberflow/exp_kJQ6jGIQPa4bvT/app/">The $1,000 Hacker Playbook</a></li>
-          <li><a target="_top" data-t="w_c_web" href="https://whop.com/cyberflow/exp_usfnXBFnBwvFaw/app/">Website Hacking</a></li>
-          <li><a target="_top" data-t="w_c_bb" href="https://whop.com/cyberflow/exp_25nhhQ6je6IJmi/app/">Bug Bounty</a></li>
-          <li><a target="_top" data-t="w_c_casefiles" href="https://whop.com/cyberflow/exp_LflOKMOXSv0qT0/app/">Bug Bounty Case Files</a></li>
-          <li><a target="_top" data-t="w_c_recon" href="https://whop.com/cyberflow/exp_hPLqYjX6ezM7WI/app/">Recon Automation Kit</a></li>
-        </ul>
-      </div>
-      <div class="w-step">
-        <div class="w-step-h"><img src="../assets/steps/i5.png?v=5" alt="" width="44" height="44"><div><b>STEP 6</b><span>Specializations</span></div></div>
-        <ul>
-          <li><a target="_top" data-t="w_c_osint" href="https://whop.com/cyberflow/exp_ruxJ8wkS0pxskj/app/">OSINT</a></li>
-          <li><a target="_top" data-t="w_c_re" href="https://whop.com/cyberflow/exp_39474dVMijtFLw/app/">Reverse Engineering</a></li>
-          <li><a target="_top" data-t="w_c_android" href="https://whop.com/cyberflow/exp_hJp1IzczxgSOll/app/">Android Hacking</a></li>
-          <li><a target="_top" data-t="w_c_iot" href="https://whop.com/cyberflow/exp_VY1VqJIUlFkmgk/app/">IoT Security</a></li>
-          <li><a target="_top" data-t="w_c_ai" href="https://whop.com/cyberflow/exp_EYTgSi3Z4A82gv/app/">AI For Ethical Hacking</a></li>
-        </ul>
-        <p class="w-tip">Optional. Pick the one that excites you most.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ extras ============ -->
-  <section class="w-sec" id="extras">
-    <div class="w-head">
-      <h2 class="h2">Also yours, <em>every day.</em></h2>
-    </div>
-    <div class="w-extras">
-      <a class="w-extra" target="_top" data-t="w_intel" href="https://whop.com/cyberflow/exp_E3piY40fWiEUOw/app/"><b>☕ Daily Intel Drops</b><span>The latest security news, explained in a few minutes. Great with your coffee.</span></a>
-      <a class="w-extra" target="_top" data-t="w_bountyflow" href="https://whop.com/cyberflow/exp_SUX6Kgq38007TT/app/"><b>🎯 BountyFlow</b><span>Bug bounty programs worth your time, sorted for you.</span></a>
-      <a class="w-extra" target="_top" data-t="w_seclab" href="https://whop.com/cyberflow/exp_FgWUetE9YI1jm3/app/"><b>🧪 SecLab</b><span>Decoders and mini labs for when you just want to poke at stuff.</span></a>
-      <a class="w-extra" target="_top" data-t="w_docs" href="https://whop.com/cyberflow/exp_rrdOAC77RyEuuD/app/"><b>📚 CyberDocs</b><span>PDFs and the stuff that doesn't fit in a video.</span></a>
-    </div>
+      <div class="s-t"><p class="s-k">Step 1</p><h2>Say hi</h2><p>Ask anything, any time. I answer in there.</p><div class="s-one"><a class="btn btn-sm" data-task="discord" data-t="w_discord" target="_top" href="https://whop.com/cyberflow/exp_7eYW8u7oDIcS1s/app/">Open the Discord <span aria-hidden="true">→</span></a></div></div>
+    </article>
+    <article class="s" id="s2">
+      <div class="s-scr"><video muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="s-t"><p class="s-k">Step 2</p><h2>Start hacking</h2><p>Build your own lab, then break into it.</p><div class="s-apps"></div></div>
+    </article>
+    <article class="s" id="s3">
+      <div class="s-scr"><video muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="s-t"><p class="s-k">Step 3</p><h2>See how it works</h2><p>Networks and code, so you can write your own tools.</p><div class="s-apps"></div></div>
+    </article>
+    <article class="s" id="s4">
+      <div class="s-scr"><video muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="s-t"><p class="s-k">Step 4 <i>do this one early</i></p><h2>Protect yourself</h2><p>Learn how people get hacked, before it's you.</p><div class="s-apps"></div></div>
+    </article>
+    <article class="s" id="s5">
+      <div class="s-scr"><video muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="s-t"><p class="s-k">Step 5</p><h2>Hack websites</h2><p>Find what's broken, report it, get paid for it.</p><div class="s-apps"></div></div>
+    </article>
+    <article class="s" id="s6">
+      <div class="s-scr"><video muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="s-t"><p class="s-k">Step 6</p><h2>Pick what excites you</h2><p>No order here. Start with the one you like most.</p><div class="s-apps"></div></div>
+    </article>
+    <article class="s" id="s7">
+      <div class="s-scr"><video muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="s-t"><p class="s-k">Any time</p><h2>News and tools</h2><p>The week in hacking, plus tools you can use right away.</p><div class="s-apps"></div></div>
+    </article>
+    <article class="s s-new" id="sNew" hidden><div class="s-t"><p class="s-k">Just added</p><h2>New in here</h2><div class="s-apps"></div></div></article>
   </section>
 
   <section class="w-sec" id="refer">
@@ -247,6 +163,13 @@
     </div>
   </section>
 
+  <!-- phones only, and never inside the Whop app itself: the script at the bottom shows it -->
+  <aside class="w-app" id="app" hidden>
+    <span class="w-app-i" aria-hidden="true">📱</span><b>Put the Academy on your phone</b>
+    <p>Get the Whop app and sign in with <b style="font-size:inherit;letter-spacing:0">the same email you paid with</b>. Your courses are waiting in there.</p>
+    <a class="btn btn-sm" data-t="w_app" target="_blank" rel="noopener" href="https://apps.apple.com/app/id1600181492">Get the Whop app</a>
+  </aside>
+
   <section class="w-help">
     <h2>Stuck? Ask me.</h2>
     <p>Ask me in the <b>Discord</b>. I'm in there every day and I read everything. Nobody here was born knowing this, so ask the "dumb" questions too.</p>
@@ -257,26 +180,13 @@
 
 <script>
 (() => {
-  const KEY = 'cf_welcome_done';
-  let done = {};
+  const KEY = 'cf_welcome_done'; let done = {};
   try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
-  const tasks = [...document.querySelectorAll('.w-task')];
-  const bar = document.getElementById('bar'), label = document.getElementById('barLabel'), win = document.getElementById('win');
-  function render() {
-    let n = 0;
-    tasks.forEach(t => { const on = !!done[t.dataset.task]; t.classList.toggle('done', on); t.querySelector('input').checked = on; if (on) n++; });
-    bar.style.width = (n / tasks.length * 100) + '%';
-    label.textContent = n + ' of ' + tasks.length + ' done';
-    win.hidden = n < tasks.length;
-  }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
-  tasks.forEach(t => {
-    t.querySelector('input').addEventListener('change', e => { done[t.dataset.task] = e.target.checked; save(); render();
-      if (window.pulse && window.pulse.click) { try { window.pulse.click('w_done_' + t.dataset.task); } catch (er) {} } });
-    // opening the task's main button counts as progress too
-    t.querySelector('a.btn').addEventListener('click', () => { done[t.dataset.task] = true; save(); render(); });
+  document.querySelectorAll('[data-task]').forEach(t => {
+    const k = t.dataset.task, tick = () => { t.classList.add('done'); const n = t.querySelector('.f-n'); if (n) n.textContent = '✓'; };
+    if (done[k]) tick();
+    t.addEventListener('click', () => { done[k] = true; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} setTimeout(tick, 400); });
   });
-  render();
 })();
 </script>
 <script>
@@ -289,30 +199,10 @@
   box.hidden = false;
 })();
 </script>
-<script>
-(() => {
-  const v = document.getElementById('welcomeVideo');
-  if (!v) return;
-  const SEEN = 'cf_welcome_tour_seen';
-  let seen = false; try { seen = localStorage.getItem(SEEN) === '1'; } catch (e) {}
-  const mark = () => { try { localStorage.setItem(SEEN, '1'); } catch (e) {} };
-  v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime / v.duration > 0.9) mark(); });
-  v.addEventListener('ended', mark);
-  v.volume = 0.5;                                     // about half volume (the player's slider still goes up)
-  if (seen) return;                                   // watched once already: no autoplay, it's one click away
-  v.muted = false;
-  v.play().catch(() => {
-    // the browser only allows sound after a click: start silently, and switch the sound on at the first tap or key press
-    v.muted = true; v.play().catch(() => {});
-    const on = () => {
-      ['pointerdown', 'keydown', 'touchend'].forEach(e => document.removeEventListener(e, on, true));
-      if (v.currentTime < 60) v.currentTime = 0;
-      v.muted = false; v.play().catch(() => {});
-    };
-    ['pointerdown', 'keydown', 'touchend'].forEach(e => document.addEventListener(e, on, true));
-  });
-})();
-</script>
+<script src="../js/world.js?v=1" defer></script>
+<script src="../js/guide.js?v=4" defer></script>
+<script src="../js/hi.js?v=8" defer></script>
+<script src="../js/steps.js?v=4" defer></script>
 <script src="../js/pulse.js?v=5" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>
 </html>

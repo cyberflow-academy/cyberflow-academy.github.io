@@ -389,9 +389,9 @@
   }
   /* the way in after paying: on a phone one button to the app, with the browser as a small way out; everywhere else the academy itself */
   function wayIn() {
-    var u = phoneApp(), web = 'https://whop.com/cyberflow/';
+    var u = phoneApp(), web = 'https://whop.com/login/?next=/cyberflow/exp_WdexCvz0d7krBD/app/';   // signed in: straight to Start Here. not signed in: Whop's sign-in first, never the locked page
     return u ? '<a class="cfj-btn" data-t="app_paid" href="' + u + '" target="_blank" rel="noopener">Open the academy in the app <span aria-hidden="true">→</span></a><a class="cfj-link" data-t="app_no" href="' + web + '" rel="noopener">Use the browser instead</a>'
-      : '<a class="cfj-btn" href="' + web + '" rel="noopener">Open the academy <span aria-hidden="true">→</span></a><a class="cfj-link" href="' + ROOT + 'welcome/">Where do I start? Your first steps</a>';
+      : '<a class="cfj-btn" href="' + web + '" rel="noopener">Open the academy <span aria-hidden="true">→</span></a>';
   }
 
   function returnUrl(k) {
