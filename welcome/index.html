@@ -24,6 +24,12 @@
   .w-video { position: relative; max-width: 860px; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.5); background: #000; aspect-ratio: 16/9; }
   .w-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .w-video-cap { text-align: center; color: var(--muted); font-size: 15px; margin-top: 12px; }
+  .w-app { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin: 22px auto 0; max-width: 860px; padding: 18px; border-radius: 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--line) inset; }
+  .w-app[hidden] { display: none; }
+  .w-app-i { font-size: 30px; line-height: 1; }
+  .w-app b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+  .w-app p { grid-column: 1 / -1; margin: 4px 0 10px; color: var(--text-2); font-size: 16px; }
+  .w-app .btn { grid-column: 1 / -1; justify-content: center; }
   .w-sec { padding: clamp(48px, 7vw, 84px) 0 0; }
   .w-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: 28px; }
   .w-progress { width: min(420px, 100%); height: 10px; border-radius: 99px; background: var(--panel); box-shadow: 0 0 0 1px var(--line) inset; overflow: hidden; }
@@ -102,6 +108,13 @@
     </video>
   </figure>
   <p class="w-video-cap">The quick tour of everything you just unlocked. Sound on.</p>
+
+  <!-- phones only, and never inside the Whop app itself: the script at the bottom shows it -->
+  <aside class="w-app" id="app" hidden>
+    <span class="w-app-i" aria-hidden="true">📱</span><b>Put the Academy on your phone</b>
+    <p>Get the Whop app and sign in with <b style="font-size:inherit;letter-spacing:0">the same email you paid with</b>. Your courses are waiting in there.</p>
+    <a class="btn btn-sm" data-t="w_app" target="_blank" rel="noopener" href="https://apps.apple.com/app/id1600181492">Get the Whop app</a>
+  </aside>
 
   <!-- ============ first 30 minutes ============ -->
   <section class="w-sec" id="first">
@@ -267,6 +280,16 @@
 })();
 </script>
 <script>
+/* the same rule as phoneApp() in js/join.js */
+(() => {
+  const u = navigator.userAgent, box = document.getElementById('app');
+  if (!/Safari\//.test(u) || /; wv\)/.test(u)) return;
+  if (/Android.*Mobile/.test(u)) box.querySelector('a').href = 'https://play.google.com/store/apps/details?id=com.whop.whopapp';
+  else if (!/iPhone|iPod/.test(u)) return;
+  box.hidden = false;
+})();
+</script>
+<script>
 (() => {
   const v = document.getElementById('welcomeVideo');
   if (!v) return;
@@ -290,6 +313,6 @@
   });
 })();
 </script>
-<script src="../js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
+<script src="../js/pulse.js?v=5" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>
 </html>

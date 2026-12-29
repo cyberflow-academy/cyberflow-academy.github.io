@@ -152,11 +152,11 @@
     track('lab', 'cmd_' + (known.indexOf(word) >= 0 ? word : 'other'));
   }
   document.addEventListener('submit', function (e) {
-    if (e.target && e.target.id === 'termForm') { var i = document.getElementById('termIn'); if (i) labCmd(i.value); }
+    if (e.target && e.target.id === 'termForm' && e.isTrusted) { var i = document.getElementById('termIn'); if (i) labCmd(i.value); }
   }, true);
   var won = document.getElementById('won');
   if (won && window.MutationObserver) {
-    new MutationObserver(function () { if (!won.hidden && first('lab_solved')) track('lab', 'solved'); }).observe(won, { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(function () { if (!won.hidden && !document.documentElement.classList.contains('dr-on') && first('lab_solved')) track('lab', 'solved'); }).observe(won, { attributes: true, attributeFilter: ['hidden'] });
   }
 
   // ---- decoder: only that it was used, never what was pasted ----

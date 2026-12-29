@@ -25,11 +25,15 @@
 <link rel="stylesheet" href="css/site.css?v=31">
 <link rel="preload" href="assets/fonts/gilroy-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/home2.css?v=16">
-<link rel="stylesheet" href="css/join.css?v=5">
+<link rel="stylesheet" href="css/join.css?v=30">
 <link rel="stylesheet" href="css/joinlight.css?v=1">
+<link rel="stylesheet" href="css/hello.css?v=11">
+<link rel="stylesheet" href="css/gate.css?v=14">
+<link rel="stylesheet" href="css/drive.css?v=10">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home2">
+<script src="js/gate.js?v=17"></script>
 <!--
    oh, you're reading the source. respect. 🫡
    that's literally step 1 of recon.
@@ -60,7 +64,6 @@
       <a data-t="nav_courses" href="#courses">Courses</a>
       <a data-t="nav_plans" href="#pricing">Plans</a>
       <a href="#reviews">Reviews</a>
-      <a data-t="nav_free" href="try/">Free lessons</a>
     </nav>
     <a class="btn btn-sm btn-squad" data-t="join_squad" href="join/"><svg class="fp" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4"><path d="M3 3.7H15.3A12.3 12.3 0 0 1 15.3 28.3H3"/><path d="M3 9.9H15.3A6.1 6.1 0 0 1 15.3 22.1H3"/><path d="M3 16H15.5"/></g></svg>Join the family</a>
   </div>
@@ -286,8 +289,8 @@
           <ol class="hint-list" id="hintList"></ol>
         </div>
         <div class="won" id="won" hidden>
-          <p><b>🎉 Look at you.</b> First HackGrid lab, done. There are 86 more inside, from Linux all the way to incident response. The next 2 are free, no sign-up.</p>
-          <a class="btn btn-sm" data-t="lab_more" href="try/#lab-2">Do lab 2 free <span aria-hidden="true">→</span></a>
+          <p><b>🎉 Look at you.</b> First HackGrid lab, done. There are 86 more inside, from Linux all the way to incident response.</p>
+          <a class="btn btn-sm" data-t="lab_hack" href="hackme/">Hack my laptop next <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="term-wrap">
@@ -452,14 +455,17 @@ access granted. welcome in.</pre></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/site.js?v=16" defer></script>
+<script src="js/site.js?v=18" defer></script>
 <script src="js/eggs.js?v=2" defer></script>
-<script src="js/free.js?v=3" defer></script>
-<script src="js/join.js?v=9" defer></script>
+<script src="js/free.js?v=4" defer></script>
+<script src="js/join.js?v=54" defer></script>
+<script src="js/direct.js?v=19" defer></script>
 <script src="js/joinlight.js?v=1" defer></script>
 <script src="js/home2.js?v=1" defer></script>
-<script src="js/hackme-home.js?v=6" defer></script>
+<script src="js/hackme-home.js?v=8" defer></script>
+<script src="js/hello.js?v=39" defer></script>
+<script src="js/drive.js?v=12" defer></script>
 <script src="js/herobg.js?v=13" defer></script>
-<script src="js/pulse.js?v=4" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
+<script src="js/pulse.js?v=5" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>
 </html>

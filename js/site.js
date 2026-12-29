@@ -128,7 +128,10 @@
   /* ---------- HackGrid lab: Permission Denied ---------- */
   var out = $('#termOut'), form = $('#termForm'), inp = $('#termIn'), body = $('#termBody');
   if (out && form) {
-    var execBit = false, solved = false, hintN = 0;
+    var execBit = false, solved = false, hintN = 0, fresh = null;
+    /* the guided tour solves the lab as a demo (js/drive.js): it never counts as the visitor's, and afterwards the lab is new again so they can do it */
+    var demo = function () { return document.documentElement.classList.contains('dr-on'); };
+    window.cfLab = { reset: function () { if (solved || fresh === null) return; execBit = false; out.innerHTML = fresh; body.scrollTop = 0; } };
     var NOTES = 'TODO before Friday:\n- run deploy.sh\n- fix the backup cron\n- ask admin about sudo rights';
     var SCRIPT = '#!/bin/bash\n# club site deployer\necho "[*] pulling latest build..."\necho "[*] running deploy checklist..."\necho "[+] deployment finished successfully"';
     var HINTS = ['Run ls -l and look at the first column next to deploy.sh.', 'Those letters are read, write and execute (rwx). See an x anywhere for deploy.sh? Nope.', 'chmod +x deploy.sh adds the execute bit. Then run ./deploy.sh again.'];
@@ -137,9 +140,10 @@
     function win() {
       line('[*] pulling latest build...'); line('[*] running deploy checklist...'); line('[+] deployment finished successfully', 'ok'); line('');
       line('deploy daemon: integrity token HG{execute_bit}', 'tok');
-      if (!solved) { solved = true; $('#won').hidden = false; say('🎉 Lab solved. 86 to go.'); }
+      if (!solved && !demo()) { solved = true; $('#won').hidden = false; say('🎉 Lab solved. 86 to go.'); }
     }
     function run(cmd) {
+      if (fresh === null) fresh = out.innerHTML;
       var c = cmd.trim(), ps = document.createElement('div'); ps.className = 'ps';
       ps.innerHTML = '<span class="pm">┌──(</span><span class="pu">student</span><span class="pa">㉿</span><span class="pu">deploy-01</span><span class="pm">)-[</span><span class="pp">~</span><span class="pm">]</span>\n<span class="pm">└─</span><span class="pd">$</span> '; ps.appendChild(document.createTextNode(c)); out.appendChild(ps); body.scrollTop = body.scrollHeight;
       if (!c) return;

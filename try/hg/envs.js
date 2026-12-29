@@ -284,8 +284,24 @@ window.HR.envs = (function () {
         if (!mode || !t) { io.err('chmod: missing operand'); return true; }
         const n = node(t);
         if (!n) { io.err('chmod: cannot access ' + t + ': No such file or directory'); return true; }
-        if (!/^[0-7]{3,4}$/.test(mode)) { io.err('chmod: invalid mode: ' + mode); return true; }
-        const bits = ('000' + parseInt(mode.slice(-3), 8).toString(2)).slice(-9);
+        /* letters too (+x, u+x, go-w, a=r): most people learn chmod that way */
+        let bits = '';
+        if (/^[0-7]{3,4}$/.test(mode)) bits = ('000' + parseInt(mode.slice(-3), 8).toString(2)).slice(-9);
+        else if (/^[ugoa]*[-+=][rwx]*(,[ugoa]*[-+=][rwx]*)*$/.test(mode)) {
+          const cur = String(n.mode || '').slice(-9).split('').map(c => c !== '-');
+          mode.split(',').forEach(function (part) {
+            const m = /^([ugoa]*)([-+=])([rwx]*)$/.exec(part);
+            const who = !m[1] || m[1].indexOf('a') > -1 ? 'ugo' : m[1];
+            'ugo'.split('').forEach(function (w, i) {
+              if (who.indexOf(w) === -1) return;
+              'rwx'.split('').forEach(function (p, j) {
+                const named = m[3].indexOf(p) > -1;
+                if (m[2] === '=') cur[i * 3 + j] = named; else if (named) cur[i * 3 + j] = m[2] === '+';
+              });
+            });
+          });
+          bits = cur.map(on => on ? '1' : '0').join('');
+        } else { io.err('chmod: invalid mode: ' + mode); return true; }
         const map = [['r', 'w', 'x'], ['r', 'w', 'x'], ['r', 'w', 'x']];
         let out = (n.type === 'd' ? 'd' : '-');
         for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) out += bits[i * 3 + j] === '1' ? map[i][j] : '-';
