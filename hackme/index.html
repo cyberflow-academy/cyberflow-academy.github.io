@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Hack me | CyberFlow</title>
 <meta name="description" content="My laptop is open and I'm out for a coffee. See if you can get in. About five minutes, right in your browser, no sign-up.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hack me | CyberFlow">
 <meta property="og:description" content="My laptop is open and I'm out for a coffee. See if you can get in.">
@@ -19,30 +19,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap">
 <link rel="stylesheet" href="../css/join.css?v=31">
 <link rel="stylesheet" href="../css/hackme.css?v=26">
-<style>html,body{margin:0;background:#000}</style>
+<link rel="stylesheet" href="../css/door.css?v=1">
 </head>
 <body>
-<main class="hm hm-title" id="hmDoor">
-  <h1>You've watched me hack. <em>Now hack me.</em></h1>
-  <button type="button" class="hm-go" id="hmGo">BREAK IN</button>
-  <p id="hmNote">About five minutes. Better with sound.</p>
-  <noscript><p>This one needs JavaScript. <a href="../courses/">See the courses instead</a></p></noscript>
+<main class="dk" id="hmDoor">
+  <canvas id="hmMan" aria-hidden="true"></canvas>
+  <div class="dk-c">
+    <h1>You've watched me hack. <span>Now hack me.</span></h1>
+    <div class="dk-man" aria-hidden="true"></div>
+    <div class="dk-t" aria-hidden="true"></div>
+    <button type="button" class="dk-go" id="hmGo" data-t="hackme_break_in"><i aria-hidden="true"><b>&gt;</b><b>&gt;</b><b>&gt;</b></i><span>BREAK IN</span><i aria-hidden="true"><b>&lt;</b><b>&lt;</b><b>&lt;</b></i></button>
+    <p class="dk-n" id="hmNote">About five minutes. Better with sound.</p>
+    <noscript><p>This one needs JavaScript. <a href="../courses/">See the courses instead</a></p></noscript>
+  </div>
 </main>
 <script src="../js/hackme.js?v=56"></script>
 <script src="../js/world.js?v=1"></script>
-<script>
-document.getElementById('hmGo').addEventListener('click', function () { if (!window.HackMe) { location.reload(); return; } HackMe.start({ onLeave: function () { location.href = '../'; } }); });
-if (window.HackMe) HackMe.preload();
-/* the door talks back, and Nmap gets impatient */
-(function () {
-  var b = document.getElementById('hmGo'), n = document.getElementById('hmNote'), d = document.getElementById('hmDoor'), base = n.textContent, t = 0;
-  function say(x, ms) { clearTimeout(t); n.textContent = x; if (ms) t = setTimeout(function () { n.textContent = base; }, ms); }
-  b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') say('Please don\'t. My whole life is on there.'); });
-  b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') say('That\'s what I thought.', 2400); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !(window.HackMe && HackMe.state) && document.activeElement !== b && !/^(A|INPUT|BUTTON)$/.test(document.activeElement.tagName)) b.click(); });
-  [7000, 26000].forEach(function (ms) { setTimeout(function () { if (window.HackMe && HackMe.state || !window.World || !World.cat) return; World.cat(d, b, { stay: 3200, tap: function () { b.classList.add('tap'); setTimeout(function () { b.classList.remove('tap'); }, 170); say('He wants you to do it.', 3600); } }); }, ms); });
-})();
-</script>
+<script src="../js/door.js?v=1"></script>
 <script src="../js/join.js?v=57" defer></script>
 <script src="../js/pulse.js?v=5" data-endpoint="https://cyberflow-pulse.cyberflow-academy.workers.dev/e" defer></script>
 </body>

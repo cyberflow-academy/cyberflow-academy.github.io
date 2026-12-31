@@ -1,0 +1,34 @@
+/* The door of Hack Me (js/door.js, 2026-12-31): the same flat dark page and the same red as the welcome screen (css/gate.css), with the hooded man in 3D. The button is the only solid thing on it */
+html, body { margin: 0; background: #111; }
+body { overflow: hidden; }
+.dk { position: fixed; inset: 0; background: #111; color: #f0eeea; font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.dk canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.dk-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(3.4vh, env(safe-area-inset-top)) 20px max(3.6vh, env(safe-area-inset-bottom)); }
+.dk h1 { margin: 0; font: 500 clamp(16px, 1.45vw, 30px)/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: -.02em; color: #f0eeea; }
+.dk h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dk-man { flex: 1 1 0; min-height: 0; align-self: stretch; }
+.dk-t { flex: none; align-self: stretch; }
+.dk-go { position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 1.1em; margin: clamp(18px, 3.4vh, 44px) 0 0; padding: 1em 2em; border: 0; border-radius: 4px; background: #f0eeea; color: #111; box-shadow: 0 8px 0 #9d9891; font: 700 clamp(21px, 1.7vw, 36px)/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; white-space: nowrap; cursor: pointer; animation: dkIn .35s 1s backwards, dkKey 3.4s 2.2s infinite; }
+.dk-go i { font-style: normal; color: #d2262c; letter-spacing: .02em; font-variant-ligatures: none; }
+.dk-go b { font-weight: 700; opacity: .42; animation: dkArrow 1.5s infinite; }
+.dk-go i:first-child b:nth-child(2), .dk-go i:last-child b:nth-child(2) { animation-delay: .16s; }
+.dk-go i:first-child b:nth-child(3), .dk-go i:last-child b:nth-child(1) { animation-delay: .32s; }
+.dk-go:hover { background: #fff; animation: none; transform: translateY(3px); box-shadow: 0 5px 0 #9d9891; }
+.dk-go:focus-visible { outline: 2px solid #e0393e; outline-offset: 5px; }
+.dk-go.tap, .dk-go.down { animation: none; transform: translateY(7px); box-shadow: 0 1px 0 #9d9891; }
+.dk-n { flex: none; margin: clamp(20px, 3vh, 36px) 0 0; min-height: 1.6em; font: 400 clamp(13px, 1vw, 20px)/1.6 "JetBrains Mono", ui-monospace, monospace; color: #a5a19b; }
+.dk-c noscript a { color: #f0eeea; }
+.dk.still .dk-man { background: url(../assets/hackme/man.webp?v=1) center bottom / auto 100% no-repeat; }
+.dk.go { cursor: default; }
+.dk.go .dk-go { animation: dkTear .34s steps(5) forwards; }
+.dk.go h1, .dk.go .dk-n { animation: dkTear .26s steps(4) forwards; }
+.dk.black { background: #000; } .dk.black > * { visibility: hidden; }
+/* Nmap, in the same two colours as everything else */
+.dk .nm-cat svg { filter: drop-shadow(1.4px 0 0 #e0393e) drop-shadow(-1.4px 0 0 #e0393e) drop-shadow(0 1.4px 0 #e0393e) drop-shadow(0 -1.4px 0 #e0393e); } .dk .nm-cat ellipse { fill: #f0eeea; } .dk .nm-cat path[stroke="#5d7bb0"] { display: none; }
+@keyframes dkIn { from { opacity: 0; transform: translateY(12px); } }
+@keyframes dkKey { 0%, 9%, 100% { transform: none; box-shadow: 0 8px 0 #9d9891; } 4% { transform: translateY(6px); box-shadow: 0 2px 0 #9d9891; } }
+@keyframes dkArrow { 0%, 60%, 100% { opacity: .42; } 25% { opacity: 1; } }
+@keyframes dkTear { 0% { transform: translateY(7px); clip-path: inset(0); } 20% { transform: translate(-26px, 7px); clip-path: inset(0 0 55% 0); } 40% { transform: translate(38px, 5px) skewX(-18deg); clip-path: inset(38% 0 12% 0); } 60% { transform: translate(-60px, 7px); clip-path: inset(62% 0 8% 0); } 80% { transform: translate(90px, 7px) skewX(24deg); clip-path: inset(20% 0 66% 0); } 100% { transform: translate(140px, 7px); clip-path: inset(50% 0 50% 0); } }
+@media (max-width: 600px) { .dk-go { width: min(340px, 100%); padding: 1.1em 0; } }
+@media (max-height: 480px) { .dk-c { padding: 8px 20px 10px; } .dk h1 { font-size: 14px; } .dk-go { margin-top: 12px; padding: .7em 1.8em; font-size: 18px; } .dk-n { margin-top: 14px; font-size: 12px; min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .dk-go, .dk-go b, .dk.go .dk-go, .dk.go h1, .dk.go .dk-n { animation: none; } .dk-go b { opacity: 1; } }
