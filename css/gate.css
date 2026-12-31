@@ -14,7 +14,7 @@
 .gt .gt-y i:first-child b:nth-child(3), .gt .gt-y i:last-child b:nth-child(1) { animation-delay: .32s; }
 /* it shows what to do: it presses itself now and then, like a key */
 .gt.lit .gt-y { animation: gtIn .35s .75s backwards, gtKey 3.4s 1.9s infinite; }
-.gt .gt-y:hover { background: #fff; animation: none; transform: translateY(3px); box-shadow: 0 5px 0 #9d9891; }
+.gt .gt-y:hover { background: #fff; animation: gtIn .35s .75s backwards; transform: translateY(3px); box-shadow: 0 5px 0 #9d9891; }
 .gt .gt-y:focus-visible { outline: 2px solid #e0393e; outline-offset: 5px; }
 .gt .gt-y.down { animation: none; transform: translateY(7px); box-shadow: 0 1px 0 #9d9891; }
 .gt.lit .gt-y.hey { animation: gtHey .5s; }

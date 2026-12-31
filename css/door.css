@@ -13,9 +13,9 @@ body { overflow: hidden; }
 .dk-go b { font-weight: 700; opacity: .42; animation: dkArrow 1.5s infinite; }
 .dk-go i:first-child b:nth-child(2), .dk-go i:last-child b:nth-child(2) { animation-delay: .16s; }
 .dk-go i:first-child b:nth-child(3), .dk-go i:last-child b:nth-child(1) { animation-delay: .32s; }
-.dk-go:hover { background: #fff; animation: none; transform: translateY(3px); box-shadow: 0 5px 0 #9d9891; }
+.dk-go:hover { background: #fff; animation: dkIn .35s 1s backwards; transform: translateY(3px); box-shadow: 0 5px 0 #9d9891; }
 .dk-go:focus-visible { outline: 2px solid #e0393e; outline-offset: 5px; }
-.dk-go.tap, .dk-go.down { animation: none; transform: translateY(7px); box-shadow: 0 1px 0 #9d9891; }
+.dk-go.tap, .dk-go.down { animation: dkIn .35s 1s backwards; transform: translateY(7px); box-shadow: 0 1px 0 #9d9891; }
 .dk-n { flex: none; margin: clamp(20px, 3vh, 36px) 0 0; min-height: 1.6em; font: 400 clamp(13px, 1vw, 20px)/1.6 "JetBrains Mono", ui-monospace, monospace; color: #a5a19b; }
 .dk-c noscript a { color: #f0eeea; }
 .dk.still .dk-man { background: url(../assets/hackme/man.webp?v=1) center bottom / auto 100% no-repeat; }
