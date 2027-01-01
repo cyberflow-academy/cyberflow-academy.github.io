@@ -59,6 +59,13 @@ html[data-hero="c"] body.home2 .hero { padding: 0; margin-top: calc(-1 * var(--h
 .hd2-sure { margin-top: 22px; font-size: 17px; font-weight: 700; color: var(--text-2); }
 .hd2-sure a { color: #f5c20f; border-bottom: 2px solid rgba(245,194,15,.45); padding-bottom: 1px; transition: border-color .15s, color .15s; }
 .hd2-sure a:hover { color: #ffd84a; border-bottom-color: #ffd84a; }
+/* the video (2027-01-01): the third way in, quieter than the two above */
+.hd2-look { margin: 20px 0 0; }
+.hd2-see { display: inline-flex; align-items: center; gap: 11px; height: 48px; padding: 0 20px 0 10px; border-radius: 14px; background: rgba(255,255,255,.055); box-shadow: 0 0 0 1px rgba(255,255,255,.13) inset; color: var(--text); font-size: 16px; font-weight: 700; transition: background .15s, box-shadow .15s; }
+.hd2-see:hover { background: rgba(255,255,255,.1); box-shadow: 0 0 0 1px rgba(255,255,255,.26) inset; }
+.hd2-see:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hd2-see .pl { position: relative; width: 30px; height: 30px; border-radius: 50%; background: #fff; flex: none; } .hd2-see .pl::after { content: ""; position: absolute; left: 11.5px; top: 9px; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: #111; }
+.hd2-see small { font-size: 14px; font-weight: 600; color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hd2-go { animation: go-pulse-y2 2.6s ease-in-out infinite; }
@@ -66,6 +73,7 @@ html[data-hero="c"] body.home2 .hero { padding: 0; margin-top: calc(-1 * var(--h
   html[data-hero="c"] .hd2-go-wrap { animation: hc-up .8s cubic-bezier(.2,.8,.2,1) .42s both; }
   html[data-hero="c"] .hd2-under { animation: hc-fade .8s ease .6s both; }
   html[data-hero="c"] .hd2-sure { animation: hc-fade .8s ease .7s both; }
+  html[data-hero="c"] .hd2-look { animation: hc-fade .8s ease .8s both; }
   html[data-hero="c"] .hd2-note { animation: hd2-note .6s cubic-bezier(.2,1.4,.4,1) 1.1s both; }
   html[data-hero="c"] .hd2-sub { animation: hc-fade .8s ease .5s both; }
   html[data-hero="c"] .hd2-proof { animation: hc-fade .8s ease .85s both; }

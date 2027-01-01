@@ -32,7 +32,7 @@
   };
   /* Creator's refund rule (2026-12-22): anyone who asks gets their LATEST month back; requests are checked daily.
      Never say "automatic", "lifetime" or a number of days. The words are in side(). */
-  var host = null, INLINE = false, api = { enter: null, bank: function () { return bankOpen(); }, dancing: function () { return !!box; }, paying: function () { return !!(PAY && PAY.done) || !!root && root.classList.contains('cfj-wait'); }, dance: function () { if (!root || root.hidden || danced || box) return; FREE = true; dance(); }, gag: function (k) { if (root && !root.hidden && GAG[k]) GAG[k](); }, rest: function () { tidy(); REST = true; FREE = false; clearTimeout(joke.t); clearTimeout(dance.t); undance(true); if (root) root.querySelector('.cfj-joke').classList.remove('on'); } };
+  var host = null, INLINE = false, api = { enter: null, bank: function () { return !!VID || bankOpen(); }, dancing: function () { return !!box; }, paying: function () { return !!(PAY && PAY.done) || !!root && root.classList.contains('cfj-wait'); }, dance: function () { if (!root || root.hidden || danced || box) return; FREE = true; dance(); }, gag: function (k) { if (root && !root.hidden && GAG[k]) GAG[k](); }, watch: function (from) { watch(from || 'pay'); }, watching: function () { return !!VID; }, filmSeen: function () { return filmed || seenFilm(); }, rest: function () { tidy(); unfilm(); REST = true; FREE = false; clearTimeout(joke.t); clearTimeout(dance.t); undance(true); if (root) root.querySelector('.cfj-joke').classList.remove('on'); } };
   var me = document.currentScript && document.currentScript.src;
   var ROOT = me ? me.replace(/js\/join\.js.*$/, '') : '/';
 
@@ -235,16 +235,19 @@
   var NAP = [['           ', '        z  ', '      z    ', '  /\\_/\\__  ', ' ( -.- ) \\ ', '  "-"-"--~ '], ['         z ', '       Z   ', '      z    ', '  /\\_/\\__  ', ' ( -.- ) ) ', '  "-"-"--~ ']];
   function slow(ms) { var f = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && +(/[?&]dance=(\d+)/.exec(location.search) || [])[1]; return f || ms; }
   function undance(quick) { evict(quick); clearTimeout(dance.t); clearInterval(dance.i); var b = box; box = null; if (!b) return; b.classList.remove('on'); setTimeout(function () { b.remove(); }, quick ? 200 : 500); }
+  /* right of the payment box, level with the card. Too narrow for that (phones, small windows): the bottom right corner */
+  function seat(me, pre) {
+    var m = root.querySelector('.cfj-main').getBoundingClientRect(), room = document.documentElement.clientWidth - m.right, w = Math.min(250, Math.round(room - 20));
+    if (w >= 104) { me.classList.add('side'); me.style.width = w + 'px'; if (pre) pre.style.fontSize = (w * .112).toFixed(1) + 'px'; me.style.left = Math.round(m.right + Math.min(30, (room - w) / 2)) + 'px'; me.style.top = Math.round(Math.max(128, Math.min(root.querySelector('.cfj-joke').getBoundingClientRect().top - 10, innerHeight - me.offsetHeight - 16))) + 'px'; if (w < 160) me.classList.add('sm'); }
+  }
   function dance() {
     var f = coBox.querySelector('iframe'); if (danced || box || !f || REST && !FREE || PAY && PAY.done || root.hidden || root.classList.contains('cfj-is-done')) return;
-    if (document.hidden || bankOpen() || document.querySelector('.hm.over')) { dance.t = setTimeout(dance, 3000); return; }
-    if (api.hold ? api.hold() : FR && FR.lock && navigator.userActivation && navigator.userActivation.isActive) { dance.t = setTimeout(dance, 700); return; }   // not while they are typing
+    if (document.hidden || VID || bankOpen() || document.querySelector('.hm.over')) { dance.t = setTimeout(dance, 3000); return; }
+    if (api.hold ? api.hold() : Date.now() - filmAt < 16000 || FR && FR.lock && navigator.userActivation && navigator.userActivation.isActive) { dance.t = setTimeout(dance, 700); return; }   // not while they are typing
     danced = true; var nap = !!api.nap; ev(nap ? 'cat_nap' : 'cat_dance', 0); var n = 0, still = matchMedia('(prefers-reduced-motion: reduce)').matches, body = STEPS.filter(function (x) { return x !== 'point'; }), all = body.concat(body, body, ['point', 'point', 'point', 'point', 'point', 'point', 'point', 'point']);
     box = h('div', 'cfj-cat', '<b><i></i><i></i><i></i>hungry_cat.sh</b><pre></pre><small>' + (nap ? 'day off' : 'will dance for food') + '</small>'); box.setAttribute('aria-hidden', 'true'); root.appendChild(box); var pre = box.querySelector('pre'), me = box; drag(me);
     var draw = function () { if (nap) { pre.textContent = NAP[(n >> 2) % 2].join('\n'); return; } var p = P[me.beg > Date.now() ? 'beg' : still ? 'point' : all[Math.min(n, all.length - 1)]]; pre.textContent = p.join('\n'); if (LORD) LORD.step(p, n); }; me.draw = draw; draw();
-    /* right of the payment box, level with the card. Too narrow for that (phones, small windows): the bottom right corner */
-    var m = root.querySelector('.cfj-main').getBoundingClientRect(), room = document.documentElement.clientWidth - m.right, w = Math.min(250, Math.round(room - 20));
-    if (w >= 104) { me.classList.add('side'); me.style.width = w + 'px'; pre.style.fontSize = (w * .112).toFixed(1) + 'px'; me.style.left = Math.round(m.right + Math.min(30, (room - w) / 2)) + 'px'; me.style.top = Math.round(Math.max(128, Math.min(root.querySelector('.cfj-joke').getBoundingClientRect().top - 10, innerHeight - me.offsetHeight - 16))) + 'px'; if (w < 160) me.classList.add('sm'); }
+    seat(me, pre); unfilm();
     me.offsetWidth; var wait = api.cat && api.cat() || 0; setTimeout(function () { if (box === me) { n = 0; me.classList.add('on'); } }, wait);   // he says "here's my cat" and there it is
     dance.i = setInterval(function () { n++; if (n > all.length + 2) { if (me.held || api.stay && api.stay()) n = 0; else return undance(); } draw(); }, 300);
   }
@@ -253,20 +256,24 @@
      js/hackme.js calls these on the exact word. Nothing here covers the card fields, takes a click (except the two dancers, a tap sends them away) or outlives the line. All of it goes when they start paying. */
   var LORD = null, GLOW = null, PROP = null;
   function off(b, quick) { if (!b) return; b.classList.remove('on'); setTimeout(function () { b.remove(); }, quick ? 200 : 600); }
-  function tidy(quick) { off(GLOW, true); off(PROP, quick); GLOW = PROP = null; }
+  function tidy(quick, all) { if (GLOW && (!GLOW.stay || quick || all)) { off(GLOW, true); GLOW = null; } off(PROP, quick); PROP = null; }   // the glow that waits for them outlives his lines
   function evict(quick) { var l = LORD; LORD = null; if (l) off(l.b, quick); }
   function prop(cls, html) { off(PROP, true); var p = PROP = h('div', 'cfj-prop ' + cls, html), l = root.querySelector('.jn-left'), q = l && l.getBoundingClientRect(); p.setAttribute('aria-hidden', 'true'); root.appendChild(p); if (q && innerWidth > 980 && q.width > 200) p.style.left = Math.round(q.left + (q.width - p.offsetWidth) * .5) + 'px'; p.offsetWidth; p.classList.add('on'); return p; }
   /* the rectangle round the card number, the date and the CVC. Same measuring as the note above: the fields start 61 px under it. */
-  function glow(word, ms) {
-    var f = coBox.querySelector('iframe'), n = root.querySelector('.cfj-joke'); if (!f || PAY && (PAY.done || PAY.other)) return; off(GLOW, true); var a = f.getBoundingClientRect(), b = n.parentNode.getBoundingClientRect(), g = GLOW = h('div', 'cfj-glow' + (ms ? ' long' : ''), word ? '<em>' + word + '</em>' : '');
-    g.setAttribute('aria-hidden', 'true'); g.style.top = Math.round(a.top - b.top + 389 + (a.width < 400 ? 16 : 0) + (codeFor(cur) ? 21 : 0)) + 'px'; g.style.left = Math.round(a.left - b.left + 37) + 'px'; g.style.width = Math.round(a.width - 74) + 'px'; n.parentNode.appendChild(g); g.offsetWidth; g.classList.add('on');
+  function glow(word, stay) {
+    if (stay && GLOW && GLOW.stay) return;
+    var f = coBox.querySelector('iframe'), n = root.querySelector('.cfj-joke'); if (!f || PAY && (PAY.done || PAY.other)) return; off(GLOW, true); var a = f.getBoundingClientRect(), b = n.parentNode.getBoundingClientRect(), g = GLOW = h('div', 'cfj-glow' + (stay ? ' long' : ''), word ? '<em>' + word + '</em>' : '');
+    g.stay = !!stay; var put = function () { var x = coBox.querySelector('iframe'); if (!x) return; a = x.getBoundingClientRect(); b = n.parentNode.getBoundingClientRect(); var t = Math.round(a.top - b.top + 389 + wraps(a.width) + (codeFor(cur) ? 21 : 0)) + 'px', l = Math.round(a.left - b.left + 37) + 'px', w = Math.round(a.width - 74) + 'px'; if (g.style.top !== t) g.style.top = t; if (g.style.left !== l) g.style.left = l; if (g.style.width !== w) g.style.width = w; };
+    g.setAttribute('aria-hidden', 'true'); put(); n.parentNode.appendChild(g); g.offsetWidth; g.classList.add('on');
     /* on a phone the card is further down: bring it into view, but only for somebody who hasn't moved the page */
     var q = g.getBoundingClientRect(), box = root; while (box && box !== document.body && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box === root ? root.querySelector('.cfj-panel') : null;
     if (box && box.scrollTop < 30 && q.bottom > innerHeight - 20) box.scrollTo({ top: box.scrollTop + q.top - innerHeight * .42, behavior: CALM ? 'auto' : 'smooth' });
-    var t0 = Date.now(), end = setInterval(function () { if (GLOW === g && Date.now() - t0 < (ms || 3400) && !(ms && document.activeElement === f)) return; clearInterval(end); if (GLOW === g) { off(g); GLOW = null; } }, 200);   // the long one goes as soon as they click into the form
+    var t0 = Date.now(), end = setInterval(function () {
+      var x = coBox.querySelector('iframe'); if (GLOW === g && stay && !(x && document.activeElement === x) && !(PAY && (PAY.done || PAY.other))) { g.classList.toggle('on', !!x && !root.classList.contains('cfj-loading')); put(); return; }   // it stays until they click into the form (2027-01-01, creator), also after switching to yearly
+      if (GLOW === g && !stay && Date.now() - t0 < 3400) return; clearInterval(end); if (GLOW === g) { off(g); GLOW = null; } }, 200);
   }
   var GAG = {
-    card: function () { glow(''); }, thingy: function () { glow('this thingy'); }, tidy: function () { tidy(); },
+    film: function () { film(); }, card: function () { glow(''); }, thingy: function () { glow('this thingy'); }, tidy: function () { tidy(); },
     pass: function () { prop('cfj-pass', '<b><i></i><i></i><i></i>passwords.txt</b><p><s>password123</s><u>password1234</u></p><p><s>ilovemycat</s><u>ilovemycat2</u></p><small>unhackable.</small>'); setTimeout(function () { if (PROP) PROP.classList.add('one'); }, 420); },
     both: function () { if (PROP) PROP.classList.add('one', 'two'); },
     knock: function () { var m = root.querySelector('.cfj-main'); if (CALM || !m.animate) return; m.animate([{ transform: 'none' }, { transform: 'translate(-3px,2px) rotate(-.12deg)' }, { transform: 'translate(2px,-1px)' }, { transform: 'none' }], { duration: 170, easing: 'ease-out' }); },
@@ -282,12 +289,57 @@
     party: function () { if (!LORD) return; LORD.party = true; LORD.b.querySelector('small').textContent = 'ok this is fun'; if (box) box.draw(); },
     forgot: function () { if (LORD) LORD.b.querySelector('small').textContent = 'rent: forgotten'; },
     /* joining without the game */
-    here: function (n) { if (root.hidden || document.activeElement === coBox.querySelector('iframe')) return; if (root.classList.contains('cfj-loading')) { if (!(n > 12)) setTimeout(function () { GAG.here((n || 0) + 1); }, 500); return; } glow('', 10000); },   // his line is over, now it's their turn
+    here: function (n) { if (root.hidden || document.activeElement === coBox.querySelector('iframe')) return; if (root.classList.contains('cfj-loading')) { if (!(n > 12)) setTimeout(function () { GAG.here((n || 0) + 1); }, 500); return; } glow('', true); },   // his line is over, now it's their turn
     speech: function () { prop('cfj-speech', '<div class="w"><b><i></i><i></i><i></i>speech_final_v7.txt</b><p>Dear future hacker,</p><p>I know you have doubts.</p><p>(wait for applause)</p><small>page 1 of 14</small></div><svg class="bin" viewBox="0 0 64 64"><g class="lid"><rect x="11" y="13.5" width="42" height="7" rx="3" fill="#c3cddd"/><path d="M25 13.5V10a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3.5" fill="none" stroke="#c3cddd" stroke-width="3"/></g><path d="M15 20h34l-3 35a4 4 0 0 1-4 3.7H22a4 4 0 0 1-4-3.7z" fill="#8e9bb3"/><path d="M25 27l1.2 24M32 27v24M39 27l-1.2 24" stroke="#5a667c" stroke-width="2.5" stroke-linecap="round"/></svg>'); },
     crumple: function () { if (PROP) { var p = PROP; setTimeout(function () { p.classList.add('gone'); }, 750); } },
     clean: function () { prop('cfj-pass cfj-clean', '<b><i></i><i></i><i></i>clean_up.sh</b><p>$ rm -rf pizza_boxes</p><p class="r">14 boxes removed</p><p>$ mv dirty_laundry .hidden</p><p class="r">done</p><small>nothing to see here.</small>'); PROP.classList.add('one'); },
     laundry: function () { if (PROP) PROP.classList.add('two'); }, nothing: function () { if (PROP) PROP.classList.add('three'); }, wake: function () { wake(); }
   };
+
+  /* ---------- the video (2027-01-01, creator): everything inside in two minutes, shared by the homepage and the payment page ----------
+     cfJoin.watch('home' | 'pay' | ...). It only ever plays after a click, with sound (muted + captions for somebody who muted the site). While it is open nobody talks and no gag starts: api.bank() is true. On the payment page the form stays exactly as they left it underneath. */
+  var VID = null, FILM = null, filmed = false, filmAt = 0, VBACK = null, V0 = ROOT + 'assets/video/inside';
+  function seenFilm() { return ss('cf-film') === '1'; }
+  function watch(from) {
+    if (VID) return; unfilm(true); var pay = from !== 'home', last = document.activeElement, t0 = Date.now(), mark = 0, mute = ls('cf-vol') === '0', b = VID = h('div', 'cfv',
+      '<div class="cfv-in"><div class="cfv-f"><video controls playsinline preload="auto" controlslist="nodownload noremoteplayback" disablepictureinpicture width="1920" height="1080" poster="' + V0 + '.webp" src="' + V0 + '.mp4"><track kind="captions" srclang="en" label="English" src="' + V0 + '.vtt"></video><p class="cfv-err" hidden>The video didn\'t load. Check your internet and <button type="button">try again</button>.</p></div>' +
+      '<div class="cfv-b"><a class="cfv-go" href="' + ROOT + 'join/" data-t="vid_join">Join the family <span aria-hidden="true">→</span></a>' + (pay ? '' : '<a class="cfv-hack" href="' + ROOT + 'hackme/" data-t="vid_hack">or hack my laptop first</a>') + '</div></div><button type="button" class="cfv-x" aria-label="Close the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>');
+    b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', 'Everything inside the Academy, a two minute video'); document.body.appendChild(b); document.documentElement.classList.add('cfv-on');
+    var v = b.querySelector('video'), err = b.querySelector('.cfv-err'); v.volume = .6; v.muted = mute; v.textTracks[0].mode = mute ? 'showing' : 'hidden';
+    v.addEventListener('volumechange', function () { if (!v.muted && v.textTracks[0].mode === 'showing' && mute) { mute = false; v.textTracks[0].mode = 'hidden'; } });
+    v.addEventListener('timeupdate', function () { if (v.currentTime > 20) ss('cf-film', '1'); var q = v.currentTime / (v.duration || 144) * 4 | 0; if (q > mark && q < 4) { mark = q; ev('vid_' + from + '_' + q * 25, 0); } });
+    v.addEventListener('ended', function () { ev('vid_' + from + '_end', 0); b.classList.add('end'); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); }); v.addEventListener('play', function () { b.classList.remove('end'); });
+    v.addEventListener('error', function () { err.hidden = false; }); err.querySelector('button').addEventListener('click', function () { err.hidden = true; v.load(); v.play().catch(function () {}); });
+    b.from = from; b.last = last; b.t0 = t0; ev('vid_' + from, 0); if (api.film) api.film(true);
+    b.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (e.target === b || e.target.closest('.cfv-x')) return unwatch(); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); e.stopPropagation();
+      if (pay) return unwatch(function () { GAG.here(); }); var hack = a.classList.contains('cfv-hack'), href = a.href;
+      unwatch(function () { var g = document.querySelector('.hd2-go'); if (hack) { if (g) g.click(); else location.href = href; return; } open('month', { reward: earned() }); if (!earned() && window.cfDirect && !root.classList.contains('cfj-wait')) window.cfDirect.open(root); });
+    });
+    try { history.pushState(Object.assign({}, history.state, { cfv: 1 }), ''); b.pushed = true; } catch (e) {}   // the back button of the phone closes the video, not the page
+    b.offsetWidth; b.classList.add('on'); var p = v.play(); if (p && p.catch) p.catch(function () {}); try { v.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function unwatch(then, popped) {
+    var b = VID; if (!b) return; VID = null; var v = b.querySelector('video'), ms = Date.now() - b.t0; v.pause(); ev('vid_' + b.from + '_close', v.currentTime | 0); b.classList.remove('on'); document.documentElement.classList.remove('cfv-on'); setTimeout(function () { v.removeAttribute('src'); v.load(); b.remove(); }, 260);
+    if (api.film) api.film(false, ms); if (b.last && b.last.isConnected && b.last.focus) try { b.last.focus({ preventScroll: true }); } catch (e) {}
+    var go = function () { VBACK = null; if (then) then(); }; if (popped || !b.pushed) return go(); VBACK = go; setTimeout(function () { if (VBACK === go) go(); }, 500); try { history.back(); } catch (e) { go(); }
+  }
+  window.addEventListener('popstate', function (e) { if (VBACK) { e.stopImmediatePropagation(); VBACK(); } else if (VID) { e.stopImmediatePropagation(); unwatch(null, true); } }, true);
+  window.addEventListener('keydown', function (e) { if (!VID) return; if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); if (!document.fullscreenElement) unwatch(); return; } if (e.key !== 'Tab') return; var f = [].slice.call(VID.querySelectorAll('video, a, button')).filter(function (x) { return x.offsetWidth; }), i = f.indexOf(document.activeElement); if (i < 0 || i === f.length - 1 && !e.shiftKey && document.activeElement.tagName !== 'VIDEO') { e.preventDefault(); f[0].focus(); } }, true);
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-watch]'); if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); watch(a.getAttribute('data-watch')); });
+
+  /* the first easter egg on the payment page: a small window with the video, where the cat will be later. It stays until they watch it, close it, start paying, or the cat needs the place. Once per visit, never while they type, not for somebody who has seen the video. */
+  function film() {
+    var f = coBox.querySelector('iframe'); clearTimeout(film.t); if (filmed || FILM || VID || box || seenFilm() || REST || !f || root.hidden || PAY && PAY.done || root.classList.contains('cfj-is-done')) return;
+    if (document.hidden || bankOpen() || FR && FR.lock && navigator.userActivation && navigator.userActivation.isActive) { film.t = setTimeout(film, 700); return; }
+    filmed = true; filmAt = Date.now(); ev('egg_video', 0); var b = FILM = h((INLINE ? document : root).querySelector('.jn-get') && innerWidth > 980 ? 'li' : 'div', 'cfj-cat cfj-film', '<b><i></i><i></i><i></i>inside.mp4</b><button type="button" class="pl" aria-label="Watch what\'s inside, a two minute video"><img src="' + V0 + '-sm.webp" alt="" width="480" height="270"><span aria-hidden="true"></span><em aria-hidden="true">2:23</em></button><small>watch what\'s inside</small><button type="button" class="x" aria-label="Close">×</button>');
+    root.appendChild(b);
+    /* on a computer: the empty space between the list and the payment box, so it covers nothing and scrolls with the page. No room or scrolled away: right of the payment box or in the corner, like the cat */
+    var q = (INLINE ? document : root).querySelector('.jn-get'), l = q && q.getBoundingClientRect(), m = root.querySelector('.cfj-main').getBoundingClientRect(), x = 0, w = 0; if (l && innerWidth > 980) { [].forEach.call(q.querySelectorAll('b, span'), function (n) { var g = document.createRange(); g.selectNodeContents(n); x = Math.max(x, g.getBoundingClientRect().right); }); w = Math.min(280, m.left - x - 44); if (w < 160) w = m.left - x - 22; }
+    if (w >= 118 && l.top > 60 && l.bottom < innerHeight) { q.appendChild(b); b.classList.add('in'); b.style.width = Math.round(w) + 'px'; b.style.left = Math.round(x - l.left + (m.left - x - w) / 2) + 'px'; b.style.top = Math.round((l.height - b.offsetHeight) / 2) + 'px'; } else { seat(b); if (!b.classList.contains('side')) film.t = setTimeout(function bye() { if (FILM !== b) return; if (VID) film.t = setTimeout(bye, 3000); else unfilm(); }, 15000); }   // in the corner it lies over the form: it leaves by itself, or as soon as they start on the form
+    b.querySelector('.pl').addEventListener('click', function () { watch('pay'); }); b.querySelector('small').addEventListener('click', function () { watch('pay'); }); b.querySelector('.x').addEventListener('click', function () { ev('egg_video_x', 0); unfilm(); }); b.offsetWidth; b.classList.add('on');
+  }
+  function unfilm(quick) { clearTimeout(film.t); var b = FILM; FILM = null; off(b, quick); }
 
   /* they paid: the cat wakes up and dances after all */
   function wake() {
@@ -312,9 +364,10 @@
     var n = root.querySelector('.cfj-joke'), f = coBox.querySelector('iframe'); clearTimeout(joke.t); n.classList.remove('on'); n.classList.remove('fed'); n.querySelector('span').textContent = FILL; if (!f || root.hidden) return; watchPay();
     joke.t = setTimeout(function () {
       if (root.hidden || root.classList.contains('cfj-loading') || document.activeElement === f || !f.isConnected) return;
-      if (REST) return; var a = f.getBoundingClientRect(), b = n.parentNode.getBoundingClientRect(); n.style.top = Math.round(a.top - b.top + 410 + (a.width < 400 ? 16 : 0) + (codeFor(cur) ? 21 : 0) - 82) + 'px'; n.style.right = Math.round(b.right - a.right + 46) + 'px'; n.classList.add('on');
+      if (REST) return; var a = f.getBoundingClientRect(), b = n.parentNode.getBoundingClientRect(); n.style.top = Math.round(a.top - b.top + 410 + wraps(a.width) + (codeFor(cur) ? 21 : 0) - 82) + 'px'; n.style.right = Math.round(b.right - a.right + 46) + 'px'; n.classList.add('on');
     }, 900);
     var since = Date.now() - openedAt, at = function (ms) { return Math.max(700, slow(ms) - since); };
+    if (!filmed) { clearTimeout(film.t); film.t = setTimeout(function () { if (!api.hold) film(); }, at(12000)); }   // where he talks (js/direct.js, js/hackme.js) the video comes on his word
     if (!danced) { clearTimeout(dance.t); dance.t = setTimeout(dance, at(21000)); }
     frame(at(55000));
   }
@@ -338,7 +391,7 @@
   }
   function unshut() { var r = FR; if (!r || r.lock || !r.shut) return; clearTimeout(r.t); r.t = setTimeout(function () { if (FR === r && !r.lock) { r.shut = false; r.f.classList.remove('shut'); } }, 350); }
   function snap() {
-    var r = FR; if (!r || r.lock) return; shut(); clearTimeout(r.t); r.lock = true; r.f.classList.add('lock'); if (api.tick) api.tick('lock'); if (CALM || !r.f.animate) return;
+    var r = FR; if (FILM && !FILM.classList.contains('in') && !FILM.classList.contains('side')) unfilm(); if (!r || r.lock) return; shut(); clearTimeout(r.t); r.lock = true; r.f.classList.add('lock'); if (api.tick) api.tick('lock'); if (CALM || !r.f.animate) return;
     r.f.animate([{ transform: 'scale(1.022,1.011)' }, { transform: 'scale(.99,.995)', offset: .45 }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,.7,.3,1)' }); r.f.classList.add('hit');
   }
   function unframe() { var r = FR; FR = null; if (!r) return; clearTimeout(r.t); clearTimeout(r.g); if (r.cl) r.cl.cancel(); r.f.classList.remove('on', 'shut', 'hit', 'lock', 'warm'); }
@@ -350,7 +403,7 @@
      If Whop ever stops sending the message, the first click counts as paying: the cat leaves early and nothing breaks. */
   var PAY = null, UA = navigator.userActivation;
   function watchPay() { var f = coBox.querySelector('iframe'); PAY = f && { f: f, h: f.offsetHeight, base: 0, pd: 0, n: 0, here: Date.now(), rise: 0, a: false, other: false, moved: false, on: 0, in2: 0, sum: 0 }; }
-  function started() { if (!PAY || PAY.done) return; PAY.done = true; clearTimeout(PAY.t); clearTimeout(dance.t); clearTimeout(joke.t); ev('pay_started', 0); tidy(); undance(); feed(); }
+  function started() { if (!PAY || PAY.done) return; PAY.done = true; clearTimeout(PAY.t); clearTimeout(dance.t); clearTimeout(joke.t); ev('pay_started', 0); tidy(false, true); unfilm(); undance(); feed(); }
   function feed() {
     var n = root.querySelector('.cfj-joke'); if (!n.classList.contains('on') || n.classList.contains('fed')) return;
     n.classList.add('fed'); n.querySelector('span').textContent = 'good human.'; setTimeout(function () { n.classList.remove('on'); setTimeout(function () { n.classList.remove('fed'); }, 400); }, 2600);
@@ -377,6 +430,19 @@
   }, 150);
   window.addEventListener('blur', function () { setTimeout(touched, 0); });
   setInterval(function () { if (root && !root.hidden && FR && !FR.lock) touched(); }, 250);
+
+  /* 2027-01-01, creator: the payment icons were too small and the card logos sat on top of each other. Whop draws them, this is its own `classes` setting (docs.whop.com/elements/latest/appearance). If Whop ever renames a part, the icons just look the way they did */
+  var ICONS = {
+    '.whop-PaymentMethodIcon': { 'min-width': '45px', 'min-height': '28px', margin: '-5px 5px -5px 0px' },   // the row keeps its height, so the glow still fits
+    '.whop-PaymentMethodIcon > span': { 'min-width': '45px', 'min-height': '28px', 'border-radius': '5px' }
+  };
+  /* Visa, Mastercard, Amex, Discover side by side, each one whole, until the number says which one it is. Then Whop shows that one alone, as always. Phones have less room next to the number, so they are smaller there */
+  var LOGO = innerWidth >= 480 ? [20, 26] : innerWidth >= 385 ? [16, 18] : [13, 13];
+  [1, 2, 3, 4].forEach(function (n) { ICONS['.whop-CardFieldInput > div > div > span[style*=translateX]:nth-of-type(' + n + ')'] = { width: LOGO[0] + 'px', height: LOGO[0] + 'px', 'margin-right': (4 - n) * (LOGO[1] - 12) + 'px' }; });
+  ICONS['.whop-CardFieldInput > div > div > span[style*=translateX] > span:nth-child(2)'] = { opacity: '1' };
+
+  /* how far the card box moves down when Whop's two lines above it wrap on a narrow phone (measured 2027-01-01 with the headline "The best hacking community on the internet. No BS."; measure again when that changes: store-video60/site/wrap.py) */
+  function wraps(w) { return w < 278 ? 72 : w < 289 ? 52 : w < 329 ? 32 : w < 364 ? 16 : 0; }
 
   function skeleton() {
     coBox.innerHTML = '<div class="cfj-skel" aria-label="Loading the checkout"><i></i><i></i><i class="w"></i><i></i><i class="b"></i></div>';
@@ -434,7 +500,7 @@
     root.classList.add('cfj-loading');
     loadSdk().then(function (WE) {
       if (show.tok !== mine) return;
-      if (!whop) whop = WE({ appearance: { theme: { appearance: 'dark', accentColor: 'yellow', grayColor: 'gray' }, variables: { '--radius': '10px' } } });
+      if (!whop) whop = WE({ appearance: { theme: { appearance: 'dark', accentColor: 'yellow', grayColor: 'gray' }, variables: { '--radius': '10px' }, classes: ICONS } });
       var m = meta();
       co = whop.checkout.create({
         plan: p.plan,
@@ -579,7 +645,7 @@
   }
 
   function close(fromPop) {
-    if (!root || root.hidden || INLINE) return; PAY = null; tidy(true); undance(true); unframe();
+    if (!root || root.hidden || INLINE) return; PAY = null; tidy(true); unfilm(true); undance(true); unframe(); filmed = false;
     ev('close_' + (root.classList.contains('cfj-is-done') ? 'done' : cur), (Date.now() - openedAt) / 1000);
     root.classList.remove('cfj-in');
     document.documentElement.classList.remove('cfj-lock');
