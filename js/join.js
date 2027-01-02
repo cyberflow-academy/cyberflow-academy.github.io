@@ -30,8 +30,7 @@
     year: { plan: 'plan_Emft794VoOtzU', trk: 'trk_cj8Fpp6VAlQlc8', href: 'https://whop.com/c/cyberflow/website-year',
       tab: 'Yearly', price: '$236.25', note: 'a year' }
   };
-  /* Creator's refund rule (2026-12-22): anyone who asks gets their LATEST month back; requests are checked daily.
-     Never say "automatic", "lifetime" or a number of days. The words are in side(). */
+  /* Refund wording: the creator's exact words (2027-01-02). Don't change or add promises. */
   var host = null, INLINE = false, api = { enter: null, bank: function () { return !!VID || bankOpen(); }, dancing: function () { return !!box; }, paying: function () { return !!(PAY && PAY.done) || !!root && root.classList.contains('cfj-wait'); }, dance: function () { if (!root || root.hidden || danced || box) return; FREE = true; dance(); }, gag: function (k) { if (root && !root.hidden && GAG[k]) GAG[k](); }, watch: function (from) { watch(from || 'pay'); }, watching: function () { return !!VID; }, filmSeen: function () { return filmed || seenFilm(); }, rest: function () { tidy(); unfilm(); REST = true; FREE = false; clearTimeout(joke.t); clearTimeout(dance.t); undance(true); if (root) root.querySelector('.cfj-joke').classList.remove('on'); } };
   var me = document.currentScript && document.currentScript.src;
   var ROOT = me ? me.replace(/js\/join\.js.*$/, '') : '/';
@@ -51,7 +50,7 @@
         '<li>' + i('i0') + '<div><b>The Discord, with me in it</b><span>stuck on a lesson? ask me there</span></div></li>' +
       '</ul>' +
       '<div class="jn-guar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.6v6.1c0 4.9 3.4 8.6 8 9.8 4.6-1.2 8-4.9 8-9.8V5.6L12 2.5Z" fill="currentColor" opacity=".18"/><path d="M12 2.5 4 5.6v6.1c0 4.9 3.4 8.6 8 9.8 4.6-1.2 8-4.9 8-9.8V5.6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.4 12.2 2.5 2.4 4.8-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '<p><b>Money-back guarantee.</b> Not for you? Request a refund and you\'ll get your latest month back, no questions asked. Cancel anytime in two clicks.</p></div>' +
+        '<p><b>Cancel anytime, in two clicks.</b> Not what you hoped for? Tell me what happened. I read every refund request myself and decide each one personally.</p></div>' +
       '<div class="jn-revs"><p class="jn-stars"><i aria-hidden="true">★★★★★</i> <b>4.8</b> on Whop</p>' +
         rev('Kabir Dubey', 'aliuarjun', 'Having this course is like I\'ve got a roadmap on the first day, and then the waypoints. It\'s like I\'m in a game or something, and it\'s beginner friendly too.') +
         rev('shisu', 'shisuu', 'Worth the money. Coming from a half finished TryHackMe course, and your course helps me connect everything together.') +

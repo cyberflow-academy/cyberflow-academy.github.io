@@ -11,8 +11,7 @@
    the best one first), plus the welcome video and HackGrid labs 1-3.
    The lock shows up right after a win (watching every free lesson of a
    course, or solving lab 3).
-   Refund line wording is his, word for word. Never say "automatic",
-   "lifetime" or a number of days.
+   Refund line wording is his, word for word (2027-01-02).
    Course data: try/courses.js (generated). Progress: js/free.js.
    Routes: #start  #<course>  #<course>-c<ch>-<n> (free or locked)
    #labs  #lab-1..6  #<locked item>   (#join belongs to join.js)
@@ -28,7 +27,7 @@
 
   var JOIN = 'https://whop.com/c/cyberflow/month29', LABS_TOTAL = 87;
   var UNLOCK = '<span>Unlock all<span class="ap-jn"> 460+ lessons</span></span>';   /* no price in the button: the price already sits above it (creator, 2026-12-22) */   /* 460+ = the site's own count (hero line) */
-  var REFUND = 'Not for you? Request a refund and you\'ll get your latest month back, no questions asked.';
+  var REFUND = 'Not what you hoped for? Tell me what happened. I read every refund request myself and decide each one personally.';
   var C = D.c;
   var topJoin = $('.ap-top-join'); if (topJoin) topJoin.classList.remove('ap-glow');   /* two doors: the calm "Join the family", to /join */
   var ev = function (n, v) { try { if (typeof window.pulse === 'function') window.pulse('free', n, v); } catch (e) {} };
@@ -113,7 +112,7 @@
     ['What does it cost?', '$30.45 a month, or $236.25 for a whole year. Whop\'s fee is already in those prices. Some countries add local tax or VAT at checkout. Cancel any time from your Whop account.'],
     ['How do I get in after paying?', 'Everything unlocks in your Whop account right away, on the website or the Whop app. You hook up the Discord from there too.'],
     ['Can I cancel?', 'Any time, from your Whop account. You keep access until the end of what you paid for.'],
-    ['What if it\'s not for me?', REFUND],
+    ['What if it\'s not for me?', 'Cancel anytime, in two clicks. ' + REFUND],
     ['Is this legal?', 'Yes. You practice on your own machines, on labs made for it, and on bug bounty programs that give you permission. Don\'t point this stuff at anything you\'re not allowed to test.']
   ];
   /* Real Whop reviews (same text as the home page), only trimmed. Each one answers a doubt:
@@ -274,7 +273,7 @@
       '<h2 class="ap-pn">Unlock the whole academy</h2>' +
       '<p class="ap-pp" data-rw="&lt;b&gt;$15.22&lt;/b&gt; your first month, then $30.45 a month · cancel anytime"><b>$30.45</b> a month · cancel anytime</p>' +
       '<a class="ap-join" data-t="' + esc(o.t) + '" href="' + JOIN + '">' + UNLOCK + '</a>' +
-      '<p class="ap-refund"><b>Money-back guarantee.</b> ' + REFUND + '</p></div>' +
+      '<p class="ap-refund"><b>Cancel anytime, in two clicks.</b> ' + REFUND + '</p></div>' +
       '<div class="ap-revs">' + REVIEWS.slice(0, 2).map(function (r) {
         return '<figure class="ap-rev"><figcaption><img src="../assets/avatars/' + r[1] + '.webp" width="24" height="24" alt="" loading="lazy"><b>' + esc(r[0]) + '</b><span class="ap-stars" aria-label="5 stars">★★★★★</span><span>' + esc(r[2]) + '</span></figcaption>' +
           '<blockquote>' + esc(r[3]) + '</blockquote></figure>';
